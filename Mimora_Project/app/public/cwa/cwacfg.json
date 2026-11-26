@@ -1,0 +1,41 @@
+{
+  "description"     : "========  CWASA installation configuration data : Main release ========",
+
+  "jasBase"         : "/cwa/",
+  "jasVersionTag"   : "local",
+
+  "sigmlBase"       : "sigml",
+  "avJARBase"       : "avatars",
+  "avJSONBase"      : "avjson",
+  "useAvatarJARs"   : true,
+
+  "animgenFPS"      : 30,
+  "ambIdle"         : false,
+  "ambSign"         : false,
+
+  "avs" : [
+    "marc", "anna", "luna", "francoise", "siggi"
+  ],
+
+  "avsfull" : [
+    "marc", "anna", "luna", "francoise", "siggi"
+  ],
+
+  "avSettings" : [
+    {
+      "description":      "Default RussianSignAI configuration",
+      "width":            720,
+      "height":           540,
+      "avList":           "avsfull",
+      "initAv":           "marc",
+      "ambIdle":          false,
+      "ambSign":          false,
+      "initCamera":       [ 0, 0.23, 3.24, 5, 18, 30, -1, -1 ],
+      "initSpeed":        0,
+      "rateSpeed":        5,
+      "allowFrameSteps":  true,
+      "initSiGMLURL":     null,
+      "allowSiGMLText":   true
+    }
+  ]
+}

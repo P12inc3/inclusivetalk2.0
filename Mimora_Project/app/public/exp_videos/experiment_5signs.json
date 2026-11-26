@@ -1,0 +1,177 @@
+[
+  {
+    "id": "tree",
+    "title": "Дерево (TREE)",
+    "video_url": "/exp_videos/TREE.webm",
+    "video_bytes": 263244,
+    "onset_ms": "300",
+    "offset_ms": "801",
+    "duration_ms": "501",
+    "clip_ms": "1034",
+    "phonology": {
+      "SignType": "OneHanded",
+      "Handshape": "5",
+      "NonDominantHandshape": "NA",
+      "SelectedFingers": "imrp",
+      "Flexion": "FullyOpen",
+      "ThumbPosition": "Open",
+      "MajorLocation": "Neutral",
+      "MinorLocation": "Neutral",
+      "Contact": "0",
+      "Movement": "None",
+      "RepeatedMovement": "1"
+    },
+    "auto_sigml": "<hns_sign gloss=\"TREE\">\n  <hamnosys_manual>\n    <hamflathand/>\n    <hamthumboutmod/>\n    <hamextfingero/>\n    <hampalmd/>\n    <hamneutralspace/>\n    <hamnomotion/>\n    <hamrepeatfromstart/>\n  </hamnosys_manual>\n</hns_sign>",
+    "refined_sigml": "<hns_sign gloss=\"TREE_REFINED\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/><hamtwisting/><hamrepeatfromstart/></hamnosys_manual></hns_sign>",
+    "converter_flags": [
+      "orientation is rule-derived, not measured by ASL-LEX -> verify"
+    ],
+    "analysis": {
+      "video_obs": "Двуручный асимметричный жест: недоминантная рука лежит горизонтально (предплечье-опора), локоть доминантной руки опирается на тыльную сторону кисти, раскрытая пятерня (5) вращается в запястье.",
+      "extracted_params": "SignType=AsymmetricalDifferentHandshape, Handshape=5 (dom) / flat_b (non-dom), Location=WeakHandBack, Movement=Twisting + Repeated, Onset=434ms, Offset=1568ms.",
+      "auto_vs_refined": "Авто-конвертер ASL-LEX пропускает недоминантную руку-опору в асимметричных жестах и ставит общую локацию. В уточнённом SiGML добавлено вращение предплечья (<hamtwisting/>) с повтором (<hamrepeatfromstart/>), однако опора локтя на кисть в HamNoSys передаётся приближённо.",
+      "verdict": "NEEDS_REVIEW — требуется двухручное кодирование с опорой на слабую руку."
+    },
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "id": "book",
+    "title": "Книга (BOOK)",
+    "video_url": "/exp_videos/BOOK.webm",
+    "video_bytes": 307886,
+    "onset_ms": "400",
+    "offset_ms": "901",
+    "duration_ms": "501",
+    "clip_ms": "1268",
+    "phonology": {
+      "SignType": "SymmetricalOrAlternating",
+      "Handshape": "open_b",
+      "NonDominantHandshape": "open_b",
+      "SelectedFingers": "imrp",
+      "Flexion": "FullyOpen",
+      "ThumbPosition": "Open",
+      "MajorLocation": "Neutral",
+      "MinorLocation": "Neutral",
+      "Contact": "1",
+      "Movement": "Curved",
+      "RepeatedMovement": "1"
+    },
+    "auto_sigml": "<hns_sign gloss=\"BOOK\">\n  <hamnosys_manual>\n    <hamsymmlr/>\n    <hamflathand/>\n    <hamthumboutmod/>\n    <hamextfingero/>\n    <hampalmr/>\n    <hamneutralspace/>\n    <hamlrat/>\n    <hammover/>\n    <hamarcu/>\n    <hamrepeatfromstart/>\n  </hamnosys_manual>\n</hns_sign>",
+    "refined_sigml": "<hns_sign gloss=\"BOOK_REFINED\"><hamnosys_manual><hamsymmlr/><hamflathand/><hamextfingero/><hampalmu/><hamchest/><hamtouch/><hamparbegin/><hamrotatel/><hampalmu/><hamparend/></hamnosys_manual></hns_sign>",
+    "converter_flags": [
+      "orientation is rule-derived, not measured by ASL-LEX -> verify"
+    ],
+    "analysis": {
+      "video_obs": "Двуручный симметричный жест: ладони сложены вместе перед грудью и раскрываются в стороны как обложка книги.",
+      "extracted_params": "SignType=SymmetricalOrAlternating, Handshape=open_b, Location=WeakHand:Palm, Contact=yes, Movement=None (wrist rotation), Onset=500ms, Offset=1200ms.",
+      "auto_vs_refined": "Авто-конвертер корректно определяет симметрию (<hamsymmlr/>) и плоскую ладонь (<hamflathand/>), но из-за Movement=None в таблице ASL-LEX не генерирует раскрытие ладоней. В исправленном SiGML добавлен разворот ладоней (<hamrotatel/>) от начального контакта (<hamtouch/>).",
+      "verdict": "NEEDS_REVIEW — исправленный SiGML визуально близок к оригиналу, ждёт проверки носителем."
+    },
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "id": "accept",
+    "title": "Принимать (ACCEPT)",
+    "video_url": "/exp_videos/ACCEPT.webm",
+    "video_bytes": 374229,
+    "onset_ms": "367",
+    "offset_ms": "1268",
+    "duration_ms": "901",
+    "clip_ms": "1735",
+    "phonology": {
+      "SignType": "SymmetricalOrAlternating",
+      "Handshape": "flatspread_5",
+      "NonDominantHandshape": "flatspread_5",
+      "SelectedFingers": "imrp",
+      "Flexion": "Flat",
+      "ThumbPosition": "Open",
+      "MajorLocation": "Body",
+      "MinorLocation": "TorsoTop",
+      "Contact": "1",
+      "Movement": "Straight",
+      "RepeatedMovement": "0"
+    },
+    "auto_sigml": "<hns_sign gloss=\"ACCEPT\">\n  <hamnosys_manual>\n    <hamsymmlr/>\n    <hamflathand/>\n    <hamthumboutmod/>\n    <hamfingerbendmod/>\n    <hamextfingeru/>\n    <hampalmd/>\n    <hamchest/>\n    <hamlrat/>\n    <hammover/>\n  </hamnosys_manual>\n</hns_sign>",
+    "refined_sigml": "<hns_sign gloss=\"ACCEPT_REFINED\"><hamnosys_manual><hamsymmlr/><hamflathand/><hamthumboutmod/><hamextfingero/><hampalmd/><hamneutralspace/><hamparbegin/><hammovei/><hamtouch/><hamchest/><hamreplace/><hampinchall/><hamparend/></hamnosys_manual></hns_sign>",
+    "converter_flags": [
+      "orientation is rule-derived, not measured by ASL-LEX -> verify"
+    ],
+    "analysis": {
+      "video_obs": "Двуручный симметричный жест: раскрытые ладони (5) двигаются из нейтрального пространства к груди, одновременно смыкая пальцы в пучок (flat_o) и касаясь груди.",
+      "extracted_params": "SignType=SymmetricalOrAlternating, Handshape=5 -> flat_o (FlexionChange=yes), MajorLocation=Trunk (Chest), Contact=yes, Movement=Straight.",
+      "auto_vs_refined": "Авто-конвертер задаёт форму руки 5 и локацию груди, но не кодирует смену конфигурации пальцев в конце движения. В уточнённом SiGML добавлен параллельный блок (<hamparbegin/> ... <hamreplace/><hampinchall/><hamparend/>) с движением к корпусу и касанием.",
+      "verdict": "NEEDS_REVIEW — уточнённая версия передаёт смену формы кисти 5 → O и контакт с грудью."
+    },
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "id": "a_little_bit",
+    "title": "Немного (A LITTLE BIT)",
+    "video_url": "/exp_videos/A_LITTLE_BIT.webm",
+    "video_bytes": 369179,
+    "onset_ms": "434",
+    "offset_ms": "1101",
+    "duration_ms": "667",
+    "clip_ms": "1568",
+    "phonology": {
+      "SignType": "OneHanded",
+      "Handshape": "bent_1",
+      "NonDominantHandshape": "NA",
+      "SelectedFingers": "t",
+      "Flexion": "NA",
+      "ThumbPosition": "Closed",
+      "MajorLocation": "Neutral",
+      "MinorLocation": "Neutral",
+      "Contact": "0",
+      "Movement": "None",
+      "RepeatedMovement": "1"
+    },
+    "auto_sigml": "<hns_sign gloss=\"A_LITTLE_BIT\">\n  <hamnosys_manual>\n    <hamfinger2/>\n    <hamfingerbendmod/>\n    <hamextfingero/>\n    <hampalmd/>\n    <hamneutralspace/>\n    <hamnomotion/>\n    <hamrepeatfromstart/>\n  </hamnosys_manual>\n</hns_sign>",
+    "refined_sigml": "<hns_sign gloss=\"A_LITTLE_BIT_REFINED\"><hamnosys_manual><hampinch12/><hamextfingeru/><hampalmu/><hamneutralspace/><hammoveu/><hamsmallmod/></hamnosys_manual></hns_sign>",
+    "converter_flags": [
+      "orientation is rule-derived, not measured by ASL-LEX -> verify"
+    ],
+    "analysis": {
+      "video_obs": "Одноручный жест в нейтральном пространстве: большой палец скользит по кончику согнутого указательного пальца (микро-движение пальцев).",
+      "extracted_params": "SignType=OneHanded, Handshape=t / pinch12, MajorLocation=Neutral, Movement=None (finger rubbing), Onset=534ms, Offset=1068ms.",
+      "auto_vs_refined": "В HamNoSys/CWASA мелкое трение большого пальца о фалангу указательного передаётся ограниченно (базовые формы кисти дискретны). Уточнённый SiGML использует <hampinch12/> с малой амплитудой (<hamsmallmod/>).",
+      "verdict": "NEEDS_REVIEW — ограничение морфологии пальцев CWASA для микро-контактов."
+    },
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "id": "5_dollars",
+    "title": "5 долларов (5 DOLLARS)",
+    "video_url": "/exp_videos/5_DOLLARS.webm",
+    "video_bytes": 314217,
+    "onset_ms": "434",
+    "offset_ms": "767",
+    "duration_ms": "334",
+    "clip_ms": "1468",
+    "phonology": {
+      "SignType": "OneHanded",
+      "Handshape": "5",
+      "NonDominantHandshape": "NA",
+      "SelectedFingers": "imrp",
+      "Flexion": "FullyOpen",
+      "ThumbPosition": "Open",
+      "MajorLocation": "Neutral",
+      "MinorLocation": "Neutral",
+      "Contact": "0",
+      "Movement": "None",
+      "RepeatedMovement": "0"
+    },
+    "auto_sigml": "<hns_sign gloss=\"5_DOLLARS\">\n  <hamnosys_manual>\n    <hamflathand/>\n    <hamthumboutmod/>\n    <hamextfingero/>\n    <hampalmd/>\n    <hamneutralspace/>\n    <hamnomotion/>\n  </hamnosys_manual>\n</hns_sign>",
+    "refined_sigml": "<hns_sign gloss=\"5_DOLLARS_REFINED\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamextfingeru/><hampalmo/><hamneutralspace/><hamparbegin/><hammovei/><hamsmallmod/><hamreplace/><hampalmi/><hamparend/></hamnosys_manual></hns_sign>",
+    "converter_flags": [
+      "orientation is rule-derived, not measured by ASL-LEX -> verify"
+    ],
+    "analysis": {
+      "video_obs": "Числительное-инкорпорация: рука в форме «5» перед плечом совершает короткое движение внутрь с разворотом ладони.",
+      "extracted_params": "SignType=OneHanded, Handshape=5, MajorLocation=Neutral, Movement=Straight (inward + palm orientation change), Onset=567ms, Offset=1201ms.",
+      "auto_vs_refined": "Авто-конвертер строит базовую форму «5» и прямолинейное движение. В уточнённом SiGML добавлен разворот ладони (<hamreplace/><hampalmi/>) с малой амплитудой.",
+      "verdict": "NEEDS_REVIEW — траектория и разворот кисти воспроизводятся корректно."
+    },
+    "status": "NEEDS_REVIEW"
+  }
+]

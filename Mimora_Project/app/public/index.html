@@ -1,0 +1,4588 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimora — 3D-переводчик жестового языка (РЖЯ · КЖЯ · ASL)</title>
+  <link rel="icon" type="image/png" href="/mimora-logo.png?v=1" />
+  <link rel="stylesheet" href="/cwa/cwasa.css?v=mimora2" />
+  <style>
+    :root, [data-theme="night"] {
+      /* Deep Obsidian Black Palette with Midnight Dark Navy Accents */
+      --bg-main: #05070c;
+      --bg-warm-grad: #090d16;
+      --wave-1: rgba(30, 58, 138, 0.25);
+      --wave-2: rgba(29, 78, 216, 0.12);
+      --topbar-bg: rgba(5, 7, 12, 0.95);
+      --card-bg: #090d16;
+      --card-cream: #0e1424;
+      --card-elevated: #131b30;
+      --border: rgba(30, 58, 138, 0.40);
+      --border-strong: rgba(59, 130, 246, 0.55);
+      --text-main: #f8fafc;
+      --text-muted: #8493a8;
+      --text-soft: #55657d;
+      --terracotta: #2563eb;
+      --terracotta-dark: #1d4ed8;
+      --orange-warm: #1e40af;
+      --gold-warm: #38bdf8;
+      --gold-soft: rgba(37, 99, 235, 0.14);
+      --accent-soft: rgba(30, 58, 138, 0.22);
+      --bg-card: #090d16;
+      --bg-soft: #0e1424;
+      --pill-done-bg: rgba(30, 58, 138, 0.32);
+      --pill-done-border: rgba(59, 130, 246, 0.48);
+      --pill-done-text: #bfdbfe;
+      --brown-soft: #e2e8f0;
+      --sage-ok: #10b981;
+      --stage-top: #0d1527;
+      --stage-mid: #080d19;
+      --stage-bottom: #03050a;
+      --stage-wave-1: rgba(37, 99, 235, 0.22);
+      --stage-wave-2: rgba(30, 58, 138, 0.28);
+      --caption-bg: rgba(5, 7, 12, 0.96);
+      --radius: 16px;
+      --shadow-warm: 0 14px 40px rgba(0, 0, 0, 0.90);
+      --accent-glow: 0 4px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    [data-theme="day"] {
+      /* Clean Light IT Slate-Blue Palette */
+      --bg-main: #f1f5f9;
+      --bg-warm-grad: #e2e8f0;
+      --wave-1: rgba(59, 130, 246, 0.12);
+      --wave-2: rgba(14, 165, 233, 0.08);
+      --topbar-bg: rgba(255, 255, 255, 0.92);
+      --card-bg: #ffffff;
+      --card-cream: #f8fafc;
+      --card-elevated: #e2e8f0;
+      --border: rgba(100, 116, 139, 0.22);
+      --border-strong: rgba(37, 99, 235, 0.50);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --terracotta: #2563eb;
+      --terracotta-dark: #1d4ed8;
+      --orange-warm: #0284c7;
+      --gold-warm: #0ea5e9;
+      --gold-soft: rgba(37, 99, 235, 0.10);
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --pill-done-bg: #dbeafe;
+      --pill-done-border: rgba(37, 99, 235, 0.35);
+      --pill-done-text: #1e3a8a;
+      --brown-soft: #0f172a;
+      --sage-ok: #10b981;
+      --stage-top: #e2e8f0;
+      --stage-mid: #cbd5e1;
+      --stage-bottom: #94a3b8;
+      --stage-wave-1: rgba(59, 130, 246, 0.20);
+      --stage-wave-2: rgba(14, 165, 233, 0.16);
+      --caption-bg: rgba(255, 255, 255, 0.92);
+      --radius: 16px;
+      --shadow-warm: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --accent-glow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 65% 40% at 72% 4%, var(--wave-1), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 15% 15%, var(--wave-2), transparent 65%),
+        linear-gradient(180deg, var(--bg-main) 0%, var(--bg-warm-grad) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.28s ease, color 0.22s ease;
+    }
+
+    /* Top Header (Compact IT Bar) */
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      box-shadow: var(--accent-glow);
+      border: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--brown-soft);
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    /* Day / Night Theme Switcher Pill */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: var(--shadow-warm);
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      width: 34px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: 0.2s ease;
+    }
+    .theme-btn.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      box-shadow: var(--accent-glow);
+    }
+
+    .main-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card-bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-warm);
+      flex-wrap: wrap;
+    }
+    .main-nav-btn {
+      padding: 7px 15px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .main-nav-btn:hover {
+      background: var(--gold-soft);
+    }
+    .main-nav-btn.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      box-shadow: var(--accent-glow);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: var(--shadow-warm);
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .lang-switch button.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      box-shadow: var(--accent-glow);
+    }
+
+    /* Main Compact Centered Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 6px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-warm);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Avatar Picker Pills */
+    .avatar-picker-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .avatar-picker {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 680px) {
+      .avatar-picker { grid-template-columns: repeat(2, 1fr); }
+    }
+    .av-chip {
+      border: 1px solid var(--border);
+      background: var(--card-cream);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .av-chip:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .av-chip.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      border-color: var(--terracotta);
+      color: #fff;
+      box-shadow: var(--accent-glow);
+    }
+
+    /* 3D Stage with Enlarged Height for Accessibility (Low Vision Friendly) & Studio Lighting */
+    .avatar-stage {
+      position: relative;
+      height: 410px;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 58% at 14% 88%, var(--stage-wave-1) 0%, transparent 62%),
+        radial-gradient(ellipse 62% 55% at 88% 78%, var(--stage-wave-2) 0%, transparent 64%),
+        radial-gradient(circle at 50% 32%, var(--stage-top) 0%, var(--stage-mid) 58%, var(--stage-bottom) 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.22);
+      transition: background 0.28s ease, border-color 0.25s ease;
+    }
+    .avatar-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 110%, var(--stage-wave-1) 0%, transparent 48%),
+        radial-gradient(circle at 82% 105%, var(--stage-wave-2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .CWASAAvatar, .CWASAAvatar.av0, .CWASAAvatar .divAv, .divAv, .canvasAv {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+    }
+    .CWASAAvatar.av0 {
+      width: 100% !important;
+      height: 100% !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .CWASAAvatar.av0 canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+    }
+    .stage-top-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .stage-top-bar > * { pointer-events: auto; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--caption-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage-ok);
+      box-shadow: 0 0 8px rgba(46, 164, 99, 0.7);
+    }
+    .cam-Toggle {
+      display: inline-flex;
+      background: var(--caption-bg);
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .cam-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .cam-btn.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      box-shadow: var(--accent-glow);
+    }
+
+    /* Interactive 3D Orbit & Angle Bar */
+    .orbit-control-bar {
+      margin-top: 8px;
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .orbit-left, .orbit-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .orbit-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 180px;
+      max-width: 340px;
+    }
+    input[type="range"]#camYawSlider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]#camYawSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      cursor: grab;
+    }
+    .orbit-angle-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--terracotta);
+      min-width: 82px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .stage-drag-hint {
+      position: absolute;
+      bottom: 72px;
+      right: 14px;
+      z-index: 4;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--caption-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      pointer-events: none;
+      opacity: 0.88;
+    }
+
+    /* Mobile Phone Connect Modal */
+    .mobile-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .mobile-modal-backdrop.open {
+      display: flex;
+    }
+    .mobile-modal-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-warm);
+      color: var(--text-main);
+    }
+    .mobile-url-box {
+      background: var(--card-cream);
+      border: 1.5px dashed var(--terracotta);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--terracotta);
+      text-align: center;
+      margin: 12px 0;
+      word-break: break-all;
+    }
+
+    /* Mobile Phone Responsive Optimizations */
+    @media (max-width: 768px) {
+      .topbar { padding: 12px 14px 6px; }
+      .layout { padding: 8px 12px 36px; gap: 16px; }
+      .card { padding: 14px 14px; border-radius: 18px; }
+      .avatar-stage { height: 340px; }
+      .stage-top-bar { flex-direction: column; align-items: stretch; gap: 6px; top: 10px; left: 10px; right: 10px; }
+      .cam-Toggle { justify-content: center; flex-wrap: wrap; }
+      .cam-btn { padding: 5px 9px; font-size: 11px; }
+      .main-nav { width: 100%; justify-content: center; }
+      .main-nav-btn { padding: 8px 12px; font-size: 12px; flex: 1; text-align: center; }
+      .player-controls-row { flex-direction: column; align-items: stretch; }
+      .ctrl-group { justify-content: center; }
+      .orbit-control-bar { flex-direction: column; align-items: stretch; }
+      .orbit-slider-wrap { max-width: 100%; }
+    }
+
+    .stage-caption {
+      display: none !important;
+    }
+    .stage-drag-hint {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 5px;
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 4;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--caption-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      pointer-events: none;
+      opacity: 0.90;
+    }
+    .caption-gloss {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--terracotta);
+    }
+    .caption-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Circular Avatar Loading Progress Overlay */
+    .avatar-loader-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(253, 245, 234, 0.68);
+      backdrop-filter: blur(7px);
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    [data-theme="night"] .avatar-loader-overlay {
+      background: rgba(22, 34, 56, 0.72);
+    }
+    .avatar-loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-card {
+      background: var(--caption-bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px 28px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 265px;
+      text-align: center;
+      transform: translateY(0) scale(1);
+      transition: transform 0.28s ease;
+    }
+    .avatar-loader-overlay.hidden .loader-card {
+      transform: translateY(8px) scale(0.96);
+    }
+    .loader-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-ring-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      border: 2px dashed var(--border-strong);
+      animation: loaderSpin 6s linear infinite;
+      opacity: 0.55;
+    }
+    @keyframes loaderSpin {
+      to { transform: rotate(360deg); }
+    }
+    .loader-svg {
+      width: 112px;
+      height: 112px;
+      transform: rotate(-90deg);
+    }
+    .loader-track {
+      fill: none;
+      stroke: var(--card-elevated);
+      stroke-width: 8;
+    }
+    .loader-progress {
+      fill: none;
+      stroke: var(--terracotta);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 276.46;
+      stroke-dashoffset: 276.46;
+      transition: stroke-dashoffset 0.08s linear;
+      filter: drop-shadow(0 0 6px rgba(239, 116, 40, 0.35));
+    }
+    [data-theme="night"] .loader-progress {
+      filter: drop-shadow(0 0 7px rgba(83, 150, 255, 0.45));
+    }
+    .loader-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .loader-pct {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--terracotta);
+      line-height: 1.05;
+    }
+    .loader-eta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .loader-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown-soft);
+    }
+    .loader-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* SECTION 7: Synchronized Word & Sentence Highlighting Bar */
+    .word-sync-panel {
+      margin-top: 8px;
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+    }
+    .word-sync-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .word-sync-legend {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 11px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .word-sync-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      min-height: 32px;
+    }
+    .sync-word {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sync-word .check-icon {
+      display: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .sync-word.done {
+      background: var(--pill-done-bg);
+      color: var(--pill-done-text);
+      border-color: var(--pill-done-border);
+    }
+    .sync-word.done .check-icon {
+      display: inline-flex;
+    }
+    .sync-word.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      border-color: var(--terracotta);
+      transform: scale(1.03);
+      box-shadow: var(--accent-glow);
+    }
+    .sync-letter { padding: 0 2px; border-radius: 4px; transition: background 0.12s ease, color 0.12s ease; }
+    .sync-letter.done { opacity: 0.55; }
+    .sync-letter.active { background: #fff; color: var(--terracotta); font-weight: 900; box-shadow: 0 0 0 2px rgba(255,255,255,0.55); }
+    .sync-letter.skipped { text-decoration: line-through; opacity: 0.5; }
+    .sent-divider {
+      color: var(--terracotta);
+      font-weight: 900;
+      padding: 0 2px;
+      font-size: 15px;
+      opacity: 0.65;
+    }
+
+    /* SECTION 6: Video-Player Style Animation Controller (Strictly in SECONDS) */
+    .video-player-panel {
+      margin-top: 8px;
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .timeline-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brown-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-slider-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 2px 0;
+    }
+    input[type="range"]#timelineSlider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--terracotta) var(--prog, 0%), var(--card-elevated) var(--prog, 0%));
+      outline: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    input[type="range"]#timelineSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3.5px solid var(--terracotta);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      cursor: grab;
+      transition: transform 0.12s;
+    }
+    input[type="range"]#timelineSlider::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+    .timeline-ticks {
+      display: flex;
+      width: 100%;
+      height: 4px;
+      gap: 3px;
+      margin-top: 1px;
+    }
+    .timeline-tick {
+      height: 100%;
+      background: var(--border);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .timeline-tick.active {
+      background: var(--terracotta);
+    }
+
+    .player-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ctrl-group {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: var(--card-bg);
+      color: var(--text-main);
+      transition: 0.16s;
+      user-select: none;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--gold-soft);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      border-color: var(--terracotta);
+      box-shadow: var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--terracotta-dark), var(--terracotta));
+      color: #fff;
+    }
+
+    .speed-pills {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+    .speed-pill {
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .speed-pill.active {
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      border-color: var(--terracotta);
+      box-shadow: var(--accent-glow);
+    }
+
+    /* Right / Bottom Translator Controls */
+    .sl-selector-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 760px) {
+      .sl-selector-cards { grid-template-columns: 1fr; }
+    }
+    .sl-card {
+      position: relative;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-cream);
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .sl-card:hover {
+      border-color: var(--border-strong);
+    }
+    .sl-card.active {
+      border-color: var(--terracotta);
+      background: var(--gold-soft);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+    .sl-card-check {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--orange-warm));
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--accent-glow);
+    }
+    .sl-card.active .sl-card-check {
+      display: inline-flex;
+    }
+    .sl-card-title {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-main);
+      padding-right: 22px;
+    }
+    .sl-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      background: var(--card-cream);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      transition: 0.18s;
+    }
+    textarea:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--terracotta);
+      background: var(--card-bg);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+    textarea {
+      min-height: 64px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .sentence-limit-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-phrases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .q-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .q-chip:hover {
+      border-color: var(--terracotta);
+      background: var(--gold-soft);
+    }
+
+    /* Sequence Cards */
+    .seq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sign-card {
+      background: var(--card-cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .sign-card:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+    .sign-card.active {
+      border-color: var(--terracotta);
+      background: var(--gold-soft);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .sign-card-gloss {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--terracotta);
+    }
+    .sign-card-word {
+      font-size: 12.5px;
+      color: var(--text-main);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .sign-card-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Alphabet & Gestures Tab (Reference 'В' Card Design without Flag) */
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .letter-btn {
+      background: linear-gradient(160deg, #111b2e 0%, #0b1220 100%);
+      border: 1.5px solid rgba(59, 130, 246, 0.24);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      outline: none;
+    }
+    .letter-btn:hover, .letter-btn:focus-visible, .letter-btn.active {
+      border-color: #2F6FE4;
+      background: linear-gradient(160deg, #172540 0%, #0e182b 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px rgba(47, 111, 228, 0.45), 0 8px 22px rgba(37, 99, 235, 0.28);
+    }
+    .letter-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .letter-big {
+      font-size: 38px;
+      font-weight: 900;
+      color: #2F6FE4;
+      line-height: 1;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .letter-sprite {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      background-color: #0e1726;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      flex-shrink: 0;
+      object-fit: contain;
+      display: block;
+    }
+    .letter-desc {
+      font-size: 11.5px;
+      color: #f8fafc;
+      margin-top: 8px;
+      line-height: 1.32;
+      font-weight: 500;
+    }
+    .letter-dyn-badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(47, 111, 228, 0.20);
+      color: #93c5fd;
+      border: 1px solid rgba(47, 111, 228, 0.38);
+    }
+
+    .gesture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gesture-item {
+      background: var(--card-cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .gesture-item:hover {
+      border-color: var(--terracotta);
+      background: var(--gold-soft);
+    }
+
+    /* Dictionary Grid */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      max-height: 580px;
+      overflow-y: auto;
+      margin-top: 12px;
+      padding-right: 4px;
+    }
+
+    /* Desktop 2-Column Responsive Layout (Enlarged Sticky Avatar left + Main workspace right) */
+    @media (min-width: 992px) {
+      .layout {
+        display: grid;
+        grid-template-columns: 515px 1fr;
+        align-items: start;
+        gap: 18px;
+        max-width: 1420px;
+        padding: 8px 18px 36px;
+      }
+      .avatar-column {
+        position: sticky;
+        top: 75px;
+        z-index: 20;
+      }
+      .avatar-stage {
+        height: 405px;
+      }
+    }
+
+    /* Numbers View Styles */
+    .num-controls-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .num-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .num-info-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 8px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .num-card {
+      border: 1px solid var(--border);
+      background: var(--card-cream);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      user-select: none;
+    }
+    .num-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      background: var(--gold-soft);
+    }
+    .num-card.active {
+      border-color: var(--terracotta);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.20), rgba(30, 58, 138, 0.30));
+      box-shadow: 0 0 0 2px var(--terracotta);
+    }
+    .num-card-digit {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--terracotta);
+      line-height: 1.1;
+    }
+    .num-card-word {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .num-card-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .num-selected-banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.22), rgba(37, 99, 235, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Compact IT Header -->
+  <header class="topbar">
+    <div class="topbar-row-1">
+      <a href="/" class="brand">
+        <img src="/mimora-logo.png?v=1" alt="Mimora" class="brand-logo" />
+        <div>
+          <div class="brand-title">Mimora</div>
+          <div class="brand-sub" data-i18n="subtitle">3D-переводчик жестового языка · РЖЯ · КЖЯ · ASL (4 846 жестов и фраз)</div>
+        </div>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnMobileOpen" data-i18n="btn_mobile" style="padding:6px 12px;font-size:12px" title="Открыть на телефоне">📱 На телефоне</button>
+        <div class="theme-toggle" title="Переключение тёмного IT-стиля и светлой темы">
+          <button type="button" class="theme-btn" id="btnThemeDay" data-theme-val="day" title="Светлая тема">☀️</button>
+          <button type="button" class="theme-btn active" id="btnThemeNight" data-theme-val="night" title="Тёмный IT-стиль (по умолчанию)">🌙</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-row-2">
+      <nav class="main-nav">
+        <button type="button" class="main-nav-btn active" data-view="translator" data-i18n="nav_translator">⚡ Переводчик</button>
+        <button type="button" class="main-nav-btn" data-view="numbers" data-i18n="nav_numbers">🔢 Числа (0–100)</button>
+        <button type="button" class="main-nav-btn" data-view="alphabet" data-i18n="nav_alphabet">🔤 Азбука (А–Я / A–Z)</button>
+        <button type="button" class="main-nav-btn" data-view="dictionary" data-i18n="nav_dictionary">📚 Словарь (4 907)</button>
+        <button type="button" class="main-nav-btn" id="btnNavReadyPhrases" data-i18n="nav_ready_phrases" title="Открыть готовые разговорные фразы в словаре">💬 Готовые фразы</button>
+      </nav>
+
+      <div class="lang-switch">
+        <button type="button" data-ui-lang="ru" class="active">РУС</button>
+        <button type="button" data-ui-lang="kk">ҚАЗ</button>
+        <button type="button" data-ui-lang="en">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="layout">
+
+    <!-- Top Card: Persistent 3D Avatar + Word Highlighting + Second-Based Video Player -->
+    <section class="card avatar-column">
+      <div class="avatar-picker-label">
+        <span data-i18n="choose_avatar">3D-персонаж:</span>
+        <span id="activeAvatarLabel" style="color:var(--terracotta);font-weight:800">Марк (Marc)</span>
+      </div>
+
+      <div class="avatar-picker" id="avatarPicker">
+        <button type="button" class="av-chip active" data-av="marc">Марк</button>
+        <button type="button" class="av-chip" data-av="anna">Анна</button>
+        <button type="button" class="av-chip" data-av="luna">Луна</button>
+        <button type="button" class="av-chip" data-av="francoise">Франсуаза</button>
+        <button type="button" class="av-chip" data-av="siggi">Сигги</button>
+      </div>
+
+      <div class="avatar-stage">
+        <div class="CWASAAvatar av0"></div>
+        <div class="CWASAGUI av0" style="display:none"></div>
+
+        <!-- Circular Avatar Loading Progress Overlay -->
+        <div class="avatar-loader-overlay" id="avatarLoadingOverlay">
+          <div class="loader-card">
+            <div class="loader-ring-wrap">
+              <svg class="loader-svg" viewBox="0 0 100 100">
+                <circle class="loader-track" cx="50" cy="50" r="44"></circle>
+                <circle class="loader-progress" id="loaderCircle" cx="50" cy="50" r="44"></circle>
+              </svg>
+              <div class="loader-center-text">
+                <span class="loader-pct" id="loaderPct">0%</span>
+                <span class="loader-eta" id="loaderEta">~0.7 сек</span>
+              </div>
+            </div>
+            <div class="loader-title" id="loaderTitle">Загрузка: Марк (Marc)</div>
+            <div class="loader-sub" id="loaderSub">Подготовка 3D-модели...</div>
+          </div>
+        </div>
+
+        <div class="stage-top-bar">
+          <div class="status-pill">
+            <span class="dot" id="statusDot"></span>
+            <span id="avatarStateText" data-i18n="state_ready">Готов к показу</span>
+          </div>
+
+        </div>
+
+        <div class="stage-drag-hint" data-i18n="drag_hint">💡 Мышь / палец — поворот 360° · Колёсико — зум</div>
+
+        <div class="stage-caption">
+          <div class="caption-gloss" id="currentGlossDisplay">ПРИВЕТ! КАК ДЕЛА?</div>
+          <div class="caption-sub" id="currentSubDisplay">Точная пальцевая артикуляция</div>
+        </div>
+      </div>
+
+      <!-- Interactive 360° 3D Orbit & Zoom Control Bar -->
+      <div class="orbit-control-bar" id="orbitControlBar">
+        <div class="orbit-left">
+          <span style="font-size:11.5px;font-weight:800;color:var(--text-muted)" data-i18n="orbit_label">🔄 Ракурс:</span>
+          <button type="button" class="btn" id="btnRotLeft" style="padding:4px 9px;font-size:11.5px" title="Повернуть влево на 20°">↺ −20°</button>
+        </div>
+        <div class="orbit-slider-wrap">
+          <span style="font-size:10.5px;color:var(--text-soft);font-weight:700">−180°</span>
+          <input type="range" id="camYawSlider" min="-180" max="180" value="5" step="1" title="Поворот 3D-аватара на 360°" />
+          <span style="font-size:10.5px;color:var(--text-soft);font-weight:700">+180°</span>
+        </div>
+        <div class="orbit-right">
+          <button type="button" class="btn" id="btnRotRight" style="padding:4px 9px;font-size:11.5px" title="Повернуть вправо на 20°">+20° ↻</button>
+          <span class="orbit-angle-badge" id="orbitAngleBadge">Угол: +5°</span>
+          <button type="button" class="btn" id="btnZoomIn" style="padding:4px 8px;font-size:11.5px" title="Приблизить">🔍+</button>
+          <button type="button" class="btn" id="btnZoomOut" style="padding:4px 8px;font-size:11.5px" title="Отдалить">🔍−</button>
+          <button type="button" class="btn" id="btnCamReset" data-i18n="btn_reset" style="padding:4px 9px;font-size:11.5px" title="Сбросить ракурс">Сброс</button>
+        </div>
+      </div>
+
+      <!-- SECTION 7: Synchronized Word & Sentence Highlighting -->
+      <div class="word-sync-panel" id="wordHighlightBox">
+        <div class="word-sync-header">
+          <span data-i18n="sync_title">Подсветка слов (нажмите на слово для перехода):</span>
+          <span class="word-sync-legend">
+            <span><i class="legend-dot" style="background:var(--terracotta)"></i><span data-i18n="leg_now">сейчас</span></span>
+            <span><i class="legend-dot" style="background:#64748b"></i><span data-i18n="leg_done">готово</span></span>
+            <span><i class="legend-dot" style="background:transparent;border:1.5px solid var(--text-muted)"></i><span data-i18n="leg_next">далее</span></span>
+          </span>
+        </div>
+        <div class="word-sync-tokens" id="wordSyncTokens"></div>
+      </div>
+
+      <!-- SECTION 6: Video-Player Style Animation Controller (BY SECONDS) -->
+      <div class="video-player-panel" id="videoPlayerPanel">
+        <div class="timeline-row">
+          <div class="timeline-meta">
+            <span id="timeDisplay">00:00.0 / 00:05.0</span>
+            <span id="frameDisplay">Готово: 0.0 сек / 5.0 сек · Жестов: 6 (0 / 6)</span>
+          </div>
+          <div class="timeline-slider-wrap">
+            <input type="range" id="timelineSlider" min="0" max="1" value="0" step="0.01" title="Перемотка по секундам" />
+          </div>
+          <div class="timeline-ticks" id="timelineTicks"></div>
+        </div>
+
+        <div class="player-controls-row">
+          <div class="ctrl-group">
+            <button type="button" class="btn btn-primary" id="btnPlayPause" title="Пуск / Пауза / Продолжить / Повторить">▶ Пуск</button>
+            <button type="button" class="btn" id="btnStop" data-i18n="btn_stop" title="Стоп">⏹ Стоп</button>
+            <button type="button" class="btn" id="btnRestart" data-i18n="btn_restart" title="С начала">↺ С начала</button>
+          </div>
+          <div class="ctrl-group">
+            <button type="button" class="btn" id="btnPrevSign" data-i18n="btn_prev_sign" title="Предыдущий жест">← Жест</button>
+            <button type="button" class="btn" id="btnPrevSec" title="На 1 сек назад">-1 с</button>
+            <button type="button" class="btn" id="btnNextSec" title="На 1 сек вперёд">+1 с</button>
+            <button type="button" class="btn" id="btnNextSign" data-i18n="btn_next_sign" title="Следующий жест">Жест →</button>
+            <button type="button" class="btn" id="btnRepeatSign" data-i18n="btn_repeat_sign" title="Повторить текущий жест">🔁 Повтор</button>
+          </div>
+        </div>
+
+        <div class="speed-pills" id="speedPills">
+          <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-right:3px" data-i18n="speed_label">Скорость:</span>
+          <button type="button" class="speed-pill" data-speed="0.25">0.25×</button>
+          <button type="button" class="speed-pill" data-speed="0.5">0.5×</button>
+          <button type="button" class="speed-pill" data-speed="0.75">0.75×</button>
+          <button type="button" class="speed-pill active" data-speed="1">1×</button>
+          <button type="button" class="speed-pill" data-speed="1.25">1.25×</button>
+          <button type="button" class="speed-pill" data-speed="1.5">1.5×</button>
+          <button type="button" class="speed-pill" data-speed="2">2×</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom / Active Views -->
+    <main>
+
+      <!-- VIEW 1: TRANSLATOR -->
+      <section id="view-translator" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;flex-wrap:wrap;gap:6px">
+          <h2 style="margin:0;font-size:15.5px;color:var(--brown-soft);display:flex;align-items:center;gap:6px">
+            <span>⚡</span>
+            <span data-i18n="trans_heading">Перевод текста в 3D-жесты (любая длина)</span>
+          </h2>
+          <span id="langRouteBadge" style="font-size:12px;color:var(--terracotta);font-weight:800">⇄ RU → РЖЯ (Русский жестовый)</span>
+        </div>
+
+        <!-- Target Sign Language Cards -->
+        <div class="sl-selector-cards" id="slCards">
+          <div class="sl-card active" data-sl="rsl">
+            <span class="sl-card-check">✔</span>
+            <div class="sl-card-title">🇷🇺 Русский жестовый (РЖЯ)</div>
+            <div class="sl-card-sub">1 740 жестов и фраз (Slovo · Logos · FS-50)</div>
+          </div>
+          <div class="sl-card" data-sl="ksl">
+            <span class="sl-card-check">✔</span>
+            <div class="sl-card-title">🇰🇿 Қазақ ым-ишара тілі (КЖЯ)</div>
+            <div class="sl-card-sub">1 565 жестов и фраз (KRSL · KSL Corpus)</div>
+          </div>
+          <div class="sl-card" data-sl="asl">
+            <span class="sl-card-check">✔</span>
+            <div class="sl-card-title">🇺🇸 American Sign Language (ASL)</div>
+            <div class="sl-card-sub">1 541 жест и фраза (ASL-LEX 2.0 · MS-ASL)</div>
+          </div>
+        </div>
+
+        <textarea id="inputText" placeholder="Введите слово или предложение любой длины (например: Привет! Как дела?)">Привет! Как дела? У меня всё хорошо.</textarea>
+
+        <div class="sentence-limit-bar">
+
+          <span id="sentenceCounterLabel">Предложений: 3</span>
+          <span id="glossLinePreview" style="display:none"></span>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px">
+          <span style="font-size:12px;color:var(--text-muted);font-weight:700" data-i18n="quick_examples_label">💬 Повседневные фразы:</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn" id="btnGenPhrase" data-i18n="btn_gen_phrase" style="padding:3px 10px;font-size:11px;font-weight:700">🎲 Сгенерировать фразу</button>
+            <button type="button" class="btn" id="btnMorePhrases" data-i18n="btn_more_phrases" style="padding:3px 10px;font-size:11px;color:var(--terracotta);border-color:var(--border-strong)">Все 296 готовых фраз в словаре →</button>
+          </div>
+        </div>
+        <div class="quick-phrases" id="quickPhrasesBox"></div>
+
+        <!-- Compact Action Row + Pre-calculated Exact Time & Gestures -->
+        <div id="precalcReadyBox" style="margin-top:8px;padding:8px 12px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn btn-primary" id="btnTranslate" style="padding:9px 20px;font-size:13.5px" data-i18n="btn_translate">
+            ⚡ Перевести (5.0 сек · 6 жестов)
+          </button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span id="precalcTimeValue" style="color:var(--terracotta);font-size:12.5px;font-weight:800">Точное время: 5.0 сек · Жестов: 6</span>
+            <span id="precalcStatusPill" style="display:none"></span>
+          </div>
+          <span id="summaryText" style="display:none"></span>
+        </div>
+
+        <div id="notesAlertBox" style="display:none;margin-top:8px;padding:7px 11px;border-radius:10px;background:var(--gold-soft);border:1px solid var(--gold-warm);font-size:12px;color:var(--brown-soft);font-weight:600"></div>
+
+        <!-- Sign Sequence Cards -->
+        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <span style="font-size:12px;font-weight:800;color:var(--text-muted)" data-i18n="seq_label">
+              Жесты по порядку (нажмите на карточку для просмотра):
+            </span>
+            <span id="mimicHint" style="font-size:11.5px;color:var(--terracotta);font-weight:700"></span>
+          </div>
+          <div class="seq-grid" id="seqGrid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: NUMBERS & COUNTING (0–100) FOR RSL, KSL, ASL -->
+      <section id="view-numbers" class="card" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div>
+            <h2 style="margin:0;font-size:16px;color:var(--brown-soft);display:flex;align-items:center;gap:6px">
+              <span>🔢</span>
+              <span data-i18n="num_heading">Числа и счёт (0–100) — РЖЯ · КЖЯ · ASL</span>
+            </h2>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="numLangSwitch">
+            <button type="button" class="btn btn-primary num-lang-btn" data-num-lang="rsl">🇷🇺 РЖЯ (0–100)</button>
+            <button type="button" class="btn num-lang-btn" data-num-lang="ksl">🇰🇿 КЖЯ (0–100)</button>
+            <button type="button" class="btn num-lang-btn" data-num-lang="asl">🇺🇸 ASL (0–100)</button>
+          </div>
+        </div>
+
+        <!-- Linguistic Differences Notice -->
+        <div class="num-info-card">
+          <strong>💡 Особенности кинематики счёта в жестовых языках:</strong>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:8px;margin-top:6px">
+            <div>
+              • <strong>Цифра 3:</strong> В <strong>ASL</strong> это большой + указательный + средний (3 пальца с большим), а в <strong>РЖЯ/КЖЯ</strong> — указательный, средний и безымянный.
+            </div>
+            <div>
+              • <strong>Цифры 6–9:</strong> В <strong>РЖЯ/КЖЯ</strong> загибается один палец к ладони (6-мизинец, 7-безымянный, 8-средний, 9-указательный). В <strong>ASL</strong> кончик большого пальца смыкается с пальцем (6=мизинец, 7=безымянный, 8=средний, 9=указательный).
+            </div>
+            <div>
+              • <strong>11–19:</strong> В <strong>ASL</strong> это вертикальный flick (11–12) или сгибание (13–15). В <strong>РЖЯ/КЖЯ</strong> — цифра с импульсом вперёд от груди.
+            </div>
+            <div>
+              • <strong>Десятки и 100:</strong> В <strong>ASL</strong> 20 — щепоть «L-pinch», 21 — «пистолетик», 30–90 — цифра переходит в кольцо «ноль». В <strong>РЖЯ/КЖЯ</strong> — сдвиг цифры в сторону.
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Range Filter Pills & Direct Search -->
+        <div class="num-pills" id="numRangePills">
+          <button type="button" class="btn btn-primary num-pill" data-range="all">🔢 Все (0–100)</button>
+          <button type="button" class="btn num-pill" data-range="0-10">0–10 (Базовые)</button>
+          <button type="button" class="btn num-pill" data-range="11-20">11–20 (Первый десяток)</button>
+          <button type="button" class="btn num-pill" data-range="tens">Десятки (20..100)</button>
+          <button type="button" class="btn num-pill" data-range="21-50">21–50</button>
+          <button type="button" class="btn num-pill" data-range="51-100">51–100</button>
+        </div>
+
+        <div class="num-controls-bar">
+          <input type="number" id="numDirectInput" min="0" max="100" placeholder="Перейти к числу (0–100)..." style="width:200px" />
+          <button type="button" class="btn btn-primary" id="btnNumDirect">Показать</button>
+          <span id="numCounterBadge" style="font-size:12px;font-weight:700;color:var(--terracotta);margin-left:auto">Показано: 101 чисел</span>
+        </div>
+
+        <!-- Active Number Details Banner -->
+        <div class="num-selected-banner" id="numSelectedBanner" style="display:none">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:32px;font-weight:900;color:var(--terracotta)" id="numBannerDigit">7</span>
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--text-main)" id="numBannerWord">семь (seven / жеті)</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px" id="numBannerDesc">Описание жеста</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnReplayNumber">▶ Повторить жест на 3D-модели</button>
+        </div>
+
+        <!-- Grid of Numbers -->
+        <div class="num-grid" id="numbersGrid"></div>
+      </section>
+
+      <!-- VIEW 3: ALPHABET & GESTURES GUIDE -->
+      <section id="view-alphabet" class="card" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div>
+            <h2 style="margin:0;font-size:16px;color:var(--brown-soft)" data-i18n="alpha_heading">Дактильная азбука (А–Я / A–Z) и базовые жесты</h2>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" role="tablist" aria-label="Выбор языка дактильного алфавита">
+            <button type="button" class="btn btn-primary alpha-lang-btn" data-alpha-lang="rsl">RU · РЖЯ (33 буквы)</button>
+            <button type="button" class="btn alpha-lang-btn" data-alpha-lang="ksl">KZ · ҚЖЯ (42 буквы)</button>
+            <button type="button" class="btn alpha-lang-btn" data-alpha-lang="asl">EN · ASL (26 букв)</button>
+          </div>
+        </div>
+
+        <!-- Alphabet Controls: Letter Search Filter, Word Fingerspelling Player, Repeat & Slow-Motion -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:10px 12px">
+          <div>
+            <label for="alphaSearchInput" style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:4px">🔍 Поиск / фильтр по букве или описанию:</label>
+            <input type="text" id="alphaSearchInput" placeholder="Введите букву (например: В, Г, Ә, W)..." style="padding:7px 10px;font-size:12.5px" />
+          </div>
+          <div>
+            <label for="alphaWordInput" style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:4px">🔤 Показать слово по буквам (дактилирование):</label>
+            <div style="display:flex;gap:6px">
+              <input type="text" id="alphaWordInput" placeholder="Введите слово (например: МИМОРА)..." style="padding:7px 10px;font-size:12.5px;flex:1" />
+              <button type="button" class="btn btn-primary" id="btnAlphaSpellWord" style="padding:7px 12px;font-size:12px;white-space:nowrap">▶ Показать по буквам</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Letter Action Bar (Repeat, Slow-Mo 0.5x, Camera Zoom Toggle, QA Comparison Mode) -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding:8px 12px;border-radius:11px;background:rgba(47,111,228,0.10);border:1px solid rgba(47,111,228,0.28)">
+          <div style="font-size:12.5px;color:var(--text-main);font-weight:700" id="alphaSubTitle">Нажмите на любую букву для 3D-показа (камера автоматически приблизит руки):</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn" id="btnAlphaInspectMode" style="padding:5px 11px;font-size:11.5px;border-color:#2F6FE4;color:#93c5fd" title="Открыть режим пошаговой проверки 3D-руки против референса">🧪 Режим проверки (3D vs Референс)</button>
+            <button type="button" class="btn" id="btnAlphaRepeat" style="padding:5px 11px;font-size:11.5px" title="Повторить выбранную букву">🔁 Повторить</button>
+            <button type="button" class="btn" id="btnAlphaSlow" style="padding:5px 11px;font-size:11.5px" title="Замедлить показ (0.5×)">🐢 Замедлить (0.5×)</button>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-muted);cursor:pointer;margin-left:4px">
+              <input type="checkbox" id="chkAlphaAutoZoom" checked style="accent-color:#2F6FE4" />
+              Авто-зум на руки
+            </label>
+          </div>
+        </div>
+
+        <!-- Dedicated 3D vs Reference Inspection & Comparison Studio -->
+        <div id="alphaInspectPanel" style="display:none;background:linear-gradient(160deg,#0f182a 0%,#0a101d 100%);border:1.5px solid #2F6FE4;border-radius:14px;padding:14px;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:28px;font-weight:900;color:#2F6FE4" id="inspectLetterBig">А</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;color:#f8fafc" id="inspectTitle">Проверка 3D-позы: РЖЯ — «А»</div>
+                <div style="font-size:11px;color:#94a3b8" id="inspectMeta">Статический · Источник: Официальная таблица РЖЯ</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn" id="btnInspectPrev" style="padding:5px 10px;font-size:12px">◀ Пред.</button>
+              <button type="button" class="btn btn-primary" id="btnInspectPlay" style="padding:5px 12px;font-size:12px">▶ Показать</button>
+              <button type="button" class="btn" id="btnInspectHoldEnd" style="padding:5px 10px;font-size:12px" title="Зафиксировать конечную позу руки для осмотра со всех сторон">⏸ Конечная поза</button>
+              <button type="button" class="btn" id="btnInspectStop" style="padding:5px 10px;font-size:12px">⏹ Стоп</button>
+              <button type="button" class="btn" id="btnInspectNext" style="padding:5px 10px;font-size:12px">След. ▶</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center">
+            <img id="inspectRefImg" src="/assets/signs/ru/%D0%90.png" alt="Референс" style="width:130px;height:130px;border-radius:12px;border:1px solid rgba(59,130,246,0.4);background:#0e1726;object-fit:contain" />
+            <div>
+              <div style="font-size:12.5px;color:#f8fafc;line-height:1.4;margin-bottom:8px" id="inspectDesc">Описание жеста</div>
+              <div style="font-family:monospace;font-size:11px;color:#93c5fd;background:rgba(15,23,42,0.8);border:1px solid rgba(59,130,246,0.22);border-radius:8px;padding:7px 9px;line-height:1.45" id="inspectJoints">
+                Суставы [MCP, PIP, DIP, Abd]: загружаются...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alpha-grid" id="alphaLettersGrid"></div>
+
+        <h3 style="font-size:13.5px;color:var(--terracotta);margin:18px 0 6px">Базовые разговорные жесты и числа:</h3>
+        <div class="gesture-grid" id="coreGesturesGrid"></div>
+      </section>
+
+      <!-- VIEW 3: DICTIONARY & READY PHRASES (4,846 WORDS & PHRASES) -->
+      <section id="view-dictionary" class="card" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 style="margin:0;font-size:16px;color:var(--brown-soft)" data-i18n="dict_heading">Словарь жестов и готовых фраз (4 846 записей: Slovo · KRSL · ASL-LEX)</h2>
+          <span id="dictCountLabel" style="font-size:12px;color:var(--terracotta);font-weight:700"></span>
+        </div>
+
+        <!-- Quick 1-Click Filter Pills for Dictionary & Ready Phrases -->
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="dictQuickPills">
+          <button type="button" class="btn btn-primary dict-filter-pill" data-kind="" data-cat="">📚 Все записи</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="phrases" data-cat="">💬 Готовые фразы</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="signs" data-cat="Числа и цифры">🔢 Числа (0–100)</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="signs" data-cat="Дактильная азбука">🔤 Буквы азбуки (А–Я)</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="" data-cat="Приветствия">👋 Приветствия</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="" data-cat="Школа и колледж">🏫 Школа и учёба</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="" data-cat="Семья">👨‍👩‍👧 Семья</button>
+          <button type="button" class="btn dict-filter-pill" data-kind="" data-cat="Медицина и самочувствие">🏥 Медицина</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="dictSlSelect" style="flex:1;min-width:190px">
+            <option value="rsl" selected>🇷🇺 Русский жестовый — РЖЯ (1 740)</option>
+            <option value="ksl">🇰🇿 Казахский жестовый — КЖЯ (1 565)</option>
+            <option value="asl">🇺🇸 Американский жестовый — ASL (1 541)</option>
+          </select>
+          <select id="dictKindSelect" style="flex:1;min-width:170px">
+            <option value="">Все (слова + фразы)</option>
+            <option value="phrases">💬 Только готовые фразы</option>
+            <option value="signs">✋ Только отдельные жесты</option>
+          </select>
+          <select id="dictCategorySelect" style="flex:1;min-width:170px">
+            <option value="">Все категории</option>
+          </select>
+          <input type="text" id="dictSearchInput" placeholder="Поиск слова или фразы (например: буква А, привет, школа)..." style="flex:2;min-width:220px" />
+          <button type="button" class="btn btn-primary" id="btnDictSearch">Найти</button>
+        </div>
+
+        <div class="dict-grid" id="dictGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Phone Internet & Wi-Fi Connection Modal -->
+  <div class="mobile-modal-backdrop" id="mobileModal">
+    <div class="mobile-modal-card" style="max-width:540px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0;font-size:18px;color:var(--brown-soft)">📱 Как запустить Mimora на телефоне</h3>
+        <button type="button" class="btn" id="btnMobileClose" style="padding:4px 10px">✕</button>
+      </div>
+
+      <!-- Method 1: Public Internet URL (works on 4G/5G/any network without same Wi-Fi!) -->
+      <div style="background:var(--accent-soft);border:1.5px solid var(--border-strong);border-radius:14px;padding:12px 14px;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:800;color:var(--terracotta);margin-bottom:4px">
+          🌐 Способ 1 (БЕЗ общей сети Wi-Fi — через 4G / 5G / любой интернет):
+        </div>
+        <div style="font-size:12.5px;color:var(--text-main);line-height:1.4">
+          Откройте эту ссылку в браузере телефона или наведите камеру на QR-код:
+        </div>
+        <div class="mobile-url-box" id="publicMobileUrlDisplay" style="margin:8px 0;font-size:13.5px;word-break:break-all">Подключение интернет-туннеля...</div>
+        <div id="mobileQrWrap" style="display:none;text-align:center;margin:8px 0">
+          <img id="mobileQrImg" alt="QR-код для телефона" style="width:148px;height:148px;border-radius:12px;border:2px solid var(--border-strong);background:#fff;padding:6px" />
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Наведите камеру телефона на QR-код</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary" id="btnCopyPublicUrl">📋 Скопировать интернет-ссылку (4G / 5G)</button>
+        </div>
+      </div>
+
+      <!-- Method 2: Local Wi-Fi URL -->
+      <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:10px 14px">
+        <div style="font-size:12.5px;font-weight:800;color:var(--brown-soft);margin-bottom:3px">
+          📶 Способ 2 (Локально по одной сети Wi-Fi):
+        </div>
+        <div class="mobile-url-box" id="mobileUrlDisplay" style="margin:6px 0;font-size:13px;padding:7px 10px">http://192.168.0.2:8765/</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn" id="btnCopyMobileUrl" style="font-size:12px;padding:6px 12px">📋 Скопировать локальную Wi-Fi ссылку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/cwa/allcsa.js"></script>
+  <script>
+    let currentUiLang = 'ru';
+    const I18N = {
+      ru: {
+        subtitle: "3D-переводчик жестового языка · РЖЯ · КЖЯ · ASL (4 907 жестов, чисел и фраз)",
+        btn_mobile: "📱 На телефоне",
+        nav_translator: "⚡ Переводчик",
+        nav_numbers: "🔢 Числа (0–100)",
+        nav_alphabet: "🔤 Азбука (А–Я / A–Z)",
+        nav_dictionary: "📚 Словарь (4 907)",
+        nav_ready_phrases: "💬 Готовые фразы",
+        choose_avatar: "3D-персонаж:",
+        state_ready: "Готов к показу",
+        state_playing: "Показываю жесты...",
+        state_paused: "Пауза (поза сохранена)",
+        state_done: "Показ завершён",
+        state_stopped: "Остановлено",
+        drag_hint: "💡 Мышь / палец — поворот 360° · Колёсико — зум",
+        orbit_label: "🔄 Ракурс:",
+        btn_reset: "Сброс",
+        sync_title: "Подсветка слов (нажмите на слово для перехода):",
+        leg_now: "сейчас",
+        leg_done: "готово",
+        leg_next: "далее",
+        btn_play: "▶ Пуск",
+        btn_pause: "⏸ Пауза",
+        btn_resume: "▶ Продолжить",
+        btn_replay: "↻ Повторить",
+        btn_stop: "⏹ Стоп",
+        btn_restart: "↺ С начала",
+        btn_prev_sign: "← Жест",
+        btn_next_sign: "Жест →",
+        btn_repeat_sign: "🔁 Повтор",
+        speed_label: "Скорость:",
+        trans_heading: "Перевод текста в 3D-жесты",
+        input_placeholder: "Введите слово или предложение любой длины (например: Привет, как твои дела?)",
+        quick_examples_label: "💬 Повседневные фразы:",
+        btn_gen_phrase: "🎲 Сгенерировать фразу",
+        btn_more_phrases: "Все 296 готовых фраз в словаре →",
+        btn_translate: "⚡ Перевести",
+        seq_label: "Жесты по порядку (нажмите на карточку для просмотра):",
+        num_heading: "Числа и счёт (0–100) — РЖЯ · КЖЯ · ASL",
+        alpha_heading: "Дактильная азбука (А–Я / A–Z) и базовые жесты",
+        dict_heading: "Словарь жестов и готовых фраз (4 907 записей: Slovo · KRSL · ASL-LEX)"
+      },
+      kk: {
+        subtitle: "Ым-ишара тілінің 3D-аудармашысы · РЖЯ · ҚЖЯ · ASL (4 907 ым-ишара, сан және тіркес)",
+        btn_mobile: "📱 Телефонда ашу",
+        nav_translator: "⚡ Аудармашы",
+        nav_numbers: "🔢 Сандар (0–100)",
+        nav_alphabet: "🔤 Әліпби (А–Я / A–Z)",
+        nav_dictionary: "📚 Сөздік (4 907)",
+        nav_ready_phrases: "💬 Дайын тіркестер",
+        choose_avatar: "3D-кейіпкер:",
+        state_ready: "Көрсетуге дайын",
+        state_playing: "Ым-ишара көрсетілуде...",
+        state_paused: "Кідіріс (қалып сақталды)",
+        state_done: "Көрсету аяқталды",
+        state_stopped: "Тоқтатылды",
+        drag_hint: "💡 Тінтуір / саусақ — 360° бұру · Дөңгелек — үлкейту",
+        orbit_label: "🔄 Бұрыш:",
+        btn_reset: "Қалпына",
+        sync_title: "Сөздерді белгілеу (өту үшін сөзді басыңыз):",
+        leg_now: "қазір",
+        leg_done: "дайын",
+        leg_next: "кейін",
+        btn_play: "▶ Бастау",
+        btn_pause: "⏸ Кідірту",
+        btn_resume: "▶ Жалғастыру",
+        btn_replay: "↻ Қайталау",
+        btn_stop: "⏹ Тоқтату",
+        btn_restart: "↺ Басынан",
+        btn_prev_sign: "← Ишара",
+        btn_next_sign: "Ишара →",
+        btn_repeat_sign: "🔁 Қайта",
+        speed_label: "Жылдамдық:",
+        trans_heading: "Мәтінді 3D ым-ишараға аудару",
+        input_placeholder: "Кез келген сөз немесе сөйлем енгізіңіз (мысалы: Сәлем, қалыңыз қалай?)",
+        quick_examples_label: "💬 Күнделікті тіркестер:",
+        btn_gen_phrase: "🎲 Тіркес құрастыру",
+        btn_more_phrases: "Сөздіктегі барлық 296 дайын тіркес →",
+        btn_translate: "⚡ Аудару",
+        seq_label: "Ым-ишаралар реті (көру үшін карточканы басыңыз):",
+        num_heading: "Сандар мен санау (0–100) — РЖЯ · ҚЖЯ · ASL",
+        alpha_heading: "Дактильді әліпби (А–Я / A–Z) және негізгі ишаралар",
+        dict_heading: "Ым-ишаралар мен дайын тіркестер сөздігі (4 907 жазба)"
+      },
+      en: {
+        subtitle: "3D Sign Language Translator · RSL · KSL · ASL (4,907 Signs, Numbers & Phrases)",
+        btn_mobile: "📱 On Phone",
+        nav_translator: "⚡ Translator",
+        nav_numbers: "🔢 Numbers (0–100)",
+        nav_alphabet: "🔤 Alphabet (A–Z / А–Я)",
+        nav_dictionary: "📚 Dictionary (4,907)",
+        nav_ready_phrases: "💬 Ready Phrases",
+        choose_avatar: "3D Avatar:",
+        state_ready: "Ready to play",
+        state_playing: "Signing...",
+        state_paused: "Paused (pose held)",
+        state_done: "Finished",
+        state_stopped: "Stopped",
+        drag_hint: "💡 Drag — 360° rotate · Scroll — zoom",
+        orbit_label: "🔄 Angle:",
+        btn_reset: "Reset",
+        sync_title: "Word Sync (click any word to jump):",
+        leg_now: "now",
+        leg_done: "done",
+        leg_next: "next",
+        btn_play: "▶ Play",
+        btn_pause: "⏸ Pause",
+        btn_resume: "▶ Resume",
+        btn_replay: "↻ Replay",
+        btn_stop: "⏹ Stop",
+        btn_restart: "↺ Restart",
+        btn_prev_sign: "← Sign",
+        btn_next_sign: "Sign →",
+        btn_repeat_sign: "🔁 Repeat",
+        speed_label: "Speed:",
+        trans_heading: "Translate Text to 3D Sign Language",
+        input_placeholder: "Enter a word or sentence of any length (e.g. Hello, how are you?)",
+        quick_examples_label: "💬 Everyday phrases:",
+        btn_gen_phrase: "🎲 Generate phrase",
+        btn_more_phrases: "All 296 ready phrases in dictionary →",
+        btn_translate: "⚡ Translate",
+        seq_label: "Sign Sequence (click any card to preview):",
+        num_heading: "Numbers & Counting (0–100) — RSL · KSL · ASL",
+        alpha_heading: "Fingerspelling Alphabet & Core Gestures",
+        dict_heading: "Sign & Ready Phrase Dictionary (4,907 Entries)"
+      }
+    };
+
+    const AV_NAMES_BY_UI = {
+      ru: { marc: 'Марк', anna: 'Анна', luna: 'Луна', francoise: 'Франсуаза', siggi: 'Сигги' },
+      kk: { marc: 'Марк', anna: 'Анна', luna: 'Луна', francoise: 'Франсуаза', siggi: 'Сигги' },
+      en: { marc: 'Marc', anna: 'Anna', luna: 'Luna', francoise: 'Francoise', siggi: 'Siggi' }
+    };
+    const AV_NAMES = AV_NAMES_BY_UI.ru;
+
+    const $ = id => document.getElementById(id);
+    let currentTargetSl = 'rsl';
+    let lastPlayedSigml = '';
+    let lastTranslationData = null;
+    let alphabetsData = null;
+    let currentAlphaLang = 'rsl';
+
+    // Real-time CWASA Engine State (Strictly in SECONDS, Single-Scheduler Anti-Jitter Lock)
+    window.customPlaybackSpeed = 1.0;
+    window.cwasaGUI = null;
+    window.cwasaAvatar = null;
+    window.activeSignAnim = null;
+    let isPaused = true;            // nothing plays until the user presses «Пуск»
+    let playbackFinished = false;   // true once the whole sentence has been shown
+    let _playRequested = false;     // true while a user-started playback is running/compiling
+    let isScrubbing = false;
+    let currentSignIdx = 0;
+    let currentFrameIdx = 0;
+    let currentTimeSec = 0.0;
+    let totalFramesCount = 0;
+    let totalDurationMs = 0;
+    let totalDurationSec = 0.0;
+    let singleSignOverride = false;
+
+    // Dark IT Style (night) by default, with Day / Night toggle
+    function applyTheme(theme) {
+      const mode = (theme === 'day') ? 'day' : 'night';
+      document.documentElement.setAttribute('data-theme', mode);
+      $('btnThemeDay').classList.toggle('active', mode === 'day');
+      $('btnThemeNight').classList.toggle('active', mode === 'night');
+      try { localStorage.setItem('mimora_theme_it', mode); } catch (_e) {}
+    }
+    $('btnThemeDay').addEventListener('click', () => applyTheme('day'));
+    $('btnThemeNight').addEventListener('click', () => applyTheme('night'));
+    try {
+      const savedTheme = localStorage.getItem('mimora_theme_it');
+      applyTheme(savedTheme === 'day' ? 'day' : 'night');
+    } catch (_e) {
+      applyTheme('night');
+    }
+
+    function formatTimeMs(ms) {
+      if (!ms || ms < 0) return "00:00.0";
+      const totalSec = ms / 1000;
+      const mins = Math.floor(totalSec / 60);
+      const secs = Math.floor(totalSec % 60);
+      const tenths = Math.floor((totalSec - Math.floor(totalSec)) * 10);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+    }
+
+    function formatSecShort(sec) {
+      if (!sec || sec < 0) return "0.0";
+      return Number(sec).toFixed(1);
+    }
+
+    // Hook directly into CWASA's internal AvatarGUI, SigningAvatar, and AnimScheduler
+    // Enforces a strict single-scheduler lock so two schedulers (e.g. ambient + sign) NEVER fight or shake the 3D model.
+    function installCWASAHooks() {
+      try {
+        const cwaenv = window.getCWAEnv && window.getCWAEnv();
+        if (!cwaenv) return;
+        const AvatarGUI = cwaenv.get("AvatarGUI");
+        const SigningAvatar = cwaenv.get("SigningAvatar");
+        const AnimScheduler = cwaenv.get("AnimScheduler");
+        const AGI = cwaenv.get("AGI");
+        const FourCC = cwaenv.get("FourCC");
+
+        // Remove CWASA's artificial 500ms-per-sign throttling delay so animations compile in ~15ms instead of 3-4 seconds.
+        // This prevents overlapping background queues and eliminates double-restarts & skeleton corruption.
+        if (AGI) {
+          AGI.delayTime = function() { return 0; };
+        }
+
+        // =====================================================================
+        // BIOMECHANICAL SKELETAL CONSTRAINT & FOREARM TWIST FIX (CWASA Skeleton)
+        // =====================================================================
+        const Skeleton = cwaenv.get("Skeleton");
+        if (Skeleton && Skeleton.prototype && !Skeleton.prototype._rsBiomechHooked) {
+          // 1. Fix CWASA's GPU forearm/shoulder twist shader bug (w < 0 hemisphere flip causing 300-deg candy-wrapper spiral)
+          // IMPORTANT: Only overwrite twistData[b4+0] (rotX) and twistData[b4+1] (rotW) — NEVER touch twistData[b4+2] (parentID) or twistData[b4+3] (flags)!
+          const origUpdateTwist = Skeleton.prototype.updateTwistData;
+          if (origUpdateTwist) {
+            Skeleton.prototype.updateTwistData = function() {
+              const res = origUpdateTwist.call(this);
+              if (this.twistData && this.bones) {
+                const NB = this.bones.length;
+                for (let b = 0; b < NB; b++) {
+                  const b4 = b * 4;
+                  const flags = this.twistData[b4 + 3];
+                  if (flags !== 1) {
+                    let tx = this.twistData[b4 + 0];
+                    let tw = this.twistData[b4 + 1];
+                    // Ensure quaternion is in the positive w >= 0 hemisphere so atan2(tx, tw) in the GPU vertex shader never wraps by 300 degrees!
+                    if (tw < 0) {
+                      tx = -tx;
+                      tw = -tw;
+                    }
+                    const maxSinHalf = (this.bones[b] && this.bones[b].doesWristTwist && this.bones[b].doesWristTwist()) ? 0.48 : 0.36;
+                    if (tx > maxSinHalf) {
+                      tx = maxSinHalf;
+                      tw = Math.sqrt(Math.max(0, 1.0 - tx * tx));
+                    } else if (tx < -maxSinHalf) {
+                      tx = -maxSinHalf;
+                      tw = Math.sqrt(Math.max(0, 1.0 - tx * tx));
+                    }
+                    this.twistData[b4 + 0] = tx;
+                    this.twistData[b4 + 1] = tw;
+                  }
+                }
+              }
+              return res;
+            };
+          }
+
+          // 2. Clamp wrist swing & twist on LWRI / RWRI before skinning matrices are calculated
+          const origSetBones = Skeleton.prototype.setBones;
+          if (origSetBones) {
+            Skeleton.prototype.setBones = function(trsets) {
+              if (trsets && this.getBoneBy4CC) {
+                for (let k = 0; k < trsets.length; k++) {
+                  const tr = trsets[k];
+                  if (!tr || !tr.getFourCC) continue;
+                  const b = this.getBoneBy4CC(tr.getFourCC());
+                  if (!b) continue;
+                  const idStr = (typeof b.idStr === "function") ? b.idStr() : (b.tag || "");
+                  if (idStr === "LWRI" || idStr === "RWRI") {
+                    const q = (typeof tr.rot === "function") ? tr.rot() : (tr.rot || (tr.getRotation && tr.getRotation()));
+                    const xyzw = q && q.xyzw;
+                    if (!xyzw) continue;
+                    if (xyzw[3] < 0) {
+                      xyzw[0] = -xyzw[0];
+                      xyzw[1] = -xyzw[1];
+                      xyzw[2] = -xyzw[2];
+                      xyzw[3] = -xyzw[3];
+                    }
+                    let qx = xyzw[0], qy = xyzw[1], qz = xyzw[2], qw = Math.max(1e-4, xyzw[3]);
+                    const twistNorm = Math.hypot(qx, qw);
+                    let tx = qx / twistNorm, tw = qw / twistNorm;
+                    let sy = qy * tw - qz * tx;
+                    let sz = qz * tw + qy * tx;
+                    let sw = twistNorm;
+                    const maxTwistSin = 0.50; // ~60 deg max wrist roll
+                    if (tx > maxTwistSin) {
+                      tx = maxTwistSin;
+                      tw = Math.sqrt(1.0 - tx * tx);
+                    } else if (tx < -maxTwistSin) {
+                      tx = -maxTwistSin;
+                      tw = Math.sqrt(1.0 - tx * tx);
+                    }
+                    const swingMag = Math.hypot(sy, sz);
+                    const maxSwingSin = 0.45; // ~53 deg max wrist flexion/extension
+                    if (swingMag > maxSwingSin) {
+                      const scale = maxSwingSin / swingMag;
+                      sy *= scale;
+                      sz *= scale;
+                      sw = Math.sqrt(Math.max(0, 1.0 - sy * sy - sz * sz));
+                    }
+                    xyzw[0] = sw * tx;
+                    xyzw[1] = sy * tw + sz * tx;
+                    xyzw[2] = sz * tw - sy * tx;
+                    xyzw[3] = sw * tw;
+                  }
+                }
+              }
+              return origSetBones.call(this, trsets);
+            };
+          }
+          Skeleton.prototype._rsBiomechHooked = true;
+        }
+
+        if (AnimScheduler && AnimScheduler.prototype && !AnimScheduler.prototype._rsNoJitterHooked) {
+          const origNextStep = AnimScheduler.prototype._doNextStep;
+          AnimScheduler.prototype._doNextStep = function(clknow) {
+            if (this._aborted) return;
+            const av = window.cwasaAvatar;
+            // If this scheduler is no longer the active curAnimScheduler, abort immediately without calling _doneAnim()
+            if (av && av.curAnimScheduler && av.curAnimScheduler !== this) {
+              this._aborted = true;
+              this.isStopped = true;
+              return;
+            }
+            // Never let non-reporting ambientScheduler overwrite an active or paused sign animation
+            if (!this.reporting && window.activeSignAnim && (isPaused || isScrubbing)) {
+              this._aborted = true;
+              this.isStopped = true;
+              return;
+            }
+            return origNextStep.call(this, clknow);
+          };
+          AnimScheduler.prototype._rsNoJitterHooked = true;
+        }
+
+        if (AvatarGUI && AvatarGUI.prototype && !AvatarGUI.prototype._rsHooked) {
+          const origStart = AvatarGUI.prototype.startAvatar;
+          AvatarGUI.prototype.startAvatar = function() {
+            this.ambIdle = false;
+            window.cwasaGUI = this;
+            window.cwasaAvatar = this.avatar;
+            if (this.avatar) {
+              this.avatar.speedFun = () => window.customPlaybackSpeed || 1.0;
+            }
+            return origStart.apply(this, arguments);
+          };
+          AvatarGUI.prototype._rsHooked = true;
+        }
+
+        if (SigningAvatar && SigningAvatar.prototype && !SigningAvatar.prototype._rsHooked) {
+          const origPlayGSiGML = SigningAvatar.prototype.playGSiGML;
+          if (origPlayGSiGML) {
+            SigningAvatar.prototype.playGSiGML = function(sigmlText) {
+              if (this.ambientScheduler) {
+                this.ambientScheduler._aborted = true;
+                this.ambientScheduler.isStopped = true;
+              }
+              if (this.curAnimScheduler) {
+                this.curAnimScheduler._aborted = true;
+                this.curAnimScheduler.isStopped = true;
+                this.curAnimScheduler = null;
+              }
+              const res = origPlayGSiGML.call(this, sigmlText);
+              if (this.jCAS) {
+                this.jCAS._reqId = window._activeSigmlReqId || 1;
+              }
+              return res;
+            };
+          }
+
+          // Wait until ALL signs in the SiGML stream are compiled before switching animation,
+          // enforce inter-frame quaternion continuity (no 360-deg sign-boundary pops),
+          // and guarantee switchAnimation is called AT MOST ONCE per request!
+          function get4ccStr(tr) {
+            const raw = tr && tr.getFourCC && tr.getFourCC();
+            if (raw === undefined || raw === null) return '';
+            if (typeof raw === 'string') return raw;
+            return (FourCC && typeof FourCC.fourCCStr === 'function') ? FourCC.fourCCStr(raw) : String(raw);
+          }
+
+          function getQuatArr(tr) {
+            const q = tr && tr.getRotation && tr.getRotation();
+            if (!q) return null;
+            if (Array.isArray(q) || ArrayBuffer.isView(q)) return q;
+            return q.xyzw || null;
+          }
+
+          function getFrameTRSets(frm) {
+            if (!frm) return null;
+            return (typeof frm.getTRSets === 'function') ? frm.getTRSets() : (frm.trSets || frm.trsets || null);
+          }
+
+          function enforceAnimQuaternionContinuity(anim) {
+            if (!anim || !anim.frames || anim.frames.length < 2 || anim._qContinuityFixed) return;
+            const frms = anim.frames;
+            for (let f = 1; f < frms.length; f++) {
+              const prevTrs = getFrameTRSets(frms[f - 1]);
+              const currTrs = getFrameTRSets(frms[f]);
+              if (!prevTrs || !currTrs) continue;
+              const bLen = Math.min(prevTrs.length, currTrs.length);
+              for (let b = 0; b < bLen; b++) {
+                const pq = getQuatArr(prevTrs[b]);
+                const cq = getQuatArr(currTrs[b]);
+                if (!pq || !cq) continue;
+                const dot = pq[0] * cq[0] + pq[1] * cq[1] + pq[2] * cq[2] + pq[3] * cq[3];
+                if (dot < 0) {
+                  cq[0] = -cq[0];
+                  cq[1] = -cq[1];
+                  cq[2] = -cq[2];
+                  cq[3] = -cq[3];
+                }
+              }
+            }
+            anim._qContinuityFixed = true;
+          }
+
+          // =====================================================================
+          // EXACT 3-PHALANX PER-FINGER POSE & SLERP TRANSITION ENGINE
+          // =====================================================================
+          function quatFromFlexAbd(flexDeg, abdDeg = 0) {
+            const clampedFlex = Math.max(0, Math.min(108, flexDeg || 0));
+            const clampedAbd = Math.max(-28, Math.min(48, abdDeg || 0));
+            const halfF = (clampedFlex * Math.PI) / 360.0;
+            const halfA = (clampedAbd * Math.PI) / 360.0;
+            const sf = Math.sin(halfF), cf = Math.cos(halfF);
+            const sa = -Math.sin(halfA), ca = Math.cos(halfA); // -Y rotation abducts radially (+Z)
+            // Multiply q_abd([0, sa, 0, ca]) * q_flex([0, 0, sf, cf])
+            return [
+              sa * sf,
+              sa * cf,
+              ca * sf,
+              ca * cf
+            ];
+          }
+
+          function slerpQuat4(q0, q1, t) {
+            let x0 = q0[0], y0 = q0[1], z0 = q0[2], w0 = q0[3];
+            let x1 = q1[0], y1 = q1[1], z1 = q1[2], w1 = q1[3];
+            let dot = x0 * x1 + y0 * y1 + z0 * z1 + w0 * w1;
+            if (dot < 0) {
+              dot = -dot;
+              x1 = -x1; y1 = -y1; z1 = -z1; w1 = -w1;
+            }
+            if (dot > 0.9995) {
+              const rx = x0 + t * (x1 - x0);
+              const ry = y0 + t * (y1 - y0);
+              const rz = z0 + t * (z1 - z0);
+              const rw = w0 + t * (w1 - w0);
+              const n = Math.hypot(rx, ry, rz, rw) || 1;
+              return [rx / n, ry / n, rz / n, rw / n];
+            }
+            const theta0 = Math.acos(Math.min(1, Math.max(-1, dot)));
+            const theta = theta0 * t;
+            const sinTheta = Math.sin(theta);
+            const sinTheta0 = Math.sin(theta0);
+            const s0 = Math.cos(theta) - dot * sinTheta / sinTheta0;
+            const s1 = sinTheta / sinTheta0;
+            return [
+              s0 * x0 + s1 * x1,
+              s0 * y0 + s1 * y1,
+              s0 * z0 + s1 * z1,
+              s0 * w0 + s1 * w1
+            ];
+          }
+
+          function decodeCwasaGloss(str) {
+            if (!str) return '';
+            const win1252 = {
+              0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x02C6:0x88,
+              0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,0x201C:0x93,
+              0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,0x203A:0x9B,
+              0x0153:0x9C,0x017E:0x9E,0x0178:0x9F
+            };
+            try {
+              const bytes = new Uint8Array([...str].map(ch => {
+                const cp = ch.charCodeAt(0);
+                return win1252[cp] !== undefined ? win1252[cp] : (cp & 0xff);
+              }));
+              return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+            } catch (_e) {
+              return str;
+            }
+          }
+
+          function findAlphabetPoseByGloss(gloss, signIdx) {
+            if (!window.alphabetsDataRef) return null;
+            const candidates = [];
+            if (window._lastSigmlGlosses && signIdx !== undefined && window._lastSigmlGlosses[signIdx]) {
+              candidates.push(window._lastSigmlGlosses[signIdx]);
+            }
+            if (gloss) {
+              candidates.push(String(gloss));
+              const decoded = decodeCwasaGloss(String(gloss));
+              if (decoded && decoded !== gloss) candidates.push(decoded);
+            }
+            for (const cand of candidates) {
+              const g = cand.toUpperCase().trim();
+              for (const slKey of ['rsl', 'ksl', 'asl']) {
+                const arr = window.alphabetsDataRef[slKey] || [];
+                for (const item of arr) {
+                  const ig = (item.gloss || '').toUpperCase();
+                  const expectedXmlG = (slKey.toUpperCase() + '_' + item.letter).toUpperCase();
+                  if (g === ig || g === expectedXmlG) {
+                    return item.handPose || null;
+                  }
+                }
+              }
+            }
+            return null;
+          }
+
+          const AVATAR_BIND_ROTS = {
+            marc: {
+              RTH2: [0, 0, 0.01754, 0.999846], RTH3: [0, 0, 0.031411, 0.999507],
+              RIF1: [-0.001207, 0.040269, 0.029951, 0.998739],
+              RMF1: [0.001219, -0.020579, 0.059149, 0.998036],
+              RRF1: [0.005439, -0.077993, 0.069354, 0.994524],
+              RPF1: [0.007245, -0.13379, 0.053591, 0.989533],
+            },
+            anna: {
+              RTH2: [0, 0, 0.01754, 0.999846], RTH3: [0, 0, 0.031411, 0.999507],
+              RIF1: [-0.001207, 0.040269, 0.029951, 0.998739],
+              RMF1: [0.001219, -0.020579, 0.059149, 0.998036],
+              RRF1: [0.005439, -0.077993, 0.069354, 0.994524],
+              RPF1: [0.007245, -0.13379, 0.053591, 0.989533],
+            },
+            francoise: {
+              RTH2: [0, 0, 0.017496, 0.999847], RTH3: [0, 0, 0.043658, 0.999047],
+              RIF1: [-0.02023, -0.06379, 0.057539, 0.996098],
+              RMF1: [0.010434, -0.086191, 0.071948, 0.993623],
+              RRF1: [0.024058, -0.048047, 0.084685, 0.994958],
+              RPF1: [0.042439, -0.024741, 0.174469, 0.983437],
+            },
+            luna: {
+              RTH2: [0, 0, 0.019939, 0.999801], RTH3: [0, 0, -0.123636, 0.992328],
+              RIF1: [0.000899, 0.099863, -0.008952, 0.994961],
+              RMF1: [-0.000715, 0.07192, 0.009905, 0.997361],
+              RRF1: [0.00098, -0.034981, 0.027992, 0.998995],
+              RPF1: [0.00285, -0.073008, 0.038894, 0.996569],
+            },
+            siggi: {
+              RTH2: [0, 0, 0.019939, 0.999801], RTH3: [0, 0, -0.123636, 0.992328],
+              RIF1: [0.000899, 0.099863, -0.008952, 0.994961],
+              RMF1: [-0.000715, 0.07192, 0.009905, 0.997361],
+              RRF1: [0.00098, -0.034981, 0.027992, 0.998995],
+              RPF1: [0.00285, -0.073008, 0.038894, 0.996569],
+            },
+          };
+
+          function quatMul4(a, b) {
+            return [
+              a[3]*b[0] + a[0]*b[3] + a[1]*b[2] - a[2]*b[1],
+              a[3]*b[1] - a[0]*b[2] + a[1]*b[3] + a[2]*b[0],
+              a[3]*b[2] + a[0]*b[1] - a[1]*b[0] + a[2]*b[3],
+              a[3]*b[3] - a[0]*b[0] - a[1]*b[1] - a[2]*b[2],
+            ];
+          }
+
+          function applyExactAlphabetHandPoses(anim) {
+            if (!anim || !anim.frames || !anim.signs || anim._exactPosesApplied) return;
+            const frms = anim.frames;
+            const avKey = (typeof currentAvatar === 'string' && AVATAR_BIND_ROTS[currentAvatar]) ? currentAvatar : 'marc';
+            const avBinds = AVATAR_BIND_ROTS[avKey];
+            const FINGER_BONES = {
+              index:  ['RIF1', 'RIF2', 'RIF3'],
+              middle: ['RMF1', 'RMF2', 'RMF3'],
+              ring:   ['RRF1', 'RRF2', 'RRF3'],
+              pinky:  ['RPF1', 'RPF2', 'RPF3'],
+            };
+
+            // 1. Apply exact 3-phalanx finger quaternions + smooth SLERP transitions for every alphabet sign
+            for (let sIdx = 0; sIdx < anim.signs.length; sIdx++) {
+              const sg = anim.signs[sIdx];
+              const pose = findAlphabetPoseByGloss(sg.gloss, sIdx);
+              if (!pose) continue;
+
+              const fLo = Math.max(0, sg.fLo || 0);
+              const fHi = Math.min(frms.length - 1, sg.fHi !== undefined ? sg.fHi : fLo);
+              const span = Math.max(1, fHi - fLo + 1);
+              const rampIn = Math.max(1, Math.floor(span * 0.22));
+              const rampOut = Math.max(1, Math.floor(span * 0.14));
+              const holdStart = fLo + rampIn;
+              const holdEnd = Math.max(holdStart, fHi - rampOut);
+
+              // Target quaternions per finger bone (bind-pose * local flex/abduct)
+              const targetMap = {};
+              for (const [fName, boneNames] of Object.entries(FINGER_BONES)) {
+                const arr = pose[fName] || [0, 0, 0, 0];
+                const abd = arr.length > 3 ? arr[3] : 0;
+                const qMcp = quatFromFlexAbd(arr[0], abd);
+                targetMap[boneNames[0]] = avBinds[boneNames[0]] ? quatMul4(avBinds[boneNames[0]], qMcp) : qMcp;
+                targetMap[boneNames[1]] = quatFromFlexAbd(arr[1], 0);
+                targetMap[boneNames[2]] = quatFromFlexAbd(arr[2], 0);
+              }
+              // Clamp thumb distal phalanges RTH2 / RTH3 from pose (bind-pose relative)
+              const th = pose.thumb || [15, 10, 0, 0];
+              const qTh2 = quatFromFlexAbd(Math.min(72, th[1] || 0), 0);
+              const qTh3 = quatFromFlexAbd(Math.min(72, th[2] || 0), 0);
+              targetMap['RTH2'] = avBinds['RTH2'] ? quatMul4(avBinds['RTH2'], qTh2) : qTh2;
+              targetMap['RTH3'] = avBinds['RTH3'] ? quatMul4(avBinds['RTH3'], qTh3) : qTh3;
+
+              // Capture entry frame bone rotations for smooth SLERP into hold
+              const entryRot = {};
+              const entryTrs = getFrameTRSets(frms[fLo]);
+              if (entryTrs) {
+                for (const tr of entryTrs) {
+                  const fn = get4ccStr(tr);
+                  const xyzw = fn && targetMap[fn] && getQuatArr(tr);
+                  if (xyzw) entryRot[fn] = [xyzw[0], xyzw[1], xyzw[2], xyzw[3]];
+                }
+              }
+
+              // Capture exit frame bone rotations for smooth SLERP out to next sign (only if multi-sign)
+              const exitRot = {};
+              const isLastSign = (sIdx === anim.signs.length - 1);
+              if (!isLastSign) {
+                const exitTrs = getFrameTRSets(frms[fHi]);
+                if (exitTrs) {
+                  for (const tr of exitTrs) {
+                    const fn = get4ccStr(tr);
+                    const xyzw = fn && targetMap[fn] && getQuatArr(tr);
+                    if (xyzw) exitRot[fn] = [xyzw[0], xyzw[1], xyzw[2], xyzw[3]];
+                  }
+                }
+              }
+
+              for (let f = fLo; f <= fHi; f++) {
+                const trs = getFrameTRSets(frms[f]);
+                if (!trs) continue;
+                for (const tr of trs) {
+                  const fn = get4ccStr(tr);
+                  const tq = fn && targetMap[fn];
+                  const xyzw = tq && getQuatArr(tr);
+                  if (!xyzw) continue;
+
+                  let finalQ = tq;
+                  if (f < holdStart && entryRot[fn]) {
+                    const alpha = (f - fLo) / Math.max(1, holdStart - fLo);
+                    const smooth = alpha * alpha * (3 - 2 * alpha);
+                    finalQ = slerpQuat4(entryRot[fn], tq, smooth);
+                  } else if (!isLastSign && f > holdEnd && exitRot[fn]) {
+                    const alpha = (f - holdEnd) / Math.max(1, fHi - holdEnd);
+                    const smooth = alpha * alpha * (3 - 2 * alpha);
+                    finalQ = slerpQuat4(tq, exitRot[fn], smooth);
+                  }
+                  xyzw[0] = finalQ[0];
+                  xyzw[1] = finalQ[1];
+                  xyzw[2] = finalQ[2];
+                  xyzw[3] = finalQ[3];
+                }
+              }
+            }
+
+            // 2. Anatomical safety clamp across ALL frames: prevent negative/hyperextended Z-flexion on finger phalanges
+            const CLAMP_PHALANX = new Set([
+              'RIF1', 'RIF2', 'RIF3', 'RMF1', 'RMF2', 'RMF3',
+              'RRF1', 'RRF2', 'RRF3', 'RPF1', 'RPF2', 'RPF3',
+              'LIF1', 'LIF2', 'LIF3', 'LMF1', 'LMF2', 'LMF3',
+              'LRF1', 'LRF2', 'LRF3', 'LPF1', 'LPF2', 'LPF3'
+            ]);
+            for (const frm of frms) {
+              const trs = getFrameTRSets(frm);
+              if (!trs) continue;
+              for (const tr of trs) {
+                const fn = get4ccStr(tr);
+                if (!fn || !CLAMP_PHALANX.has(fn)) continue;
+                const xyzw = getQuatArr(tr);
+                if (!xyzw) continue;
+                if (xyzw[3] < 0) {
+                  xyzw[0] = -xyzw[0]; xyzw[1] = -xyzw[1]; xyzw[2] = -xyzw[2]; xyzw[3] = -xyzw[3];
+                }
+                // Prevent hyperextension (negative Z flexion < -10 deg) or extreme over-flexion (> 112 deg)
+                if (xyzw[2] < -0.09) {
+                  xyzw[2] = -0.09;
+                  const n = Math.hypot(xyzw[0], xyzw[1], xyzw[2], xyzw[3]) || 1;
+                  xyzw[0] /= n; xyzw[1] /= n; xyzw[2] /= n; xyzw[3] /= n;
+                } else if (xyzw[2] > 0.83) {
+                  xyzw[2] = 0.83;
+                  const n = Math.hypot(xyzw[0], xyzw[1], xyzw[2], xyzw[3]) || 1;
+                  xyzw[0] /= n; xyzw[1] /= n; xyzw[2] /= n; xyzw[3] /= n;
+                }
+              }
+            }
+
+            // 3. Extend single-sign alphabet pose hold to ~1.25s (1240ms) so the user can clearly see the final pose
+            if (anim.signs.length === 1 && frms.length >= 2) {
+              const sg0 = anim.signs[0];
+              if (findAlphabetPoseByGloss(sg0.gloss, 0)) {
+                const lastFrm = frms[frms.length - 1];
+                if (lastFrm && lastFrm.constructor && typeof lastFrm.constructor.create === 'function') {
+                  const rawDur = typeof lastFrm.getDuration === 'function' ? lastFrm.getDuration() : 40;
+                  const stepDur = rawDur > 5 ? rawDur : 40; // CWASA timestamps/durations are in ms
+                  let curTime = (typeof lastFrm.getTime === 'function' ? lastFrm.getTime() : 0) + stepDur;
+                  const trs = getFrameTRSets(lastFrm);
+                  const mph = typeof lastFrm.getMorphs === 'function' ? lastFrm.getMorphs() : lastFrm.morphs;
+                  while (curTime < 1240 && frms.length < 120) {
+                    const cloned = lastFrm.constructor.create(curTime, stepDur, trs, mph);
+                    cloned.sign = lastFrm.sign;
+                    frms.push(cloned);
+                    curTime += stepDur;
+                  }
+                  anim.fCount = frms.length;
+                  sg0.fHi = frms.length;
+                  if (typeof anim.setTimeLimit === 'function') {
+                    anim.setTimeLimit();
+                  }
+                }
+              }
+            }
+            anim._exactPosesApplied = true;
+          }
+
+          const origNotifyFrame = SigningAvatar.prototype.notifyFrame;
+          if (origNotifyFrame && !SigningAvatar.prototype._rsNotifyGuard) {
+            SigningAvatar.prototype.notifyFrame = function(sg, fr) {
+              if (!this.curAnimScheduler) return;
+              return origNotifyFrame.call(this, sg, fr);
+            };
+            SigningAvatar.prototype._rsNotifyGuard = true;
+          }
+
+          const origAcceptSign = SigningAvatar.prototype.acceptJSONCASSign;
+          if (origAcceptSign) {
+            SigningAvatar.prototype.acceptJSONCASSign = function(jsonsign, msgpfx) {
+              if (!this.jCAS) return;
+              this.jCAS.playStarted = true;
+              return origAcceptSign.call(this, jsonsign, msgpfx);
+            };
+          }
+
+          const origAcceptEnd = SigningAvatar.prototype.acceptJSONCASEndSignStream;
+          if (origAcceptEnd) {
+            SigningAvatar.prototype.acceptJSONCASEndSignStream = function(msgpfx, qual) {
+              if (!this.jCAS || !this.jCAS.anim) return;
+              const anim = this.jCAS.anim;
+              const reqId = this.jCAS._reqId;
+              const res = origAcceptEnd.call(this, msgpfx, qual);
+              if (reqId && window._activeSigmlReqId && reqId !== window._activeSigmlReqId) {
+                return res;
+              }
+              if (anim && anim.hasFrames && anim.hasFrames() && !anim._alreadySwitched) {
+                applyExactAlphabetHandPoses(anim);
+                enforceAnimQuaternionContinuity(anim);
+                anim._alreadySwitched = true;
+                window.activeSignAnim = anim;
+                refreshTimelineMetadata(anim);
+                isPaused = false;
+                this.switchAnimation(anim);
+              }
+              return res;
+            };
+          }
+
+          const origSwitchAv = SigningAvatar.prototype.switchAvatar;
+          if (origSwitchAv) {
+            SigningAvatar.prototype.switchAvatar = function(av) {
+              window.activeSignAnim = null;
+              _compiledSigmlXml = '';
+              isPaused = true;
+              this.pendingCASAnim = null;
+              this.jCAS = null;
+              if (this.ambientScheduler) {
+                this.ambientScheduler._aborted = true;
+                this.ambientScheduler.isStopped = true;
+              }
+              if (this.curAnimScheduler) {
+                this.curAnimScheduler._aborted = true;
+                this.curAnimScheduler.isStopped = true;
+                this.curAnimScheduler = null;
+              }
+              return origSwitchAv.call(this, av);
+            };
+          }
+
+          const origDonePlay = SigningAvatar.prototype.donePlay;
+          if (origDonePlay) {
+            SigningAvatar.prototype.donePlay = function() {
+              if (!this.curAnimScheduler) {
+                this.curAnimScheduler = { reporting: false };
+              }
+              return origDonePlay.apply(this, arguments);
+            };
+          }
+
+          const origSwitch = SigningAvatar.prototype.switchAnimation;
+          SigningAvatar.prototype.switchAnimation = function(casanim) {
+            window.cwasaAvatar = this;
+            if (this.avGUI) this.avGUI.ambIdle = false;
+            this.speedFun = () => window.customPlaybackSpeed || 1.0;
+            // Cleanly abort any existing ambientScheduler before switching
+            if (this.ambientScheduler) {
+              this.ambientScheduler._aborted = true;
+              this.ambientScheduler.isStopped = true;
+            }
+            if (this.curAnimScheduler) {
+              this.curAnimScheduler._aborted = true;
+              this.curAnimScheduler.isStopped = true;
+              this.curAnimScheduler = null;
+            }
+            const res = origSwitch.apply(this, arguments);
+            if (this.curAnimScheduler) {
+              this.curAnimScheduler._aborted = false;
+              this.curAnimScheduler._getSpeed = () => window.customPlaybackSpeed || 1.0;
+            }
+            if (casanim && casanim.signs && casanim.signs.length > 0 && casanim.signs[0].gloss !== "ALL_FRAMES") {
+              window.activeSignAnim = casanim;
+              isPaused = false;
+              updatePlayPauseButton();
+              refreshTimelineMetadata(casanim);
+            }
+            return res;
+          };
+
+          const origStartAmb = SigningAvatar.prototype.startAmbientAnimation;
+          SigningAvatar.prototype.startAmbientAnimation = function() {
+            if (this.avGUI) this.avGUI.ambIdle = false;
+            // If we already have a completed sign animation on screen, hold its final calm pose instead of looping ambient motion
+            if (window.activeSignAnim && window.activeSignAnim.fCount > 0) {
+              return;
+            }
+            if (this.ambientScheduler) {
+              this.ambientScheduler._aborted = false;
+            }
+            return origStartAmb.apply(this, arguments);
+          };
+
+          const origStartCam = SigningAvatar.prototype.startNewCamera;
+          SigningAvatar.prototype.startNewCamera = function() {
+            const res = origStartCam.apply(this, arguments);
+            // Disable CWASA's default canvas mouse/touch handlers so our 360° 3D Orbit Camera controls smoothly without conflict
+            if (this.canvasEl) {
+              this.canvasEl.onmousedown = null;
+              this.canvasEl.onmousemove = null;
+              this.canvasEl.onmouseup = null;
+              this.canvasEl.onmouseover = null;
+              this.canvasEl.onmouseout = null;
+              if (this.camera) {
+                this.canvasEl.removeEventListener('touchstart', this.camera.touchstart, false);
+                this.canvasEl.removeEventListener('touchend', this.camera.touchend, false);
+                this.canvasEl.removeEventListener('touchmove', this.camera.touchmove, false);
+              }
+              this.canvasEl.style.touchAction = 'none';
+              this.canvasEl.style.cursor = 'grab';
+            }
+            setTimeout(() => syncCameraToCWASA(false), 10);
+            return res;
+          };
+
+          const origDraw = SigningAvatar.prototype.draw;
+          SigningAvatar.prototype.draw = function(frame, deltaclk) {
+            syncCameraToCWASA(false);
+            return origDraw.call(this, frame, deltaclk);
+          };
+
+          SigningAvatar.prototype._rsHooked = true;
+        }
+      } catch (err) {
+        console.warn("CWASA hook error:", err);
+      }
+    }
+
+    // =========================================================================
+    // 360° 3D ORBIT CAMERA & MULTI-ANGLE CONTROLLER (Mouse + Touch + Pinch-Zoom)
+    // =========================================================================
+    const CAM_PRESETS = {
+      front:   { yaw: 5,   pitch: 16, radius: 3.15, x: 0, y: 0.23 },
+      hands:   { yaw: 5,   pitch: 11, radius: 2.18, x: 0, y: 0.23 },
+      left45:  { yaw: -45, pitch: 15, radius: 2.95, x: 0, y: 0.22 },
+      right45: { yaw: 45,  pitch: 15, radius: 2.95, x: 0, y: 0.22 },
+      side80:  { yaw: 80,  pitch: 14, radius: 3.00, x: 0, y: 0.22 }
+    };
+    const camState = { yaw: 5, pitch: 16, radius: 3.15, x: 0, y: 0.23 };
+
+    function syncCameraToCWASA(redrawNow = true) {
+      const av = window.cwasaAvatar;
+      if (!av || !av.camera) return;
+      try {
+        const cwaenv = window.getCWAEnv && window.getCWAEnv();
+        const AvatarCamera = cwaenv && cwaenv.get("AvatarCamera");
+        const cam = av.camera;
+        cam.dragMode = -1;
+        cam.initCamRots = null;
+        if (AvatarCamera && AvatarCamera.createRotation) {
+          cam.qCamRot = AvatarCamera.createRotation(cam.Y_UNIT, 0);
+          cam.vRotTot = 0;
+          cam.hRotTot = 0;
+          cam.applyRotsOnVertAndHoriz(camState.yaw, -camState.pitch);
+        }
+        cam.orbitRadius = Math.max(1.20, Math.min(4.80, camState.radius));
+        cam.camTarget[0] = camState.x;
+        cam.camTarget[1] = camState.y + (cam.yAdjust || 0);
+        cam.camTarget[2] = 0;
+        if (av.canvasEl) {
+          const w = av.canvasEl.clientWidth || av.canvasEl.width || 720;
+          const h = av.canvasEl.clientHeight || av.canvasEl.height || 540;
+          cam.checkUpdateViewport(w, h);
+        }
+        cam.updateViewMatrix();
+        if (redrawNow) {
+          redrawCameraOnly();
+        }
+      } catch (_e) {}
+    }
+
+    // Immediate GPU redraw of the current 3D skeleton pose without advancing animation frames
+    function redrawCameraOnly() {
+      const av = window.cwasaAvatar;
+      if (!av || !av.gl || !av.character || !av.camera) return;
+      try {
+        const gl = av.gl;
+        const w = av.canvasEl.clientWidth || av.canvasEl.width;
+        const h = av.canvasEl.clientHeight || av.canvasEl.height;
+        if (w > 0 && h > 0 && (av.avWidth !== w || av.avHeight !== h)) {
+          av.canvasEl.width = w;
+          av.canvasEl.height = h;
+          av.avWidth = w;
+          av.avHeight = h;
+        }
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.viewport(0, 0, av.canvasEl.width, av.canvasEl.height);
+        gl.enable(gl.DEPTH_TEST);
+        gl.enable(gl.CULL_FACE);
+        av.camera.checkUpdateViewport(av.canvasEl.width, av.canvasEl.height);
+        av.camera.updateViewMatrix();
+        av.character.draw(av.avPos[0], av.avPos[1], av.avPos[2], av.camera.getViewMatrix(), av.camera.getProjMatrix());
+      } catch (_e) {}
+    }
+
+    function updateOrbitUI() {
+      const roundedYaw = Math.round(camState.yaw);
+      const signStr = roundedYaw > 0 ? `+${roundedYaw}°` : `${roundedYaw}°`;
+      const lbl = currentUiLang === 'kk' ? 'Бұрыш' : (currentUiLang === 'en' ? 'Angle' : 'Угол');
+      if ($('orbitAngleBadge')) $('orbitAngleBadge').textContent = `${lbl}: ${signStr}`;
+      if ($('camYawSlider')) $('camYawSlider').value = roundedYaw;
+    }
+
+    let _camRafPending = false;
+    function setCameraAngle(yaw, pitch = null, radius = null, y = null) {
+      let normYaw = ((yaw + 180) % 360 + 360) % 360 - 180;
+      camState.yaw = normYaw;
+      if (pitch !== null) camState.pitch = Math.max(-25, Math.min(50, pitch));
+      if (radius !== null) camState.radius = Math.max(1.20, Math.min(4.80, radius));
+      if (y !== null) camState.y = y;
+      updateOrbitUI();
+      if (!_camRafPending) {
+        _camRafPending = true;
+        requestAnimationFrame(() => {
+          _camRafPending = false;
+          syncCameraToCWASA(true);
+        });
+      }
+    }
+
+    function updatePrecalcUI(exactSec = null, exactSignsCount = null) {
+      const data = lastTranslationData || {};
+      const playableCount = data.playable || 0;
+      const pauseCount = data.pause_count || 0;
+      const totalSigns = exactSignsCount || data.total_hns_signs || playableCount || 0;
+      const durSec = exactSec || (totalDurationSec > 0 ? totalDurationSec : (data.estimated_duration_sec || 0));
+      const sentCount = data.sentence_count || 0;
+      const durStr = formatSecShort(durSec);
+
+      const ui = currentUiLang || 'ru';
+      const secU = ui === 'kk' ? 'с' : (ui === 'en' ? 's' : 'сек');
+      const signsU = ui === 'kk' ? 'ишара' : (ui === 'en' ? 'signs' : 'жестов');
+      if ($('precalcTimeValue')) {
+        if (ui === 'kk') {
+          const pInfo = pauseCount > 0 ? ` (мағыналық: ${playableCount} + үзіліс: ${pauseCount})` : ` (сөз бен тіркес: ${playableCount})`;
+          $('precalcTimeValue').textContent = `Нақты уақыт: ${durStr} ${secU} · Барлығы: ${totalSigns} ${signsU}${pInfo}`;
+        } else if (ui === 'en') {
+          const pInfo = pauseCount > 0 ? ` (signs: ${playableCount} + pauses: ${pauseCount})` : ` (words & phrases: ${playableCount})`;
+          $('precalcTimeValue').textContent = `Exact time: ${durStr} ${secU} · Total: ${totalSigns} ${signsU}${pInfo}`;
+        } else {
+          const pInfo = pauseCount > 0 ? ` (смысловых жестов: ${playableCount} + пауз: ${pauseCount})` : ` (слов и фраз: ${playableCount})`;
+          $('precalcTimeValue').textContent = `Точное время: ${durStr} сек · Жестов в переводе: ${totalSigns}${pInfo}`;
+        }
+      }
+      if ($('summaryText')) {
+        $('summaryText').textContent = `${durStr} ${secU} · ${totalSigns} ${signsU}`;
+      }
+      if ($('btnTranslate')) {
+        const baseBtn = (I18N[ui] && I18N[ui].btn_translate) || I18N.ru.btn_translate;
+        $('btnTranslate').textContent = totalSigns > 0 ? `${baseBtn} (${durStr} ${secU} · ${totalSigns} ${signsU})` : baseBtn;
+      }
+    }
+
+    function refreshTimelineMetadata(anim) {
+      if (!anim || !anim.fCount) return;
+      totalFramesCount = anim.fCount;
+      let durMs = anim.tLimit || 0;
+      if (!durMs && anim.frames && anim.frames.length > 0) {
+        const lastFrm = anim.frames[anim.frames.length - 1];
+        durMs = (lastFrm.getTime ? lastFrm.getTime() : 0) + (lastFrm.getDuration ? lastFrm.getDuration() : 40);
+      }
+      if (!durMs) durMs = anim.fCount * 33.33;
+      totalDurationMs = durMs;
+      totalDurationSec = Math.max(0.1, totalDurationMs / 1000);
+
+      const sTotal = (anim.signs && anim.signs.length) ? anim.signs.length : 1;
+      if (!singleSignOverride) {
+        updatePrecalcUI(totalDurationSec, sTotal);
+      }
+
+      const slider = $('timelineSlider');
+      slider.min = "0";
+      slider.max = totalDurationSec.toFixed(2);
+      slider.step = "0.01";
+
+      // Build proportional sign segment ticks under the slider (showing time in seconds)
+      const ticksBox = $('timelineTicks');
+      ticksBox.innerHTML = '';
+      if (anim.signs && anim.signs.length > 0) {
+        anim.signs.forEach((sg, idx) => {
+          const fLo = sg.fLo || 0;
+          const fHi = Math.min(anim.fCount - 1, Math.max(fLo, (sg.fHi || anim.fCount) - 1));
+          const tStartSec = (anim.frames && anim.frames[fLo]) ? (anim.frames[fLo].getTime() / 1000) : ((fLo / anim.fCount) * totalDurationSec);
+          const tEndSec = (anim.frames && anim.frames[fHi]) ? ((anim.frames[fHi].getTime() + anim.frames[fHi].getDuration()) / 1000) : (((fHi + 1) / anim.fCount) * totalDurationSec);
+          const spanSec = Math.max(0.08, tEndSec - tStartSec);
+
+          const tick = document.createElement('div');
+          tick.className = 'timeline-tick' + (idx === currentSignIdx ? ' active' : '');
+          tick.style.flex = `${spanSec.toFixed(3)} 1 0%`;
+          tick.title = `Жест #${idx + 1}: ${sg.gloss} (${formatSecShort(tStartSec)} с – ${formatSecShort(tEndSec)} с)`;
+          tick.addEventListener('click', () => {
+            seekToTimeSec(tStartSec, null);
+          });
+          ticksBox.appendChild(tick);
+        });
+      }
+    }
+
+    function updateWordAndCardHighlights(signIdx) {
+      if (singleSignOverride || !lastTranslationData) return;
+      const timeline = lastTranslationData.sign_timeline || [];
+      if (!timeline.length) return;
+      const clampedIdx = Math.max(0, Math.min(timeline.length - 1, signIdx));
+      const activeStep = timeline[clampedIdx];
+      if (!activeStep) return;
+
+      const activeWordSet = new Set(activeStep.word_ids || []);
+      const completedWordSet = new Set();
+      for (let i = 0; i < clampedIdx; i++) {
+        (timeline[i].word_ids || []).forEach(wid => {
+          if (!activeWordSet.has(wid)) completedWordSet.add(wid);
+        });
+      }
+
+      document.querySelectorAll('.sync-letter[data-ns]').forEach(el => {
+        const ns = el.getAttribute('data-ns').split(',').map(Number);
+        el.classList.remove('active', 'done');
+        if (ns.includes(clampedIdx)) el.classList.add('active');
+        else if (Math.max(...ns) < clampedIdx) el.classList.add('done');
+      });
+
+      document.querySelectorAll('.sync-word').forEach(el => {
+        const wid = parseInt(el.getAttribute('data-wid'), 10);
+        el.classList.remove('active', 'done');
+        if (activeWordSet.has(wid)) {
+          el.classList.add('active');
+        } else if (completedWordSet.has(wid)) {
+          el.classList.add('done');
+        }
+      });
+
+      // Highlight active sign card in sequence grid
+      if (activeStep.item_index >= 0) {
+        document.querySelectorAll('#seqGrid .sign-card').forEach((card, idx) => {
+          card.classList.toggle('active', idx === activeStep.item_index);
+        });
+      }
+
+      if (activeStep.gloss && !activeStep.is_pause) {
+        $('currentGlossDisplay').textContent = `${activeStep.gloss} — «${activeStep.surface}»`;
+        if (activeStep.description) {
+          $('currentSubDisplay').textContent = activeStep.description;
+        }
+      }
+    }
+
+    function updatePlayerUIForFrame(signIdx, frameIdx, animOverride) {
+      const av = window.cwasaAvatar;
+      const anim = animOverride || window.activeSignAnim || (av && av.jCAS && av.jCAS.anim);
+      if (anim && anim.fCount && anim.fCount !== totalFramesCount) {
+        refreshTimelineMetadata(anim);
+      }
+      const fTotal = (anim && anim.fCount) ? anim.fCount : Math.max(totalFramesCount, frameIdx + 1);
+      const sTotal = (anim && anim.signs) ? anim.signs.length : ((lastTranslationData && lastTranslationData.sign_timeline) ? lastTranslationData.sign_timeline.length : 1);
+
+      currentSignIdx = Math.max(0, signIdx);
+      currentFrameIdx = Math.max(0, Math.min(fTotal - 1, frameIdx));
+
+      let curTimeMs = currentFrameIdx * 33.33;
+      if (anim && anim.frames && anim.frames[currentFrameIdx]) {
+        curTimeMs = anim.frames[currentFrameIdx].getTime();
+      }
+      const totMs = (anim && anim.tLimit) ? anim.tLimit : Math.max(totalDurationMs, fTotal * 33.33);
+      currentTimeSec = curTimeMs / 1000;
+      totalDurationSec = Math.max(0.1, totMs / 1000);
+
+      $('timeDisplay').textContent = `${formatTimeMs(curTimeMs)} / ${formatTimeMs(totMs)}`;
+      $('frameDisplay').textContent = `Время: ${formatSecShort(currentTimeSec)} сек / ${formatSecShort(totalDurationSec)} сек · Жест: ${Math.min(currentSignIdx + 1, sTotal)} / ${sTotal}`;
+
+      const slider = $('timelineSlider');
+      if (!isScrubbing && totalDurationSec > 0) {
+        slider.max = totalDurationSec.toFixed(2);
+        slider.value = currentTimeSec.toFixed(2);
+        const pct = Math.min(100, Math.max(0, (currentTimeSec / totalDurationSec) * 100)).toFixed(1);
+        slider.style.setProperty('--prog', `${pct}%`);
+      }
+
+      document.querySelectorAll('#timelineTicks .timeline-tick').forEach((t, idx) => {
+        t.classList.toggle('active', idx === currentSignIdx);
+      });
+
+      updateWordAndCardHighlights(currentSignIdx);
+    }
+
+    // Find closest frame index for a target timestamp in seconds
+    function findFrameForTimeSec(anim, targetSec) {
+      if (!anim || !anim.frames || !anim.frames.length) return 0;
+      const targetMs = Math.max(0, targetSec * 1000);
+      let lo = 0;
+      let hi = anim.frames.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (anim.frames[mid].getTime() <= targetMs) {
+          lo = mid;
+        } else {
+          hi = mid - 1;
+        }
+      }
+      return lo;
+    }
+
+    // Time-accurate seeking in SECONDS without resetting the sentence or causing scheduler jitter
+    function seekToTimeSec(targetSec, keepPlaying = null) {
+      const av = window.cwasaAvatar;
+      const anim = window.activeSignAnim || (av && av.jCAS && av.jCAS.anim);
+      if (!av || !anim || !anim.fCount) return;
+
+      const clampedSec = Math.max(0, Math.min(totalDurationSec || (anim.tLimit / 1000) || 1, targetSec));
+      const f = findFrameForTimeSec(anim, clampedSec);
+
+      // Always stop any ambientScheduler so it never competes with activeSignAnim
+      if (av.ambientScheduler) {
+        av.ambientScheduler._aborted = true;
+        av.ambientScheduler.isStopped = true;
+      }
+
+      // If playback already ended or scheduler is missing, create a fresh single scheduler cleanly
+      if (!av.curAnimScheduler || av.curAnimScheduler === av.ambientScheduler || av.curAnimScheduler.casAnim !== anim || av.curAnimScheduler._aborted || av.curAnimScheduler.isStopped) {
+        if (av.curAnimScheduler) {
+          av.curAnimScheduler._aborted = true;
+          av.curAnimScheduler.isStopped = true;
+        }
+        const newSched = av.makeAnimScheduler(anim, true);
+        newSched._aborted = false;
+        newSched._getSpeed = () => window.customPlaybackSpeed || 1.0;
+        newSched.speedCur = window.customPlaybackSpeed || 1.0;
+        newSched._needsResetClock = false;
+        newSched.clckBase = newSched.clckCur = Date.now();
+        newSched.isStopped = false;
+        newSched.isSuspended = (keepPlaying === true) ? false : true;
+        isPaused = newSched.isSuspended;
+        av.curAnimScheduler = newSched;
+        if (!newSched.isSuspended) {
+          newSched._rqstNextTick(0);
+        }
+      } else {
+        const sched = av.curAnimScheduler;
+        if (keepPlaying !== null) {
+          const wasSuspended = sched.isSuspended;
+          sched.isSuspended = !keepPlaying;
+          isPaused = !keepPlaying;
+          if (wasSuspended && !sched.isSuspended) {
+            sched._rqstNextTick(0);
+          }
+        }
+      }
+
+      const sched = av.curAnimScheduler;
+      if (clampedSec < totalDurationSec - 0.12) playbackFinished = false;
+      if (keepPlaying === true) { _playRequested = true; playbackFinished = false; }
+      const frm = anim.setFrameAt(f);
+      if (frm) {
+        sched.animCur = frm.getTime();
+        sched.animBase = sched.animCur;
+        sched.clckBase = Date.now();
+        sched.clckCur = sched.clckBase;
+        sched.frameCur = f;
+        const [g, s, fIdx] = anim.getSignAndFrameInfo();
+        sched.signCur = s;
+        sched.glossCur = g;
+        if (av.character) {
+          av.character.setFrame(frm);
+          av.draw(frm, 0);
+        }
+        const pct = totalDurationSec > 0 ? Math.min(100, Math.max(0, (clampedSec / totalDurationSec) * 100)).toFixed(1) : 0;
+        $('timelineSlider').value = clampedSec.toFixed(2);
+        $('timelineSlider').style.setProperty('--prog', `${pct}%`);
+        updatePlayerUIForFrame(s, fIdx, anim);
+        updatePlayPauseButton();
+      }
+    }
+
+    function tr(key, fallback) {
+      const d = I18N[currentUiLang] || I18N.ru;
+      return d[key] || fallback || key;
+    }
+
+    function updatePlayPauseButton() {
+      const btn = $('btnPlayPause');
+      const anim = window.activeSignAnim;
+      const hasAnim = !!(anim && anim.fCount);
+      if (playbackFinished && hasAnim) {
+        btn.textContent = tr('btn_replay', '↻ Повторить');
+      } else if (!_playRequested && !hasAnim) {
+        btn.textContent = tr('btn_play', '▶ Пуск');
+      } else if (isPaused) {
+        btn.textContent = (hasAnim && currentTimeSec > 0.05) ? tr('btn_resume', '▶ Продолжить') : tr('btn_play', '▶ Пуск');
+        if (hasAnim && currentTimeSec > 0.05) $('avatarStateText').textContent = tr('state_paused', 'Пауза (поза сохранена)');
+      } else {
+        btn.textContent = tr('btn_pause', '⏸ Пауза');
+      }
+    }
+
+    // Top Navigation Views
+    function switchMainView(v) {
+      document.querySelectorAll('.main-nav-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-view') === v);
+      });
+      ['translator', 'numbers', 'alphabet', 'dictionary'].forEach(k => {
+        if ($('view-' + k)) $('view-' + k).style.display = (k === v) ? 'block' : 'none';
+      });
+      if (v === 'numbers') {
+        loadNumbersData();
+      }
+    }
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchMainView(btn.getAttribute('data-view'));
+      });
+    });
+
+    function openReadyPhrasesInDict() {
+      switchMainView('dictionary');
+      document.querySelectorAll('.main-nav-btn').forEach(b => b.classList.remove('active'));
+      if ($('btnNavReadyPhrases')) $('btnNavReadyPhrases').classList.add('active');
+      $('dictKindSelect').value = 'phrases';
+      $('dictCategorySelect').value = '';
+      $('dictSearchInput').value = '';
+      document.querySelectorAll('.dict-filter-pill').forEach(p => {
+        p.classList.toggle('btn-primary', p.getAttribute('data-kind') === 'phrases' && !p.getAttribute('data-cat'));
+      });
+      loadDictionary();
+    }
+    if ($('btnNavReadyPhrases')) $('btnNavReadyPhrases').addEventListener('click', openReadyPhrasesInDict);
+    if ($('btnMorePhrases')) $('btnMorePhrases').addEventListener('click', openReadyPhrasesInDict);
+
+    // Interface Language Switcher (РУС -> ru/rsl, ҚАЗ -> kk/ksl, ENG -> en/asl)
+    const UI_LANG_TO_SL = { ru: 'rsl', kk: 'ksl', en: 'asl' };
+    const SL_TO_UI_LANG = { rsl: 'ru', ksl: 'kk', asl: 'en' };
+    const SL_TO_ASSET_DIR = { rsl: 'ru', ksl: 'kk', asl: 'en' };
+    const DEFAULT_SAMPLE_BY_SL = {
+      rsl: 'Привет! Как дела? У меня всё хорошо.',
+      ksl: 'Сәлем! Қалыңыз қалай? Менде бәрі жақсы!',
+      asl: 'Hello! How are you? I am doing well.'
+    };
+    const DEFAULT_SAMPLE_SET = new Set(Object.values(DEFAULT_SAMPLE_BY_SL));
+
+    function applyUiLang(lang) {
+      if (!I18N[lang]) return;
+      currentUiLang = lang;
+      document.querySelectorAll('[data-ui-lang]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-ui-lang') === lang);
+      });
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      if ($('inputText') && dict.input_placeholder) {
+        $('inputText').placeholder = dict.input_placeholder;
+      }
+      const avMap = AV_NAMES_BY_UI[lang] || AV_NAMES_BY_UI.ru;
+      document.querySelectorAll('.av-chip[data-av]').forEach(chip => {
+        const k = chip.getAttribute('data-av');
+        if (avMap[k]) chip.textContent = avMap[k];
+      });
+      if ($('activeAvatarLabel')) {
+        const activeChip = document.querySelector('.av-chip.active');
+        const ak = activeChip ? activeChip.getAttribute('data-av') : 'marc';
+        $('activeAvatarLabel').textContent = avMap[ak] || avMap.marc;
+      }
+      updateOrbitUI();
+      updateSentenceCounter();
+      updatePrecalcUI();
+      updatePlayPauseButton();
+      renderCoreGestures();
+    }
+
+    function getSignLetterImageUrl(slOrLang, letter) {
+      const folder = SL_TO_ASSET_DIR[slOrLang] || (['ru', 'kk', 'en'].includes(slOrLang) ? slOrLang : 'ru');
+      const ch = String(letter || '').trim().toUpperCase();
+      return `/assets/signs/${folder}/${encodeURIComponent(ch)}.png?v=20261119`;
+    }
+
+    function syncLanguageAcrossViews(sl, triggerTranslate = false) {
+      if (!['rsl', 'ksl', 'asl'].includes(sl)) return;
+      currentTargetSl = sl;
+      // Sync website UI language automatically when user chooses RU / KZ / US sign language
+      const uiLang = SL_TO_UI_LANG[sl] || 'ru';
+      if (uiLang !== currentUiLang) {
+        applyUiLang(uiLang);
+      }
+      // Swap default sample text smoothly when user hasn't typed a custom sentence yet
+      if ($('inputText') && DEFAULT_SAMPLE_SET.has($('inputText').value.trim()) && DEFAULT_SAMPLE_BY_SL[sl]) {
+        $('inputText').value = DEFAULT_SAMPLE_BY_SL[sl];
+        updateSentenceCounter();
+      }
+      // 1. Update Translator SL selector cards
+      document.querySelectorAll('.sl-card').forEach(c => {
+        c.classList.toggle('active', c.getAttribute('data-sl') === sl);
+      });
+      // 2. Update Alphabet language selector buttons & re-render alphabet letters from assets/signs/{ru,kk,en}/
+      document.querySelectorAll('.alpha-lang-btn').forEach(b => {
+        b.classList.toggle('btn-primary', b.getAttribute('data-alpha-lang') === sl);
+      });
+      if (alphabetsData) {
+        renderAlphabetLetters(sl);
+      } else {
+        currentAlphaLang = sl;
+      }
+      // 3. Update Numbers language selector buttons
+      currentNumLang = sl;
+      document.querySelectorAll('.num-lang-btn').forEach(b => {
+        b.classList.toggle('btn-primary', b.getAttribute('data-num-lang') === sl);
+      });
+      if (typeof renderNumbersGrid === 'function' && numbersData) {
+        renderNumbersGrid();
+      }
+      // 4. Update Dictionary language selector
+      if ($('dictSlSelect') && $('dictSlSelect').value !== sl) {
+        $('dictSlSelect').value = sl;
+        loadDictCategories().then(() => loadDictionary());
+      }
+      renderGeneratedPhrases(sl);
+      if (triggerTranslate) {
+        _compiledSigmlXml = '';
+        runTranslate(false);
+      }
+    }
+
+    document.querySelectorAll('[data-ui-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-ui-lang');
+        applyUiLang(lang);
+        const targetSl = UI_LANG_TO_SL[lang] || 'rsl';
+        syncLanguageAcrossViews(targetSl, true);
+      });
+    });
+
+    // Circular Avatar Loading Progress Controller
+    let loaderTimer = null;
+    let loaderAvatarReady = false;
+    let loaderCurrentPct = 0;
+    let loaderStartTime = 0;
+    let loaderDurationMs = 850;
+    let loaderCallback = null;
+
+    function updateLoaderVisuals(pct, avName) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      const circumference = 276.46;
+      const offset = circumference * (1 - clamped / 100);
+      const circle = $('loaderCircle');
+      if (circle) circle.style.strokeDashoffset = offset.toFixed(2);
+      if ($('loaderPct')) $('loaderPct').textContent = `${Math.round(clamped)}%`;
+      const remainSec = Math.max(0, ((100 - clamped) / 100) * (loaderDurationMs / 1000));
+      if ($('loaderEta')) {
+        $('loaderEta').textContent = clamped >= 100 ? '0.0 сек' : `~${remainSec.toFixed(1)} сек`;
+      }
+      if ($('loaderTitle') && avName) {
+        $('loaderTitle').textContent = `Загрузка: ${AV_NAMES[avName] || avName}`;
+      }
+      if ($('loaderSub')) {
+        if (clamped < 42) {
+          $('loaderSub').textContent = 'Чтение 3D-модели и текстур персонажа...';
+        } else if (clamped < 85) {
+          $('loaderSub').textContent = 'Калибровка суставов 5 пальцев и мимики...';
+        } else if (clamped < 100) {
+          $('loaderSub').textContent = 'Синхронизация камеры и сцены...';
+        } else {
+          $('loaderSub').textContent = 'Персонаж готов!';
+        }
+      }
+    }
+
+    function startAvatarLoader(avName, durationMs = 850, onDone = null) {
+      if (loaderTimer) clearInterval(loaderTimer);
+      const overlay = $('avatarLoadingOverlay');
+      if (overlay) overlay.classList.remove('hidden');
+      loaderAvatarReady = false;
+      loaderCurrentPct = 0;
+      loaderStartTime = Date.now();
+      loaderDurationMs = durationMs;
+      loaderCallback = onDone;
+      $('avatarStateText').textContent = `Загрузка: ${AV_NAMES[avName] || avName}...`;
+      updateLoaderVisuals(0, avName);
+
+      loaderTimer = setInterval(() => {
+        const elapsed = Date.now() - loaderStartTime;
+        let targetPct = (elapsed / loaderDurationMs) * 100;
+        if (!loaderAvatarReady && targetPct > 92) {
+          targetPct = 92; // Wait at 92% if WebGL mesh is still unpacking
+        }
+        loaderCurrentPct = Math.min(100, targetPct);
+        updateLoaderVisuals(loaderCurrentPct, avName);
+
+        if (loaderCurrentPct >= 100 && loaderAvatarReady) {
+          clearInterval(loaderTimer);
+          loaderTimer = null;
+          setTimeout(() => {
+            if ($('avatarLoadingOverlay')) $('avatarLoadingOverlay').classList.add('hidden');
+            $('avatarStateText').textContent = 'Аватар готов';
+            if (typeof loaderCallback === 'function') {
+              const cb = loaderCallback;
+              loaderCallback = null;
+              cb();
+            }
+          }, 160);
+        }
+      }, 30);
+    }
+
+    function markAvatarLoadedReady() {
+      loaderAvatarReady = true;
+    }
+
+    // Initialize CWASA 3D Avatar (with ambIdle: false so the model stands calm and never shakes)
+    function initCWASA() {
+      installCWASAHooks();
+      const startAv = new URLSearchParams(location.search).get('av') || 'marc';
+      document.querySelectorAll('.av-chip').forEach(c => {
+        c.classList.toggle('active', c.getAttribute('data-av') === startAv);
+      });
+      $('activeAvatarLabel').textContent = (AV_NAMES_BY_UI[currentUiLang] || AV_NAMES_BY_UI.ru)[startAv] || startAv;
+      // Pre-calculate exact time and gesture count on startup BEFORE the user clicks Translate (no background WebGL stream)
+      runTranslate(false);
+      startAvatarLoader(startAv, 750, null);
+
+      CWASA.init({
+        useClientConfig: true,
+        useCwaConfig: true,
+        ambIdle: false,
+        ambSign: false,
+        animgenFPS: 30,
+        avSettings: [{
+          width: 720,
+          height: 540,
+          avList: 'avsfull',
+          initAv: startAv,
+          ambIdle: false,
+          ambSign: false,
+          initCamera: [0, 0.23, 3.24, 5, 18, 30, -1, -1],
+          initSpeed: 0,
+          rateSpeed: 5,
+          initSiGMLURL: null,
+          allowFrameSteps: true,
+          allowSiGMLText: true
+        }]
+      });
+
+      CWASA.addHook('avatarloaded', () => {
+        markAvatarLoadedReady();
+      }, 0);
+
+      CWASA.addHook('avatarready', () => {
+        if (window.cwasaGUI) window.cwasaGUI.ambIdle = false;
+        document.querySelectorAll('.CWASAAvatar, .divAv, .canvasAv').forEach(el => {
+          el.style.setProperty('background', 'transparent', 'important');
+          el.style.setProperty('background-color', 'transparent', 'important');
+          el.style.setProperty('border', 'none', 'important');
+        });
+        markAvatarLoadedReady();
+      }, 0);
+
+      CWASA.addHook('sigmlloaded', () => {}, 0);
+
+      CWASA.addHook('animactive', () => {
+        isPaused = false;
+        playbackFinished = false;
+        updatePlayPauseButton();
+        $('avatarStateText').textContent = 'Показываю жесты...';
+      }, 0);
+
+      CWASA.addHook('animidle', () => {
+        $('avatarStateText').textContent = 'Показ завершён';
+        if (!isPaused && _playRequested && window.activeSignAnim && window.activeSignAnim.fCount) {
+          playbackFinished = true;
+          isPaused = true;
+          currentTimeSec = totalDurationSec;
+          document.querySelectorAll('.sync-letter.active').forEach(el => { el.classList.remove('active'); el.classList.add('done'); });
+          updatePlayPauseButton();
+        }
+        if (playbackFinished) {
+          if (!singleSignOverride && lastTranslationData) {
+            document.querySelectorAll('.sync-word').forEach(el => {
+              el.classList.remove('active');
+              el.classList.add('done');
+            });
+          }
+          if (totalDurationSec > 0) {
+            $('timeDisplay').textContent = `${formatTimeMs(totalDurationMs)} / ${formatTimeMs(totalDurationMs)}`;
+            $('timelineSlider').value = totalDurationSec.toFixed(2);
+            $('timelineSlider').style.setProperty('--prog', '100%');
+            const fd = $('frameDisplay');
+            if (fd) {
+              const sCount = (window.activeSignAnim && window.activeSignAnim.signs) ? window.activeSignAnim.signs.length : 1;
+              fd.textContent = `Время: ${totalDurationSec.toFixed(1)} сек / ${totalDurationSec.toFixed(1)} сек · Жест: ${sCount} / ${sCount}`;
+            }
+          }
+        }
+      }, 0);
+
+      CWASA.addHook('avatarframe', evt => {
+        if (evt && evt.msg && !isScrubbing) {
+          updatePlayerUIForFrame(evt.msg.s, evt.msg.f);
+        }
+      }, 0);
+
+      CWASA.addHook('avatarsign', evt => {
+        if (evt && evt.msg && evt.msg.g) {
+          updateWordAndCardHighlights(evt.msg.s);
+        }
+      }, 0);
+    }
+
+    // Direct Avatar Picker Buttons (Clean switch without skeleton collision or auto-restart glitch)
+    document.querySelectorAll('.av-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const av = btn.getAttribute('data-av');
+        const curAvName = window.cwasaAvatar && window.cwasaAvatar.character && window.cwasaAvatar.character.getName && window.cwasaAvatar.character.getName();
+        if (curAvName === av && loaderAvatarReady) {
+          return;
+        }
+        document.querySelectorAll('.av-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        $('activeAvatarLabel').textContent = (AV_NAMES_BY_UI[currentUiLang] || AV_NAMES_BY_UI.ru)[av] || av;
+        window.activeSignAnim = null;
+        _compiledSigmlXml = '';
+        window._activeSigmlReqId = (window._activeSigmlReqId || 0) + 1;
+        isPaused = true;
+        currentTimeSec = 0;
+        currentSignIdx = 0;
+        currentFrameIdx = 0;
+        $('timelineSlider').value = "0";
+        $('timelineSlider').style.setProperty('--prog', '0%');
+        if (totalDurationMs > 0) {
+          $('timeDisplay').textContent = `00:00.0 / ${formatTimeMs(totalDurationMs)}`;
+        }
+        updatePlayPauseButton();
+
+        startAvatarLoader(av, 650, () => {
+          const totSigns = (lastTranslationData && (lastTranslationData.total_hns_signs || lastTranslationData.playable)) || 1;
+          $('avatarStateText').textContent = `Готово к показу (${formatSecShort(totalDurationSec)} сек · ${totSigns} жестов)`;
+        });
+
+        if (window.cwasaAvatar && window.cwasaAvatar.switchAvatar) {
+          window.cwasaAvatar.switchAvatar(av);
+        } else {
+          const cwaMenu = document.querySelector('.menuAv.av0');
+          if (cwaMenu) {
+            cwaMenu.value = av;
+            cwaMenu.dispatchEvent(new Event('change'));
+          }
+        }
+        // Safe fallback in case avatar was already cached in memory
+        setTimeout(markAvatarLoadedReady, 950);
+      });
+    });
+
+    // Camera Angle Presets & Interactive 360° 3D Orbit Controls
+    document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const presetKey = btn.getAttribute('data-preset') || 'front';
+        const p = CAM_PRESETS[presetKey] || CAM_PRESETS.front;
+        camState.x = p.x;
+        setCameraAngle(p.yaw, p.pitch, p.radius, p.y);
+      });
+    });
+
+    $('camYawSlider').addEventListener('input', () => {
+      document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => b.classList.remove('active'));
+      setCameraAngle(parseFloat($('camYawSlider').value) || 0);
+    });
+
+    $('btnRotLeft').addEventListener('click', () => {
+      document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => b.classList.remove('active'));
+      setCameraAngle(camState.yaw - 20);
+    });
+
+    $('btnRotRight').addEventListener('click', () => {
+      document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => b.classList.remove('active'));
+      setCameraAngle(camState.yaw + 20);
+    });
+
+    $('btnZoomIn').addEventListener('click', () => {
+      setCameraAngle(camState.yaw, null, camState.radius - 0.35);
+    });
+
+    $('btnZoomOut').addEventListener('click', () => {
+      setCameraAngle(camState.yaw, null, camState.radius + 0.35);
+    });
+
+    $('btnCamReset').addEventListener('click', () => {
+      document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-preset') === 'front');
+      });
+      const p = CAM_PRESETS.front;
+      camState.x = p.x;
+      setCameraAngle(p.yaw, p.pitch, p.radius, p.y);
+    });
+
+    // Direct Mouse Drag, Wheel Zoom, and Mobile Touch (1-Finger Orbit + 2-Finger Pinch Zoom) on 3D Stage
+    (function setupStageOrbitInteractions() {
+      const stage = document.querySelector('.avatar-stage');
+      if (!stage) return;
+      let isDraggingOrbit = false;
+      let prevX = 0;
+      let prevY = 0;
+      let prevPinchDist = 0;
+
+      stage.addEventListener('mousedown', e => {
+        if (e.target.closest('.stage-top-bar') || e.target.closest('.stage-caption')) return;
+        e.preventDefault();
+        isDraggingOrbit = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        if (window.cwasaAvatar && window.cwasaAvatar.canvasEl) {
+          window.cwasaAvatar.canvasEl.style.cursor = 'grabbing';
+        }
+      });
+
+      window.addEventListener('mousemove', e => {
+        if (!isDraggingOrbit) return;
+        e.preventDefault();
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => b.classList.remove('active'));
+        setCameraAngle(camState.yaw - dx * 0.55, camState.pitch + dy * 0.35);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDraggingOrbit) {
+          isDraggingOrbit = false;
+          if (window.cwasaAvatar && window.cwasaAvatar.canvasEl) {
+            window.cwasaAvatar.canvasEl.style.cursor = 'grab';
+          }
+        }
+      });
+
+      stage.addEventListener('wheel', e => {
+        if (e.target.closest('.stage-top-bar')) return;
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? 0.22 : -0.22;
+        setCameraAngle(camState.yaw, null, camState.radius + delta);
+      }, { passive: false });
+
+      // Mobile Touch: 1 finger = 360° orbit rotation, 2 fingers = pinch zoom
+      stage.addEventListener('touchstart', e => {
+        if (e.target.closest('.stage-top-bar') || e.target.closest('.stage-caption')) return;
+        if (e.touches.length === 1) {
+          isDraggingOrbit = true;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          isDraggingOrbit = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          prevPinchDist = Math.hypot(dx, dy);
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', e => {
+        if (e.target.closest('.stage-top-bar') || e.target.closest('.stage-caption')) return;
+        if (e.touches.length === 1 && isDraggingOrbit) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - prevX;
+          const dy = e.touches[0].clientY - prevY;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+          document.querySelectorAll('#camPresetsGroup .cam-btn').forEach(b => b.classList.remove('active'));
+          setCameraAngle(camState.yaw - dx * 0.65, camState.pitch + dy * 0.40);
+        } else if (e.touches.length === 2) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          if (prevPinchDist > 10) {
+            const diff = prevPinchDist - dist;
+            setCameraAngle(camState.yaw, null, camState.radius + diff * 0.012);
+          }
+          prevPinchDist = dist;
+        }
+      }, { passive: false });
+
+      stage.addEventListener('touchend', () => {
+        isDraggingOrbit = false;
+        prevPinchDist = 0;
+      }, { passive: true });
+    })();
+
+    // Mobile Phone & WhatsApp Connection Guide Modals (Supports Public Internet Tunnel + Local Wi-Fi)
+    let currentShareUrl = window.location.origin + '/';
+    function buildTeacherWaText(url) {
+      return `Здравствуйте! Отправляю проект Mimora — мультиязычный 3D-переводчик на язык жестов (РЖЯ · КЖЯ · ASL, 4 716 жестов и фраз).\n\n🌐 Открыть и протестировать 3D-сайт на компьютере или телефоне можно прямо по ссылке:\n${url}`;
+    }
+
+    async function refreshMobileModalLinks() {
+      try {
+        const info = await (await fetch('/api/lan_info')).json();
+        if (info && info.lan_url) {
+          $('mobileUrlDisplay').textContent = info.lan_url;
+          currentShareUrl = info.public_url || info.lan_url;
+        }
+        if (info && info.public_url) {
+          $('publicMobileUrlDisplay').textContent = info.public_url;
+          if ($('waPublicUrlDisplay')) $('waPublicUrlDisplay').textContent = info.public_url;
+          if ($('btnOpenWhatsappDirect')) {
+            $('btnOpenWhatsappDirect').href = `https://wa.me/?text=${encodeURIComponent(buildTeacherWaText(info.public_url))}`;
+          }
+          $('mobileQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(info.public_url)}`;
+          $('mobileQrWrap').style.display = 'block';
+        } else {
+          $('publicMobileUrlDisplay').textContent = 'Формируется интернет-ссылка (подождите 2–3 сек)...';
+          if ($('waPublicUrlDisplay')) $('waPublicUrlDisplay').textContent = 'Формируется интернет-ссылка (подождите 2–3 сек)...';
+          setTimeout(refreshMobileModalLinks, 2000);
+        }
+      } catch (_e) {}
+    }
+
+    $('btnMobileOpen').addEventListener('click', () => {
+      $('mobileModal').classList.add('open');
+      refreshMobileModalLinks();
+    });
+    $('btnMobileClose').addEventListener('click', () => $('mobileModal').classList.remove('open'));
+    $('mobileModal').addEventListener('click', e => {
+      if (e.target === $('mobileModal')) $('mobileModal').classList.remove('open');
+    });
+
+    $('btnCopyPublicUrl').addEventListener('click', () => {
+      const url = $('publicMobileUrlDisplay').textContent.trim();
+      if (url.startsWith('http')) {
+        navigator.clipboard?.writeText(url);
+        $('btnCopyPublicUrl').textContent = '✓ Интернет-ссылка скопирована!';
+        setTimeout(() => { $('btnCopyPublicUrl').textContent = '📋 Скопировать интернет-ссылку (4G / 5G)'; }, 2000);
+      }
+    });
+    $('btnCopyMobileUrl').addEventListener('click', () => {
+      const url = $('mobileUrlDisplay').textContent.trim();
+      navigator.clipboard?.writeText(url);
+      $('btnCopyMobileUrl').textContent = '✓ Wi-Fi ссылка скопирована!';
+      setTimeout(() => { $('btnCopyMobileUrl').textContent = '📋 Скопировать локальную Wi-Fi ссылку'; }, 2000);
+    });
+
+    // Second-Based Video-Player Controls Implementation
+    const timelineSlider = $('timelineSlider');
+    timelineSlider.addEventListener('mousedown', () => { isScrubbing = true; });
+    timelineSlider.addEventListener('touchstart', () => { isScrubbing = true; }, { passive: true });
+    timelineSlider.addEventListener('input', () => {
+      isScrubbing = true;
+      const targetSec = parseFloat(timelineSlider.value) || 0;
+      seekToTimeSec(targetSec, null);
+    });
+    timelineSlider.addEventListener('change', () => {
+      const targetSec = parseFloat(timelineSlider.value) || 0;
+      isScrubbing = false;
+      seekToTimeSec(targetSec, null);
+    });
+    window.addEventListener('mouseup', () => { isScrubbing = false; });
+
+    $('btnPlayPause').addEventListener('click', () => {
+      const av = window.cwasaAvatar;
+      const anim = window.activeSignAnim || (av && av.jCAS && av.jCAS.anim);
+      if (!av || !anim || !anim.fCount) {
+        if (_playRequested && !playbackFinished && !window.activeSignAnim && window._compilingNow) return; // already compiling: no 2nd queue
+        window._compilingNow = true;
+        setTimeout(() => { window._compilingNow = false; }, 1500);
+        if (lastPlayedSigml) {
+          playSiGML(lastPlayedSigml, null, null, false);
+        } else {
+          runTranslate(false).then(() => { if (lastPlayedSigml) playSiGML(lastPlayedSigml, null, null, false); });
+        }
+        return;
+      }
+      if (playbackFinished) {
+        playbackFinished = false;
+        document.querySelectorAll('.sync-word, .sync-letter').forEach(el => el.classList.remove('active', 'done'));
+        seekToTimeSec(0, true);
+        $('avatarStateText').textContent = 'Показываю жесты...';
+        updatePlayPauseButton();
+        return;
+      }
+      if (!av.curAnimScheduler || av.curAnimScheduler === av.ambientScheduler || av.curAnimScheduler.casAnim !== anim || av.curAnimScheduler.isStopped || av.curAnimScheduler._aborted) {
+        const startSec = (currentTimeSec >= totalDurationSec - 0.12) ? 0 : currentTimeSec;
+        _playRequested = true;
+        seekToTimeSec(startSec, true);
+        return;
+      }
+      if (isPaused) {
+        av.curAnimScheduler.isSuspended = false;
+        av.curAnimScheduler.clckBase = av.curAnimScheduler.clckCur = Date.now();
+        av.curAnimScheduler.animBase = av.curAnimScheduler.animCur;
+        isPaused = false;
+        av.curAnimScheduler._rqstNextTick(0);
+        $('avatarStateText').textContent = 'Показываю жесты...';
+      } else {
+        av.curAnimScheduler.isSuspended = true;
+        isPaused = true;
+      }
+      updatePlayPauseButton();
+    });
+
+    $('btnStop').addEventListener('click', () => {
+      isPaused = true;
+      const av = window.cwasaAvatar;
+      if (av && av.curAnimScheduler) {
+        av.curAnimScheduler.isSuspended = true;
+      }
+      seekToTimeSec(0, false);
+      $('timelineSlider').value = 0;
+      $('timelineSlider').style.setProperty('--prog', '0%');
+      $('timeDisplay').textContent = `00:00.0 / ${formatTimeMs(totalDurationMs)}`;
+      $('frameDisplay').textContent = `Время: 0.0 сек / ${formatSecShort(totalDurationSec)} сек · Стоп`;
+      $('avatarStateText').textContent = 'Остановлено';
+      playbackFinished = false;
+      currentTimeSec = 0;
+      document.querySelectorAll('.sync-word, .sync-letter').forEach(el => el.classList.remove('active', 'done'));
+      updatePlayPauseButton();
+    });
+
+    $('btnRestart').addEventListener('click', () => {
+      singleSignOverride = false;
+      if (window.activeSignAnim && window.activeSignAnim.fCount > 0) {
+        document.querySelectorAll('.sync-word').forEach(el => el.classList.remove('active', 'done'));
+        seekToTimeSec(0, true);
+        $('avatarStateText').textContent = 'Показываю жесты...';
+      } else if (lastPlayedSigml) {
+        playSiGML(lastPlayedSigml, null, null, false);
+      }
+    });
+
+    // Step backward/forward by 1 second (-1 сек / +1 сек)
+    $('btnPrevSec').addEventListener('click', () => {
+      const stepSec = totalDurationSec < 2.0 ? 0.5 : 1.0;
+      seekToTimeSec(Math.max(0, currentTimeSec - stepSec), false);
+    });
+
+    $('btnNextSec').addEventListener('click', () => {
+      const stepSec = totalDurationSec < 2.0 ? 0.5 : 1.0;
+      seekToTimeSec(Math.min(totalDurationSec, currentTimeSec + stepSec), false);
+    });
+
+    $('btnPrevSign').addEventListener('click', () => {
+      const anim = window.activeSignAnim;
+      if (!anim || !anim.signs || !anim.signs.length) return;
+      const targetSign = Math.max(0, currentSignIdx - 1);
+      const fLo = anim.signs[targetSign].fLo || 0;
+      const tSec = (anim.frames && anim.frames[fLo]) ? (anim.frames[fLo].getTime() / 1000) : 0;
+      seekToTimeSec(tSec, null);
+    });
+
+    $('btnNextSign').addEventListener('click', () => {
+      const anim = window.activeSignAnim;
+      if (!anim || !anim.signs || !anim.signs.length) return;
+      const targetSign = Math.min(anim.signs.length - 1, currentSignIdx + 1);
+      const fLo = anim.signs[targetSign].fLo || 0;
+      const tSec = (anim.frames && anim.frames[fLo]) ? (anim.frames[fLo].getTime() / 1000) : 0;
+      seekToTimeSec(tSec, null);
+    });
+
+    $('btnRepeatSign').addEventListener('click', () => {
+      if (!lastTranslationData || !lastTranslationData.sign_timeline) return;
+      const tl = lastTranslationData.sign_timeline;
+      const step = tl[Math.min(currentSignIdx, tl.length - 1)] || tl[0];
+      if (step && step.sigml) {
+        playSiGML(step.sigml, `${step.gloss} («${step.surface}»)`, step.description, true);
+      }
+    });
+
+    // Speed Selector Pills (0.25x, 0.5x, 0.75x, 1x, 1.25x, 1.5x, 2x)
+    document.querySelectorAll('.speed-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.speed-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const spd = parseFloat(pill.getAttribute('data-speed')) || 1.0;
+        window.customPlaybackSpeed = spd;
+        if (window.cwasaAvatar) {
+          window.cwasaAvatar.speedFun = () => window.customPlaybackSpeed;
+          if (window.cwasaAvatar.curAnimScheduler) {
+            window.cwasaAvatar.curAnimScheduler._getSpeed = () => window.customPlaybackSpeed;
+          }
+        }
+      });
+    });
+
+    // Clean, Race-Free SiGML Playback & Pre-Calculation (Zero background WebGL streams, zero double-restart!)
+    let _compiledSigmlXml = '';
+    function playSiGML(xml, title, subtitle, isSingleSign = false, autoPlay = true) {
+      if (!xml || !window.CWASA) return;
+      singleSignOverride = isSingleSign;
+      if (!isSingleSign) {
+        lastPlayedSigml = xml;
+      }
+      if (title) $('currentGlossDisplay').textContent = title;
+      if (subtitle) $('currentSubDisplay').textContent = subtitle;
+
+      // Never run background WebGL compilation on autoPlay = false (prevents queue collisions & double-starts!)
+      if (!autoPlay) {
+        return;
+      }
+
+      _playRequested = true;
+      playbackFinished = false;
+      window._lastSigmlGlosses = Array.from(String(xml).matchAll(/<hns_sign\b[^>]*\bgloss="([^"]+)"/gi), m => m[1]);
+      // If this exact multi-sign animation is already compiled for the current avatar, replay cleanly from 0.0 sec
+      if (!isSingleSign && _compiledSigmlXml === xml && window.activeSignAnim && window.activeSignAnim.fCount > 0) {
+        isPaused = false;
+        refreshTimelineMetadata(window.activeSignAnim);
+        seekToTimeSec(0, true);
+        $('avatarStateText').textContent = 'Показываю жесты...';
+        updatePlayPauseButton();
+        return;
+      }
+
+      window._activeSigmlReqId = (window._activeSigmlReqId || 0) + 1;
+      isPaused = false;
+      currentTimeSec = 0;
+      currentSignIdx = 0;
+      currentFrameIdx = 0;
+      $('timelineSlider').value = "0";
+      $('timelineSlider').style.setProperty('--prog', '0%');
+      updatePlayPauseButton();
+
+      const av = window.cwasaAvatar;
+      if (av) {
+        if (av.ambientScheduler) {
+          av.ambientScheduler._aborted = true;
+          av.ambientScheduler.isStopped = true;
+        }
+        if (av.curAnimScheduler) {
+          av.curAnimScheduler._aborted = true;
+          av.curAnimScheduler.isStopped = true;
+          av.curAnimScheduler = null;
+        }
+      }
+      try {
+        _compiledSigmlXml = isSingleSign ? '' : xml;
+        CWASA.playSiGMLText(xml, 0);
+      } catch (_e) {}
+    }
+
+    // Sentence counter & live pre-calculation helper on input
+    let _inputPrecalcTimer = null;
+    function updateSentenceCounter() {
+      const raw = $('inputText').value.trim();
+      const sents = raw ? raw.split(/(?<=[.!?…])\s+|\n+/).map(s => s.trim()).filter(Boolean) : [];
+      const count = sents.length;
+      const el = $('sentenceCounterLabel');
+      const letters = (getTranslateMode() === 'letters' || getTranslateMode() === 'hybrid');
+      const limit = letters ? Infinity : 12;
+      const ui = currentUiLang || 'ru';
+      if (ui === 'kk') {
+        el.textContent = `Сөйлем: ${count} · таңба: ${raw.length}`;
+      } else if (ui === 'en') {
+        el.textContent = `Sentences: ${count} · chars: ${raw.length}`;
+      } else {
+        el.textContent = `Предложений: ${count} · символов: ${raw.length}`;
+      }
+      el.style.color = 'var(--text-muted)';
+    }
+    if ($('translateMode')) {
+      try { const m = localStorage.getItem('mimora_mode_v2'); if (m === 'hybrid' || m === 'sign' || m === 'letters') $('translateMode').value = m; } catch (_e) {}
+      $('translateMode').addEventListener('change', () => {
+        try { localStorage.setItem('mimora_mode_v2', $('translateMode').value); } catch (_e) {}
+        _compiledSigmlXml = '';
+        runTranslate(false);
+      });
+    }
+    $('inputText').addEventListener('input', () => {
+      updateSentenceCounter();
+      clearTimeout(_inputPrecalcTimer);
+      // Pre-calculate exact ready time and gesture count automatically BEFORE the user clicks Translate!
+      _inputPrecalcTimer = setTimeout(() => {
+        runTranslate(false);
+      }, 220);
+    });
+
+    // Target Sign Language Cards
+    document.querySelectorAll('.sl-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const sl = card.getAttribute('data-sl');
+        syncLanguageAcrossViews(sl, true);
+      });
+    });
+
+    // Everyday Lexical Phrase Generator (strictly in the currently selected Translator language)
+    const PHRASE_GEN_POOL = {
+      rsl: [
+        'Привет! Как дела? У меня всё хорошо.',
+        'Доброе утро! Сегодня я иду на работу.',
+        'Извините, пожалуйста, где находится школа?',
+        'Моя мама и папа работают дома.',
+        'Сегодня я читаю новую книгу и учу русский жестовый язык.',
+        'Помогите, пожалуйста! Мне нужен врач.',
+        'Спасибо большое! До завтра!',
+        'Сколько это стоит? Я хочу купить воду.',
+        'Как тебя зовут? Приятно познакомиться!',
+        'Завтра мы идём в магазин с другом.',
+        'Извините, я не понимаю. Повторите, пожалуйста.',
+        'У меня болит голова, я еду домой.'
+      ],
+      ksl: [
+        'Сәлеметсіз бе, сіздің істеріңіз қалай?',
+        'Қайырлы таң! Менде бәрі жақсы, рахмет!',
+        'Ертең мен мектепке барамын. Сен қайда барасың?',
+        'Бүгін мен үйде кітап оқимын.',
+        'Кешіріңіз, өтінемін! Маған көмектесіңізші.',
+        'Сенің атың кім? Танысқаныма қуаныштымын!',
+        'Көп рахмет! Сау болыңыз, ертең кездесеміз!',
+        'Бұл неше тұрады? Маған су керек.',
+        'Менің анам мен әкем үйде жұмыс істейді.',
+        'Мен қазақ ым-ишара тілін үйренемін.',
+        'Кешіріңіз, аурухана қайда орналасқан?',
+        'Бүгін күн өте жақсы, досым!'
+      ],
+      asl: [
+        'Hello! How are you? I am doing well.',
+        'Good morning, my friend! How are you today?',
+        'Excuse me, please, where is the school?',
+        'Today I am going to work at home.',
+        'I am learning sign language and reading a book.',
+        'Can you help me, please? I need a doctor.',
+        'Thank you very much! See you tomorrow!',
+        'What is your name? Nice to meet you!',
+        'She is at home and we are fine.',
+        'My mother and father are at home today.',
+        'How much is this? I want to buy water.',
+        'Sorry, I do not understand. Please repeat.'
+      ]
+    };
+    let _phrasePoolCursor = { rsl: 0, ksl: 0, asl: 0 };
+
+    function renderGeneratedPhrases(sl) {
+      const box = $('quickPhrasesBox');
+      if (!box) return;
+      const pool = PHRASE_GEN_POOL[sl] || PHRASE_GEN_POOL.rsl;
+      const start = _phrasePoolCursor[sl] || 0;
+      box.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const text = pool[(start + i) % pool.length];
+        const chip = document.createElement('span');
+        chip.className = 'q-chip';
+        chip.textContent = text;
+        chip.addEventListener('click', () => {
+          $('inputText').value = text;
+          updateSentenceCounter();
+          _compiledSigmlXml = '';
+          runTranslate(false);
+        });
+        box.appendChild(chip);
+      }
+    }
+
+    if ($('btnGenPhrase')) {
+      $('btnGenPhrase').addEventListener('click', () => {
+        const sl = currentTargetSl || 'rsl';
+        const pool = PHRASE_GEN_POOL[sl] || PHRASE_GEN_POOL.rsl;
+        _phrasePoolCursor[sl] = ((_phrasePoolCursor[sl] || 0) + 1) % pool.length;
+        const nextText = pool[_phrasePoolCursor[sl]];
+        $('inputText').value = nextText;
+        renderGeneratedPhrases(sl);
+        updateSentenceCounter();
+        _compiledSigmlXml = '';
+        runTranslate(false);
+      });
+    }
+
+    // Render Synchronized Word Highlighting Tokens (with circular checkmarks for completed words)
+    function renderWordSyncBar(data) {
+      const box = $('wordSyncTokens');
+      box.innerHTML = '';
+      const words = data.display_words || [];
+      let prevSent = 0;
+      words.forEach((w, idx) => {
+        if (idx > 0 && w.sentence_index !== prevSent) {
+          const sep = document.createElement('span');
+          sep.className = 'sent-divider';
+          sep.textContent = '｜';
+          sep.title = `Граница предложения ${w.sentence_index + 1}`;
+          box.appendChild(sep);
+          prevSent = w.sentence_index;
+        }
+        const span = document.createElement('span');
+        span.className = 'sync-word' + (idx === 0 ? ' active' : '');
+        span.setAttribute('data-wid', w.id);
+        const traceForWord = (data.trace || []).filter(t => t.word_id === w.id);
+        if ((data.mode === 'letters' || data.mode === 'hybrid') && traceForWord.length) {
+          const groups = [];
+          traceForWord.forEach(t => {
+            const last = groups[groups.length - 1];
+            if (last && last.pos === t.pos) last.ns.push(t.n); else groups.push({ pos: t.pos, ns: [t.n] });
+          });
+          let gi = 0;
+          let html = '<i class="check-icon">✓</i><span>';
+          for (const chr of Array.from(w.display)) {
+            const safe = chr.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            if (/[\p{L}\p{N}]/u.test(chr)) {
+              const g = groups[gi++];
+              html += g ? `<span class="sync-letter" data-ns="${g.ns.join(',')}">${safe}</span>`
+                        : `<span class="sync-letter skipped" title="Для этого символа нет жеста в выбранном алфавите">${safe}</span>`;
+            } else {
+              html += safe;
+            }
+          }
+          span.innerHTML = html + '</span>';
+        } else {
+          span.innerHTML = `<i class="check-icon">✓</i><span>${w.display}</span>`;
+        }
+        span.title = 'Нажмите, чтобы перейти к секунде показа этого слова';
+        span.addEventListener('click', () => {
+          const tl = data.sign_timeline || [];
+          const matchStep = tl.find(st => (st.word_ids || []).includes(w.id));
+          if (matchStep) {
+            const anim = window.activeSignAnim;
+            if (anim && anim.signs && anim.signs[matchStep.sign_index]) {
+              singleSignOverride = false;
+              const fLo = anim.signs[matchStep.sign_index].fLo || 0;
+              const tSec = (anim.frames && anim.frames[fLo]) ? (anim.frames[fLo].getTime() / 1000) : 0;
+              seekToTimeSec(tSec, true);
+            } else if (matchStep.sigml) {
+              playSiGML(matchStep.sigml, `${matchStep.gloss} («${matchStep.surface}»)`, matchStep.description, true);
+            }
+          }
+        });
+        box.appendChild(span);
+      });
+    }
+
+    // Run Translation (autoPlay = false pre-calculates exact time & gesture count BEFORE playback starts!)
+    function getTranslateMode() {
+      return 'hybrid';
+    }
+
+    async function runTranslate(autoPlay = true) {
+      if (autoPlay && typeof autoPlay === 'object') autoPlay = true; // Handle click Event
+      const text = $('inputText').value.trim();
+      if (!text) return;
+      updateSentenceCounter();
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, source_lang: null, target_sl: currentTargetSl, mode: getTranslateMode(), ui_lang: currentUiLang })
+      });
+      const data = await res.json();
+      lastTranslationData = data;
+      singleSignOverride = false;
+
+      const slNamesByUi = {
+        ru: { rsl: 'РЖЯ (Русский жестовый)', ksl: 'КЖЯ (Казахский жестовый)', asl: 'ASL (Американский жестовый)' },
+        kk: { rsl: 'РЖЯ (Орыс ым-ишара тілі)', ksl: 'ҚЖЯ (Қазақ ым-ишара тілі)', asl: 'ASL (Америка ым-ишара тілі)' },
+        en: { rsl: 'RSL (Russian Sign)', ksl: 'KSL (Kazakh Sign)', asl: 'ASL (American Sign)' }
+      };
+      const slNames = slNamesByUi[currentUiLang] || slNamesByUi.ru;
+      $('langRouteBadge').textContent = `⇄ ${data.source_lang.toUpperCase()} → ${slNames[data.target_sl] || data.target_sl.toUpperCase()}`;
+      $('glossLinePreview').textContent = '';
+
+      // Immediately set ready duration & sign count even before CWASA finishes compiling frames
+      const estSec = data.estimated_duration_sec || 1.0;
+      const totSigns = data.total_hns_signs || data.playable || 1;
+      if (_compiledSigmlXml !== data.sigml) {
+        _compiledSigmlXml = '';
+        window.activeSignAnim = null;
+        // A new text replaces the old queue completely: stop whatever is still running, wait for «Пуск»
+        const _av = window.cwasaAvatar;
+        if (_av && _av.curAnimScheduler) {
+          _av.curAnimScheduler._aborted = true;
+          _av.curAnimScheduler.isStopped = true;
+          _av.curAnimScheduler = null;
+        }
+        window._activeSigmlReqId = (window._activeSigmlReqId || 0) + 1;
+        isPaused = true;
+        playbackFinished = false;
+        _playRequested = false;
+        currentTimeSec = 0;
+        currentSignIdx = 0;
+        $('avatarStateText').textContent = tr('state_ready', 'Готов к показу');
+        $('timelineSlider').value = '0';
+        $('timelineSlider').style.setProperty('--prog', '0%');
+        updatePlayPauseButton();
+        totalDurationSec = estSec;
+        totalDurationMs = estSec * 1000;
+        $('timeDisplay').textContent = `00:00.0 / ${formatTimeMs(totalDurationMs)}`;
+        const readyWord = currentUiLang === 'kk' ? 'Дайын' : (currentUiLang === 'en' ? 'Ready' : 'Готово');
+        const signsWord = currentUiLang === 'kk' ? 'Ишара' : (currentUiLang === 'en' ? 'Signs' : 'Жестов');
+        const secWord = currentUiLang === 'kk' ? 'с' : (currentUiLang === 'en' ? 's' : 'сек');
+        $('frameDisplay').textContent = `${readyWord}: 0.0 ${secWord} / ${formatSecShort(totalDurationSec)} ${secWord} · ${signsWord}: ${totSigns} (0 / ${totSigns})`;
+        const ticksBox = $('timelineTicks');
+        ticksBox.innerHTML = '';
+        (data.sign_timeline || []).forEach((st, idx) => {
+          const tick = document.createElement('div');
+          tick.className = 'timeline-tick' + (idx === 0 ? ' active' : '');
+          tick.style.flex = `${st.is_pause ? 0.5 : 1.0} 1 0%`;
+          tick.title = `Жест #${idx + 1}: ${st.gloss}`;
+          ticksBox.appendChild(tick);
+        });
+      }
+      updatePrecalcUI(totalDurationSec, totSigns);
+
+      const alertBox = $('notesAlertBox');
+      if (data.notes && data.notes.length) {
+        alertBox.style.display = 'block';
+        alertBox.textContent = data.notes.join(' ');
+      } else {
+        alertBox.style.display = 'none';
+      }
+
+      const nms = (data.sentences || []).flatMap(s => s.nonmanual || []);
+      $('mimicHint').textContent = nms.length ? `Немануальные маркеры: ${[...new Set(nms)].join(' · ')}` : '';
+
+      renderWordSyncBar(data);
+
+      const grid = $('seqGrid');
+      grid.innerHTML = '';
+      const allItems = (data.sentences || []).flatMap(s => s.items || []);
+
+      allItems.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'sign-card' + (idx === 0 ? ' active' : '');
+        const isLetter = it.kind === 'fingerspell';
+        const imgUrl = isLetter ? (it.image || getSignLetterImageUrl(data.target_sl, it.surface)) : null;
+        const imgHtml = imgUrl ? `<img src="${imgUrl}" alt="${it.surface}" class="letter-sprite" style="width:52px;height:52px;margin-left:auto" loading="lazy" />` : '';
+        const letterTitle = currentUiLang === 'kk'
+          ? `Әріп «${it.surface}» (${it.full_word || ''})`
+          : (currentUiLang === 'en' ? `Letter «${it.surface}» (${it.full_word || ''})` : `Буква «${it.surface}» (${it.full_word || ''})`);
+        const fallbackDesc = currentUiLang === 'kk'
+          ? 'Ым-ишараны көру үшін басыңыз'
+          : (currentUiLang === 'en' ? 'Click to preview sign' : 'Нажмите для показа жеста');
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px">
+            <div>
+              <div class="sign-card-gloss">#${idx + 1} · ${it.surface}</div>
+              <div class="sign-card-word">${isLetter ? letterTitle : '«' + it.surface + '»'}</div>
+            </div>
+            ${imgHtml}
+          </div>
+          <div class="sign-card-desc">${it.description || fallbackDesc}</div>
+        `;
+        card.addEventListener('click', () => {
+          document.querySelectorAll('#seqGrid .sign-card').forEach(el => el.classList.remove('active'));
+          card.classList.add('active');
+          const wids = new Set(it.word_ids || []);
+          document.querySelectorAll('.sync-word').forEach(el => {
+            const wid = parseInt(el.getAttribute('data-wid'), 10);
+            el.classList.toggle('active', wids.has(wid));
+          });
+          if (it.sigml) {
+            const xml = '<?xml version="1.0" encoding="utf-8"?><sigml>' + it.sigml + '</sigml>';
+            playSiGML(xml, `${it.gloss} — «${it.surface}»`, it.description || it.ru_reference || '', true, true);
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      if (data.sigml) {
+        playSiGML(data.sigml, data.gloss_line, text, false, autoPlay);
+      }
+    }
+
+    $('btnTranslate').addEventListener('click', () => {
+      const text = $('inputText').value.trim();
+      if (text) {
+        _compiledSigmlXml = '';
+        runTranslate(true);
+      } else if (lastPlayedSigml) {
+        _compiledSigmlXml = '';
+        playSiGML(lastPlayedSigml, null, null, false, true);
+      }
+    });
+
+    // Load Alphabet & Core Gestures Guide + Persist Selected Language in localStorage
+    let lastActiveAlphaItem = null;
+    let alphaSlowMode = false;
+    let alphaCameraRestoreTimer = null;
+
+    async function loadAlphabets() {
+      alphabetsData = await (await fetch('/cwa/sigml/alphabets.json')).json();
+      window.alphabetsDataRef = alphabetsData;
+      try {
+        const savedAlphaSl = localStorage.getItem('mimora_alpha_sl');
+        if (savedAlphaSl && ['rsl', 'ksl', 'asl'].includes(savedAlphaSl)) {
+          currentAlphaLang = savedAlphaSl;
+          document.querySelectorAll('.alpha-lang-btn').forEach(b => {
+            b.classList.toggle('btn-primary', b.getAttribute('data-alpha-lang') === currentAlphaLang);
+          });
+        }
+      } catch (_e) {}
+      renderAlphabetLetters(currentAlphaLang);
+      renderCoreGestures();
+    }
+
+    function updateInspectPanel(item, sl) {
+      if (!item || !$('alphaInspectPanel')) return;
+      const slLabel = { rsl: 'РЖЯ (Русский)', ksl: 'ҚЖЯ (Казахский)', asl: 'ASL (Английский)' }[sl] || sl.toUpperCase();
+      if ($('inspectLetterBig')) $('inspectLetterBig').textContent = item.letter;
+      if ($('inspectTitle')) $('inspectTitle').textContent = `Проверка 3D-позы: ${slLabel} — «${item.letter}»`;
+      if ($('inspectMeta')) {
+        $('inspectMeta').textContent = `${item.dynamic ? '↻ Динамический жест' : '● Статическая поза'} · ${item.status || 'VERIFIED'} · ${item.source || ''}`;
+      }
+      if ($('inspectRefImg')) {
+        $('inspectRefImg').src = item.image || getSignLetterImageUrl(sl, item.letter);
+      }
+      if ($('inspectDesc')) $('inspectDesc').textContent = item.description || '';
+      if ($('inspectJoints') && item.handPose) {
+        const hp = item.handPose;
+        const fmt = (arr) => arr ? `[${arr.slice(0,3).join('°, ')}°${arr.length>3 ? ', abd ' + arr[3] + '°' : ''}]` : '-';
+        $('inspectJoints').innerHTML =
+          `<b>Thumb:</b> ${fmt(hp.thumb)} &nbsp;|&nbsp; <b>Index:</b> ${fmt(hp.index)}<br/>` +
+          `<b>Middle:</b> ${fmt(hp.middle)} &nbsp;|&nbsp; <b>Ring:</b> ${fmt(hp.ring)} &nbsp;|&nbsp; <b>Pinky:</b> ${fmt(hp.pinky)}`;
+      }
+    }
+
+    function playAlphabetItemOnAvatar(item, sl) {
+      if (!item || !item.sigml) return;
+      lastActiveAlphaItem = { item, sl };
+      updateInspectPanel(item, sl);
+      // Auto-zoom camera to avatar's hands during letter demonstration if enabled
+      const autoZoom = $('chkAlphaAutoZoom') ? $('chkAlphaAutoZoom').checked : true;
+      if (autoZoom) {
+        clearTimeout(alphaCameraRestoreTimer);
+        const p = CAM_PRESETS.hands;
+        setCameraAngle(p.yaw, p.pitch, p.radius, p.y);
+        if (!($('alphaInspectPanel') && $('alphaInspectPanel').style.display !== 'none')) {
+          alphaCameraRestoreTimer = setTimeout(() => {
+            const f = CAM_PRESETS.front;
+            setCameraAngle(f.yaw, f.pitch, f.radius, f.y);
+          }, alphaSlowMode ? 3200 : 2100);
+        }
+      }
+      const xml = '<?xml version="1.0" encoding="utf-8"?><sigml>' + item.sigml + '</sigml>';
+      playSiGML(xml, `${item.gloss} («${item.letter}»)`, item.description, true, true);
+    }
+
+    if ($('btnAlphaInspectMode')) {
+      $('btnAlphaInspectMode').addEventListener('click', () => {
+        const panel = $('alphaInspectPanel');
+        const open = panel.style.display === 'none';
+        panel.style.display = open ? 'block' : 'none';
+        $('btnAlphaInspectMode').classList.toggle('btn-primary', open);
+        if (open) {
+          const list = (alphabetsData && alphabetsData[currentAlphaLang]) || [];
+          const cur = (lastActiveAlphaItem && lastActiveAlphaItem.sl === currentAlphaLang) ? lastActiveAlphaItem.item : list[0];
+          if (cur) playAlphabetItemOnAvatar(cur, currentAlphaLang);
+        }
+      });
+    }
+
+    function stepInspectLetter(delta) {
+      const list = (alphabetsData && alphabetsData[currentAlphaLang]) || [];
+      if (!list.length) return;
+      let idx = 0;
+      if (lastActiveAlphaItem && lastActiveAlphaItem.sl === currentAlphaLang) {
+        idx = list.findIndex(x => x.letter === lastActiveAlphaItem.item.letter);
+        if (idx < 0) idx = 0;
+      }
+      const nextIdx = (idx + delta + list.length) % list.length;
+      const nextItem = list[nextIdx];
+      document.querySelectorAll('.letter-btn').forEach(x => {
+        x.classList.toggle('active', x.getAttribute('data-letter') === nextItem.letter);
+      });
+      playAlphabetItemOnAvatar(nextItem, currentAlphaLang);
+    }
+    if ($('btnInspectPrev')) $('btnInspectPrev').addEventListener('click', () => stepInspectLetter(-1));
+    if ($('btnInspectNext')) $('btnInspectNext').addEventListener('click', () => stepInspectLetter(1));
+    if ($('btnInspectPlay')) $('btnInspectPlay').addEventListener('click', () => {
+      if (lastActiveAlphaItem) playAlphabetItemOnAvatar(lastActiveAlphaItem.item, lastActiveAlphaItem.sl);
+    });
+    if ($('btnInspectHoldEnd')) $('btnInspectHoldEnd').addEventListener('click', () => {
+      if (window.activeSignAnim && totalDurationSec > 0) {
+        seekToTimeSec(totalDurationSec * 0.65, false);
+      }
+    });
+    if ($('btnInspectStop')) $('btnInspectStop').addEventListener('click', () => {
+      const btnStop = $('btnStop');
+      if (btnStop) btnStop.click();
+    });
+
+    function renderAlphabetLetters(sl, filterQuery = '') {
+      currentAlphaLang = sl;
+      try { localStorage.setItem('mimora_alpha_sl', sl); } catch (_e) {}
+      const fullList = (alphabetsData && alphabetsData[sl]) || [];
+      const q = (filterQuery || ($('alphaSearchInput') ? $('alphaSearchInput').value : '') || '').trim().toLowerCase();
+      const list = q
+        ? fullList.filter(it => it.letter.toLowerCase().includes(q) || (it.description || '').toLowerCase().includes(q) || (it.description_ru || '').toLowerCase().includes(q))
+        : fullList;
+
+      const titles = {
+        rsl: `Русская дактильная азбука РЖЯ (${list.length} из 33 букв А–Я) — нажмите на любую карточку:`,
+        ksl: `Қазақ дактильдік әліпбиі ҚЖЯ (${list.length} / 42 әріп: А–Я, Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І) — әріпті басыңыз:`,
+        asl: `American Sign Language (ASL) Fingerspelling Alphabet (${list.length} of 26 letters A–Z) — click any card:`
+      };
+      $('alphaSubTitle').textContent = titles[sl] || '';
+      const grid = $('alphaLettersGrid');
+      grid.innerHTML = '';
+      list.forEach((item, idx) => {
+        const b = document.createElement('div');
+        b.className = 'letter-btn' + ((lastActiveAlphaItem && lastActiveAlphaItem.item.letter === item.letter && lastActiveAlphaItem.sl === sl) ? ' active' : '');
+        b.setAttribute('data-letter', item.letter);
+        b.setAttribute('data-sl', sl);
+        b.setAttribute('tabindex', '0');
+        b.setAttribute('role', 'button');
+        b.setAttribute('aria-label', `${item.letter} — ${item.description}`);
+        const imgUrl = item.image || getSignLetterImageUrl(sl, item.letter);
+        const dynBadge = item.dynamic ? `<div class="letter-dyn-badge">↻ Динамический жест</div>` : '';
+        b.innerHTML = `
+          <div class="letter-top-row">
+            <div class="letter-big">${item.letter}</div>
+            <img class="letter-sprite" src="${imgUrl}" alt="Жест буквы ${item.letter} (${sl.toUpperCase()})" loading="lazy" />
+          </div>
+          <div class="letter-desc">${item.description}</div>
+          ${dynBadge}
+        `;
+        const triggerLetter = () => {
+          document.querySelectorAll('.letter-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          playAlphabetItemOnAvatar(item, sl);
+        };
+        b.addEventListener('click', triggerLetter);
+        b.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            triggerLetter();
+          }
+        });
+        if (!lastActiveAlphaItem && idx === 0) {
+          lastActiveAlphaItem = { item, sl };
+        }
+        grid.appendChild(b);
+      });
+    }
+
+    if ($('alphaSearchInput')) {
+      $('alphaSearchInput').addEventListener('input', (e) => {
+        renderAlphabetLetters(currentAlphaLang, e.target.value);
+      });
+    }
+
+    if ($('btnAlphaRepeat')) {
+      $('btnAlphaRepeat').addEventListener('click', () => {
+        if (lastActiveAlphaItem) {
+          playAlphabetItemOnAvatar(lastActiveAlphaItem.item, lastActiveAlphaItem.sl);
+        } else if (window.activeSignAnim) {
+          seekToTimeSec(0, true);
+        }
+      });
+    }
+
+    if ($('btnAlphaSlow')) {
+      $('btnAlphaSlow').addEventListener('click', () => {
+        alphaSlowMode = !alphaSlowMode;
+        const spd = alphaSlowMode ? 0.5 : 1.0;
+        window.customPlaybackSpeed = spd;
+        $('btnAlphaSlow').classList.toggle('btn-primary', alphaSlowMode);
+        $('btnAlphaSlow').textContent = alphaSlowMode ? '🐢 Замедлено (0.5×)' : '🐢 Замедлить (0.5×)';
+        document.querySelectorAll('.speed-pill').forEach(p => {
+          p.classList.toggle('active', parseFloat(p.getAttribute('data-speed')) === spd);
+        });
+        if (lastActiveAlphaItem) {
+          playAlphabetItemOnAvatar(lastActiveAlphaItem.item, lastActiveAlphaItem.sl);
+        }
+      });
+    }
+
+    // Spell an arbitrary word letter-by-letter on the 3D avatar and highlight each card sequentially
+    let _spellWordTimers = [];
+    function spellWordInAlphabet(rawWord) {
+      const word = (rawWord || '').trim().toUpperCase();
+      if (!word || !alphabetsData) return;
+      _spellWordTimers.forEach(t => clearTimeout(t));
+      _spellWordTimers = [];
+
+      const list = alphabetsData[currentAlphaLang] || [];
+      const mapByChar = {};
+      list.forEach(it => { mapByChar[it.letter.toUpperCase()] = it; });
+
+      const matchedItems = [];
+      for (const ch of word) {
+        if (mapByChar[ch]) matchedItems.push(mapByChar[ch]);
+      }
+      if (!matchedItems.length) return;
+
+      // Clear search filter so all letter cards are visible for sequential highlighting
+      if ($('alphaSearchInput') && $('alphaSearchInput').value) {
+        $('alphaSearchInput').value = '';
+        renderAlphabetLetters(currentAlphaLang, '');
+      }
+
+      const autoZoom = $('chkAlphaAutoZoom') ? $('chkAlphaAutoZoom').checked : true;
+      if (autoZoom) {
+        clearTimeout(alphaCameraRestoreTimer);
+        const p = CAM_PRESETS.hands;
+        setCameraAngle(p.yaw, p.pitch, p.radius, p.y);
+      }
+
+      const combinedSigml = '<?xml version="1.0" encoding="utf-8"?><sigml>' + matchedItems.map(it => it.sigml).join('\n') + '</sigml>';
+      playSiGML(combinedSigml, `ДАКТИЛЬ: ${word}`, `Посимвольный показ слова «${word}» (${matchedItems.length} букв)`, true, true);
+
+      const stepMs = (alphaSlowMode ? 1500 : 820);
+      matchedItems.forEach((it, idx) => {
+        const tid = setTimeout(() => {
+          lastActiveAlphaItem = { item: it, sl: currentAlphaLang };
+          document.querySelectorAll('.letter-btn').forEach(el => {
+            const match = el.getAttribute('data-letter') === it.letter;
+            el.classList.toggle('active', match);
+            if (match) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        }, idx * stepMs);
+        _spellWordTimers.push(tid);
+      });
+
+      if (autoZoom) {
+        alphaCameraRestoreTimer = setTimeout(() => {
+          const f = CAM_PRESETS.front;
+          setCameraAngle(f.yaw, f.pitch, f.radius, f.y);
+        }, matchedItems.length * stepMs + 900);
+      }
+    }
+
+    if ($('btnAlphaSpellWord')) {
+      $('btnAlphaSpellWord').addEventListener('click', () => {
+        spellWordInAlphabet($('alphaWordInput') ? $('alphaWordInput').value : '');
+      });
+    }
+    if ($('alphaWordInput')) {
+      $('alphaWordInput').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          spellWordInAlphabet(ev.target.value);
+        }
+      });
+    }
+
+    function renderCoreGestures() {
+      if (!alphabetsData || !alphabetsData.core_gestures) return;
+      const uiLang = document.querySelector('[data-ui-lang].active')?.getAttribute('data-ui-lang') || 'ru';
+      const grid = $('coreGesturesGrid');
+      grid.innerHTML = '';
+      alphabetsData.core_gestures.forEach(g => {
+        const title = g[uiLang] || g.ru;
+        const card = document.createElement('div');
+        card.className = 'gesture-item';
+        card.innerHTML = `
+          <div style="font-weight:800;font-size:14.5px;color:var(--terracotta)">${title}</div>
+          <div style="font-size:12px;color:var(--text-main);font-weight:600;margin-top:3px">🇷🇺 ${g.ru} · 🇰🇿 ${g.kk} · 🇺🇸 ${g.en}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:5px;line-height:1.35">${g.description}</div>
+        `;
+        card.addEventListener('click', () => {
+          const xml = '<?xml version="1.0" encoding="utf-8"?><sigml>' + g.sigml + '</sigml>';
+          playSiGML(xml, title.toUpperCase(), g.description, true);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.alpha-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.alpha-lang-btn').forEach(b => b.classList.remove('btn-primary'));
+        btn.classList.add('btn-primary');
+        renderAlphabetLetters(btn.getAttribute('data-alpha-lang'));
+      });
+    });
+
+    // Dictionary Search & Categories
+    async function loadDictCategories() {
+      const sl = $('dictSlSelect').value;
+      const cats = await (await fetch('/api/categories?sl=' + sl)).json();
+      const sel = $('dictCategorySelect');
+      sel.innerHTML = `<option value="">Все категории (${cats.length})</option>`;
+      cats.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c;
+        o.textContent = c;
+        sel.appendChild(o);
+      });
+    }
+
+    async function loadDictionary() {
+      const sl = $('dictSlSelect').value;
+      const kind = $('dictKindSelect').value;
+      const cat = $('dictCategorySelect').value;
+      const q = $('dictSearchInput').value.trim();
+      const url = `/api/search?sl=${encodeURIComponent(sl)}&kind=${encodeURIComponent(kind)}&category=${encodeURIComponent(cat)}&q=${encodeURIComponent(q)}&limit=180`;
+      const rows = await (await fetch(url)).json();
+      $('dictCountLabel').textContent = `Показано: ${rows.length} записей (нажмите на любую карточку для 3D-показа)`;
+      const grid = $('dictGrid');
+      grid.innerHTML = '';
+      rows.forEach(r => {
+        const d = document.createElement('div');
+        d.className = 'gesture-item';
+        const isPhrase = (r.id || '').includes('-p-');
+        const alphaMatch = (r.headword || '').match(/^(?:Буква|Әріп|Letter)\s+(.+)$/i);
+        const letterImgHtml = alphaMatch
+          ? `<img src="${getSignLetterImageUrl(sl, alphaMatch[1])}" alt="${r.headword}" class="letter-sprite" style="width:48px;height:48px" loading="lazy" />`
+          : '';
+        d.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div style="flex:1">
+              <div style="font-weight:800;font-size:13.5px;color:var(--terracotta)">${isPhrase ? '💬 ' : ''}${r.headword} <span style="font-size:10.5px;color:var(--text-soft)">[${r.gloss}]</span></div>
+              <div style="font-size:11.5px;color:var(--text-main);font-weight:600;margin-top:2px">Значение: ${r.ru_reference || r.meaning}</div>
+            </div>
+            ${letterImgHtml}
+            <button type="button" class="btn use-in-trans-btn" style="padding:2px 7px;font-size:10.5px;flex-shrink:0" title="Перенести в переводчик и показать по словам">↳ В переводчик</button>
+          </div>
+          <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px;line-height:1.3">${r.category} · ${r.description || '▶ Нажмите для 3D-показа жеста'}</div>
+        `;
+        const useBtn = d.querySelector('.use-in-trans-btn');
+        if (useBtn) {
+          useBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            const phraseText = r.headword.replace(/^Буква\s+/i, '');
+            $('inputText').value = phraseText;
+            currentTargetSl = sl;
+            document.querySelectorAll('.sl-card').forEach(c => {
+              c.classList.toggle('active', c.getAttribute('data-sl') === currentTargetSl);
+            });
+            switchMainView('translator');
+            _compiledSigmlXml = '';
+            runTranslate(false);
+          });
+        }
+        d.addEventListener('click', async () => {
+          const full = await (await fetch(`/api/entry?sl=${sl}&id=${encodeURIComponent(r.id)}`)).json();
+          if (full.transcription) {
+            const xml = '<?xml version="1.0" encoding="utf-8"?><sigml>' + full.transcription + '</sigml>';
+            playSiGML(xml, `${full.headword.toUpperCase()} (${full.gloss})`, `${full.ru_reference || full.meaning} — ${full.description || ''}`, true);
+          }
+        });
+        grid.appendChild(d);
+      });
+    }
+
+    document.querySelectorAll('.dict-filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.dict-filter-pill').forEach(p => p.classList.remove('btn-primary'));
+        pill.classList.add('btn-primary');
+        $('dictKindSelect').value = pill.getAttribute('data-kind') || '';
+        let cat = pill.getAttribute('data-cat') || '';
+        if (cat === 'Числа и цифры') {
+          const sl = $('dictSlSelect').value;
+          if (sl === 'ksl') cat = 'Сандар мен цифрлар';
+          else if (sl === 'asl') cat = 'Numbers and digits';
+        }
+        $('dictCategorySelect').value = cat;
+        loadDictionary();
+      });
+    });
+
+    // Numbers (0-100) Data & Interactive Viewer
+    let numbersData = null;
+    let currentNumLang = 'rsl';
+    let currentNumRange = 'all';
+    let activeNumItem = null;
+
+    async function loadNumbersData() {
+      if (!numbersData) {
+        try {
+          const res = await fetch('/cwa/sigml/numbers.json');
+          numbersData = await res.json();
+        } catch (e) {
+          console.error('Failed to load numbers data:', e);
+        }
+      }
+      renderNumbersGrid();
+    }
+
+    function renderNumbersGrid() {
+      if (!numbersData) return;
+      const list = numbersData[currentNumLang] || [];
+      const grid = $('numbersGrid');
+      grid.innerHTML = '';
+
+      let filtered = list.filter(item => {
+        const n = item.number;
+        if (currentNumRange === '0-10') return n >= 0 && n <= 10;
+        if (currentNumRange === '11-20') return n >= 11 && n <= 20;
+        if (currentNumRange === 'tens') return (n % 10 === 0 && n >= 20) || n === 100;
+        if (currentNumRange === '21-50') return n >= 21 && n <= 50;
+        if (currentNumRange === '51-100') return n >= 51 && n <= 100;
+        return true;
+      });
+
+      const q = $('numDirectInput').value.trim();
+      if (q !== '') {
+        const qn = parseInt(q, 10);
+        if (!isNaN(qn)) {
+          filtered = list.filter(item => item.number === qn);
+        }
+      }
+
+      $('numCounterBadge').textContent = `Показано: ${filtered.length} чисел`;
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'num-card' + (activeNumItem && activeNumItem.number === item.number ? ' active' : '');
+        card.innerHTML = `
+          <div class="num-card-digit">${item.digit}</div>
+          <div class="num-card-word">${item.word}</div>
+          <div class="num-card-badge">${currentNumLang.toUpperCase()}</div>
+        `;
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.num-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          playNumberSign(item);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function playNumberSign(item) {
+      activeNumItem = item;
+      $('numSelectedBanner').style.display = 'flex';
+      $('numBannerDigit').textContent = item.digit;
+      $('numBannerWord').textContent = `${item.word} (${currentNumLang.toUpperCase()})`;
+      $('numBannerDesc').textContent = item.desc;
+      const xml = '<?xml version="1.0" encoding="utf-8"?><sigml>' + item.sigml + '</sigml>';
+      playSiGML(xml, `ЧИСЛО ${item.digit} («${item.word}»)`, item.desc, true);
+    }
+
+    $('btnReplayNumber').addEventListener('click', () => {
+      if (activeNumItem) playNumberSign(activeNumItem);
+    });
+
+    document.querySelectorAll('.num-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.num-lang-btn').forEach(b => b.classList.remove('btn-primary'));
+        btn.classList.add('btn-primary');
+        currentNumLang = btn.getAttribute('data-num-lang');
+        renderNumbersGrid();
+        if (activeNumItem) {
+          const list = (numbersData && numbersData[currentNumLang]) || [];
+          const matched = list.find(x => x.number === activeNumItem.number);
+          if (matched) playNumberSign(matched);
+        }
+      });
+    });
+
+    document.querySelectorAll('.num-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.num-pill').forEach(p => p.classList.remove('btn-primary'));
+        pill.classList.add('btn-primary');
+        currentNumRange = pill.getAttribute('data-range');
+        $('numDirectInput').value = '';
+        renderNumbersGrid();
+      });
+    });
+
+    $('btnNumDirect').addEventListener('click', () => {
+      const q = parseInt($('numDirectInput').value.trim(), 10);
+      if (!isNaN(q) && numbersData) {
+        const list = numbersData[currentNumLang] || [];
+        const item = list.find(x => x.number === q);
+        if (item) {
+          renderNumbersGrid();
+          playNumberSign(item);
+        }
+      }
+    });
+
+    $('numDirectInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        $('btnNumDirect').click();
+      }
+    });
+
+    $('dictSlSelect').addEventListener('change', async () => {
+      await loadDictCategories();
+      await loadDictionary();
+    });
+    $('dictKindSelect').addEventListener('change', loadDictionary);
+    $('dictCategorySelect').addEventListener('change', loadDictionary);
+    $('btnDictSearch').addEventListener('click', loadDictionary);
+    let _dictSearchTimer = null;
+    $('dictSearchInput').addEventListener('input', () => {
+      clearTimeout(_dictSearchTimer);
+      _dictSearchTimer = setTimeout(loadDictionary, 180);
+    });
+    $('dictSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(_dictSearchTimer); loadDictionary(); } });
+
+    window.mimoraState = () => {
+      const a = window.activeSignAnim;
+      const d = lastTranslationData || {};
+      return {
+        buttonText: $('btnPlayPause').textContent.trim(),
+        isPaused, playbackFinished, playRequested: _playRequested,
+        mode: d.mode, timelineSigns: (d.sign_timeline || []).length,
+        animSigns: a && a.signs ? a.signs.length : 0,
+        frames: a ? a.fCount : 0, tLimitMs: a ? a.tLimit : 0,
+        currentTimeSec, totalDurationSec, currentSignIdx,
+        activeLetters: Array.from(document.querySelectorAll('.sync-letter.active')).map(e => e.textContent).join(''),
+        doneLetters: document.querySelectorAll('.sync-letter.done').length,
+        totalLetters: document.querySelectorAll('.sync-letter').length,
+        speed: window.customPlaybackSpeed,
+        timeDisplay: $('timeDisplay').textContent,
+        integrity: d.integrity || null,
+      };
+    };
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initCWASA();
+      renderGeneratedPhrases(currentTargetSl);
+      await loadAlphabets();
+      try { await runTranslate(false); } catch (_e) {}   // prepares the default text only; nothing plays until «Пуск»
+      await loadDictCategories();
+      await loadDictionary();
+    });
+  </script>
+</body>
+</html>

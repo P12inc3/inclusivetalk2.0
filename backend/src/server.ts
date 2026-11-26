@@ -361,3 +361,14 @@ const heartbeatInterval = setInterval(() => {
 }, HEARTBEAT_INTERVAL_MS)
 
 wss.on('close', () => clearInterval(heartbeatInterval))
+
+// ── Graceful shutdown ─────────────────────────────────────────────────────────
+// Hosting platforms send SIGTERM on every redeploy: close sockets cleanly so
+// clients see a normal disconnect and reconnect to the new instance.
+for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+  process.once(signal, () => {
+    app.log.info({ signal }, 'Shutting down')
+    clearInterval(heartbeatInterval)
+    app.close().then(() => process.exit(0), () => process.exit(1))
+  })
+}

@@ -1,0 +1,2129 @@
+{
+  "rsl": [
+    {
+      "number": 0,
+      "digit": "0",
+      "word": "ноль",
+      "desc": "Ноль («0» РЖЯ): пальцы полусогнуты в кольцо «О» перед грудью",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-0\"><hamnosys_manual><hamceeall/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 1,
+      "digit": "1",
+      "word": "один",
+      "desc": "Один («1» РЖЯ): указательный палец поднят вертикально вверх, ладонь смотрит вперёд-влево",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-1\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 2,
+      "digit": "2",
+      "word": "два",
+      "desc": "Два («2» РЖЯ): указательный и средний пальцы выпрямлены вверх («V»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-2\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 3,
+      "digit": "3",
+      "word": "три",
+      "desc": "Три («3» РЖЯ): большой, указательный и средний пальцы выпрямлены веером вверх",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-3\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 4,
+      "digit": "4",
+      "word": "четыре",
+      "desc": "Четыре («4» РЖЯ): четыре сомкнутых пальца выпрямлены вверх, большой прижат",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-4\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 5,
+      "digit": "5",
+      "word": "пять",
+      "desc": "Пять («5» РЖЯ): раскрытая пятерня, все пять пальцев выпрямлены веером",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-5\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 6,
+      "digit": "6",
+      "word": "шесть",
+      "desc": "Шесть («6» РЖЯ): четыре пальца раскрыты вверх, мизинец согнут к ладони (классический счёт РЖЯ)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-6\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 7,
+      "digit": "7",
+      "word": "семь",
+      "desc": "Семь («7» РЖЯ): раскрытая кисть с согнутым к ладони безымянным пальцем",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-7\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 8,
+      "digit": "8",
+      "word": "восемь",
+      "desc": "Восемь («8» РЖЯ): раскрытая кисть с согнутым к ладони средним пальцем",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-8\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 9,
+      "digit": "9",
+      "word": "девять",
+      "desc": "Девять («9» РЖЯ): раскрытая кисть с согнутым к ладони указательным пальцем",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-9\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 10,
+      "digit": "10",
+      "word": "десять",
+      "desc": "Десять («10» РЖЯ): кулак с поднятым большим пальцем совершает акцентированный поворот",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-10\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingero/><hampalml/><hamneutralspace/><hamtwisting/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 11,
+      "digit": "11",
+      "word": "одиннадцать",
+      "desc": "Одиннадцать («11» РЖЯ): цифра 1 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-11\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 12,
+      "digit": "12",
+      "word": "двенадцать",
+      "desc": "Двенадцать («12» РЖЯ): цифра 2 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-12\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 13,
+      "digit": "13",
+      "word": "тринадцать",
+      "desc": "Тринадцать («13» РЖЯ): цифра 3 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-13\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 14,
+      "digit": "14",
+      "word": "четырнадцать",
+      "desc": "Четырнадцать («14» РЖЯ): цифра 4 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-14\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 15,
+      "digit": "15",
+      "word": "пятнадцать",
+      "desc": "Пятнадцать («15» РЖЯ): цифра 5 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-15\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 16,
+      "digit": "16",
+      "word": "шестнадцать",
+      "desc": "Шестнадцать («16» РЖЯ): цифра 6 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-16\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 17,
+      "digit": "17",
+      "word": "семнадцать",
+      "desc": "Семнадцать («17» РЖЯ): цифра 7 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-17\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 18,
+      "digit": "18",
+      "word": "восемнадцать",
+      "desc": "Восемнадцать («18» РЖЯ): цифра 8 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-18\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 19,
+      "digit": "19",
+      "word": "девятнадцать",
+      "desc": "Девятнадцать («19» РЖЯ): цифра 9 с акцентированным коротким выносом кисти вперёд (суффикс «-надцать»)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-19\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 20,
+      "digit": "20",
+      "word": "двадцать",
+      "desc": "Двадцать («20» РЖЯ): цифра 2 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-20\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 21,
+      "digit": "21",
+      "word": "двадцать один",
+      "desc": "Двадцать один («21» РЖЯ): последовательный показ десятка 20 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-21\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 22,
+      "digit": "22",
+      "word": "двадцать два",
+      "desc": "Двадцать два («22» РЖЯ): последовательный показ десятка 20 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-22\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 23,
+      "digit": "23",
+      "word": "двадцать три",
+      "desc": "Двадцать три («23» РЖЯ): последовательный показ десятка 20 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-23\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 24,
+      "digit": "24",
+      "word": "двадцать четыре",
+      "desc": "Двадцать четыре («24» РЖЯ): последовательный показ десятка 20 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-24\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 25,
+      "digit": "25",
+      "word": "двадцать пять",
+      "desc": "Двадцать пять («25» РЖЯ): последовательный показ десятка 20 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-25\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 26,
+      "digit": "26",
+      "word": "двадцать шесть",
+      "desc": "Двадцать шесть («26» РЖЯ): последовательный показ десятка 20 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-26\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 27,
+      "digit": "27",
+      "word": "двадцать семь",
+      "desc": "Двадцать семь («27» РЖЯ): последовательный показ десятка 20 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-27\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 28,
+      "digit": "28",
+      "word": "двадцать восемь",
+      "desc": "Двадцать восемь («28» РЖЯ): последовательный показ десятка 20 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-28\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 29,
+      "digit": "29",
+      "word": "двадцать девять",
+      "desc": "Двадцать девять («29» РЖЯ): последовательный показ десятка 20 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-29\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 30,
+      "digit": "30",
+      "word": "тридцать",
+      "desc": "Тридцать («30» РЖЯ): цифра 3 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-30\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 31,
+      "digit": "31",
+      "word": "тридцать один",
+      "desc": "Тридцать один («31» РЖЯ): последовательный показ десятка 30 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-31\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 32,
+      "digit": "32",
+      "word": "тридцать два",
+      "desc": "Тридцать два («32» РЖЯ): последовательный показ десятка 30 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-32\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 33,
+      "digit": "33",
+      "word": "тридцать три",
+      "desc": "Тридцать три («33» РЖЯ): последовательный показ десятка 30 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-33\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 34,
+      "digit": "34",
+      "word": "тридцать четыре",
+      "desc": "Тридцать четыре («34» РЖЯ): последовательный показ десятка 30 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-34\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 35,
+      "digit": "35",
+      "word": "тридцать пять",
+      "desc": "Тридцать пять («35» РЖЯ): последовательный показ десятка 30 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-35\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 36,
+      "digit": "36",
+      "word": "тридцать шесть",
+      "desc": "Тридцать шесть («36» РЖЯ): последовательный показ десятка 30 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-36\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 37,
+      "digit": "37",
+      "word": "тридцать семь",
+      "desc": "Тридцать семь («37» РЖЯ): последовательный показ десятка 30 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-37\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 38,
+      "digit": "38",
+      "word": "тридцать восемь",
+      "desc": "Тридцать восемь («38» РЖЯ): последовательный показ десятка 30 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-38\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 39,
+      "digit": "39",
+      "word": "тридцать девять",
+      "desc": "Тридцать девять («39» РЖЯ): последовательный показ десятка 30 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-39\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 40,
+      "digit": "40",
+      "word": "сорок",
+      "desc": "Сорок («40» РЖЯ): цифра 4 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-40\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 41,
+      "digit": "41",
+      "word": "сорок один",
+      "desc": "Сорок один («41» РЖЯ): последовательный показ десятка 40 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-41\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 42,
+      "digit": "42",
+      "word": "сорок два",
+      "desc": "Сорок два («42» РЖЯ): последовательный показ десятка 40 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-42\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 43,
+      "digit": "43",
+      "word": "сорок три",
+      "desc": "Сорок три («43» РЖЯ): последовательный показ десятка 40 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-43\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 44,
+      "digit": "44",
+      "word": "сорок четыре",
+      "desc": "Сорок четыре («44» РЖЯ): последовательный показ десятка 40 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-44\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 45,
+      "digit": "45",
+      "word": "сорок пять",
+      "desc": "Сорок пять («45» РЖЯ): последовательный показ десятка 40 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-45\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 46,
+      "digit": "46",
+      "word": "сорок шесть",
+      "desc": "Сорок шесть («46» РЖЯ): последовательный показ десятка 40 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-46\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 47,
+      "digit": "47",
+      "word": "сорок семь",
+      "desc": "Сорок семь («47» РЖЯ): последовательный показ десятка 40 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-47\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 48,
+      "digit": "48",
+      "word": "сорок восемь",
+      "desc": "Сорок восемь («48» РЖЯ): последовательный показ десятка 40 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-48\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 49,
+      "digit": "49",
+      "word": "сорок девять",
+      "desc": "Сорок девять («49» РЖЯ): последовательный показ десятка 40 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-49\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 50,
+      "digit": "50",
+      "word": "пятьдесят",
+      "desc": "Пятьдесят («50» РЖЯ): цифра 5 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-50\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 51,
+      "digit": "51",
+      "word": "пятьдесят один",
+      "desc": "Пятьдесят один («51» РЖЯ): последовательный показ десятка 50 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-51\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 52,
+      "digit": "52",
+      "word": "пятьдесят два",
+      "desc": "Пятьдесят два («52» РЖЯ): последовательный показ десятка 50 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-52\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 53,
+      "digit": "53",
+      "word": "пятьдесят три",
+      "desc": "Пятьдесят три («53» РЖЯ): последовательный показ десятка 50 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-53\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 54,
+      "digit": "54",
+      "word": "пятьдесят четыре",
+      "desc": "Пятьдесят четыре («54» РЖЯ): последовательный показ десятка 50 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-54\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 55,
+      "digit": "55",
+      "word": "пятьдесят пять",
+      "desc": "Пятьдесят пять («55» РЖЯ): последовательный показ десятка 50 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-55\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 56,
+      "digit": "56",
+      "word": "пятьдесят шесть",
+      "desc": "Пятьдесят шесть («56» РЖЯ): последовательный показ десятка 50 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-56\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 57,
+      "digit": "57",
+      "word": "пятьдесят семь",
+      "desc": "Пятьдесят семь («57» РЖЯ): последовательный показ десятка 50 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-57\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 58,
+      "digit": "58",
+      "word": "пятьдесят восемь",
+      "desc": "Пятьдесят восемь («58» РЖЯ): последовательный показ десятка 50 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-58\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 59,
+      "digit": "59",
+      "word": "пятьдесят девять",
+      "desc": "Пятьдесят девять («59» РЖЯ): последовательный показ десятка 50 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-59\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 60,
+      "digit": "60",
+      "word": "шестьдесят",
+      "desc": "Шестьдесят («60» РЖЯ): цифра 6 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-60\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 61,
+      "digit": "61",
+      "word": "шестьдесят один",
+      "desc": "Шестьдесят один («61» РЖЯ): последовательный показ десятка 60 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-61\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 62,
+      "digit": "62",
+      "word": "шестьдесят два",
+      "desc": "Шестьдесят два («62» РЖЯ): последовательный показ десятка 60 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-62\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 63,
+      "digit": "63",
+      "word": "шестьдесят три",
+      "desc": "Шестьдесят три («63» РЖЯ): последовательный показ десятка 60 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-63\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 64,
+      "digit": "64",
+      "word": "шестьдесят четыре",
+      "desc": "Шестьдесят четыре («64» РЖЯ): последовательный показ десятка 60 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-64\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 65,
+      "digit": "65",
+      "word": "шестьдесят пять",
+      "desc": "Шестьдесят пять («65» РЖЯ): последовательный показ десятка 60 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-65\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 66,
+      "digit": "66",
+      "word": "шестьдесят шесть",
+      "desc": "Шестьдесят шесть («66» РЖЯ): последовательный показ десятка 60 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-66\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 67,
+      "digit": "67",
+      "word": "шестьдесят семь",
+      "desc": "Шестьдесят семь («67» РЖЯ): последовательный показ десятка 60 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-67\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 68,
+      "digit": "68",
+      "word": "шестьдесят восемь",
+      "desc": "Шестьдесят восемь («68» РЖЯ): последовательный показ десятка 60 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-68\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 69,
+      "digit": "69",
+      "word": "шестьдесят девять",
+      "desc": "Шестьдесят девять («69» РЖЯ): последовательный показ десятка 60 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-69\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 70,
+      "digit": "70",
+      "word": "семьдесят",
+      "desc": "Семьдесят («70» РЖЯ): цифра 7 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-70\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 71,
+      "digit": "71",
+      "word": "семьдесят один",
+      "desc": "Семьдесят один («71» РЖЯ): последовательный показ десятка 70 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-71\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 72,
+      "digit": "72",
+      "word": "семьдесят два",
+      "desc": "Семьдесят два («72» РЖЯ): последовательный показ десятка 70 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-72\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 73,
+      "digit": "73",
+      "word": "семьдесят три",
+      "desc": "Семьдесят три («73» РЖЯ): последовательный показ десятка 70 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-73\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 74,
+      "digit": "74",
+      "word": "семьдесят четыре",
+      "desc": "Семьдесят четыре («74» РЖЯ): последовательный показ десятка 70 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-74\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 75,
+      "digit": "75",
+      "word": "семьдесят пять",
+      "desc": "Семьдесят пять («75» РЖЯ): последовательный показ десятка 70 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-75\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 76,
+      "digit": "76",
+      "word": "семьдесят шесть",
+      "desc": "Семьдесят шесть («76» РЖЯ): последовательный показ десятка 70 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-76\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 77,
+      "digit": "77",
+      "word": "семьдесят семь",
+      "desc": "Семьдесят семь («77» РЖЯ): последовательный показ десятка 70 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-77\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 78,
+      "digit": "78",
+      "word": "семьдесят восемь",
+      "desc": "Семьдесят восемь («78» РЖЯ): последовательный показ десятка 70 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-78\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 79,
+      "digit": "79",
+      "word": "семьдесят девять",
+      "desc": "Семьдесят девять («79» РЖЯ): последовательный показ десятка 70 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-79\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 80,
+      "digit": "80",
+      "word": "восемьдесят",
+      "desc": "Восемьдесят («80» РЖЯ): цифра 8 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-80\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 81,
+      "digit": "81",
+      "word": "восемьдесят один",
+      "desc": "Восемьдесят один («81» РЖЯ): последовательный показ десятка 80 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-81\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 82,
+      "digit": "82",
+      "word": "восемьдесят два",
+      "desc": "Восемьдесят два («82» РЖЯ): последовательный показ десятка 80 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-82\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 83,
+      "digit": "83",
+      "word": "восемьдесят три",
+      "desc": "Восемьдесят три («83» РЖЯ): последовательный показ десятка 80 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-83\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 84,
+      "digit": "84",
+      "word": "восемьдесят четыре",
+      "desc": "Восемьдесят четыре («84» РЖЯ): последовательный показ десятка 80 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-84\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 85,
+      "digit": "85",
+      "word": "восемьдесят пять",
+      "desc": "Восемьдесят пять («85» РЖЯ): последовательный показ десятка 80 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-85\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 86,
+      "digit": "86",
+      "word": "восемьдесят шесть",
+      "desc": "Восемьдесят шесть («86» РЖЯ): последовательный показ десятка 80 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-86\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 87,
+      "digit": "87",
+      "word": "восемьдесят семь",
+      "desc": "Восемьдесят семь («87» РЖЯ): последовательный показ десятка 80 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-87\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 88,
+      "digit": "88",
+      "word": "восемьдесят восемь",
+      "desc": "Восемьдесят восемь («88» РЖЯ): последовательный показ десятка 80 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-88\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 89,
+      "digit": "89",
+      "word": "восемьдесят девять",
+      "desc": "Восемьдесят девять («89» РЖЯ): последовательный показ десятка 80 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-89\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 90,
+      "digit": "90",
+      "word": "девяносто",
+      "desc": "Девяносто («90» РЖЯ): цифра 9 с плавным смещением кисти вправо (обозначение круглого десятка)",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-90\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 91,
+      "digit": "91",
+      "word": "девяносто один",
+      "desc": "Девяносто один («91» РЖЯ): последовательный показ десятка 90 и единицы 1",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-91\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 92,
+      "digit": "92",
+      "word": "девяносто два",
+      "desc": "Девяносто два («92» РЖЯ): последовательный показ десятка 90 и единицы 2",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-92\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 93,
+      "digit": "93",
+      "word": "девяносто три",
+      "desc": "Девяносто три («93» РЖЯ): последовательный показ десятка 90 и единицы 3",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-93\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 94,
+      "digit": "94",
+      "word": "девяносто четыре",
+      "desc": "Девяносто четыре («94» РЖЯ): последовательный показ десятка 90 и единицы 4",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-94\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 95,
+      "digit": "95",
+      "word": "девяносто пять",
+      "desc": "Девяносто пять («95» РЖЯ): последовательный показ десятка 90 и единицы 5",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-95\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 96,
+      "digit": "96",
+      "word": "девяносто шесть",
+      "desc": "Девяносто шесть («96» РЖЯ): последовательный показ десятка 90 и единицы 6",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-96\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 97,
+      "digit": "97",
+      "word": "девяносто семь",
+      "desc": "Девяносто семь («97» РЖЯ): последовательный показ десятка 90 и единицы 7",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-97\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 98,
+      "digit": "98",
+      "word": "девяносто восемь",
+      "desc": "Девяносто восемь («98» РЖЯ): последовательный показ десятка 90 и единицы 8",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-98\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 99,
+      "digit": "99",
+      "word": "девяносто девять",
+      "desc": "Девяносто девять («99» РЖЯ): последовательный показ десятка 90 и единицы 9",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-99\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 100,
+      "digit": "100",
+      "word": "сто",
+      "desc": "Сто («100» РЖЯ): полукруглая кисть «С» (от слова «сто») выносится вперёд",
+      "sigml": "<hns_sign gloss=\"ЧИСЛО-100\"><hamnosys_manual><hamceeall/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    }
+  ],
+  "ksl": [
+    {
+      "number": 0,
+      "digit": "0",
+      "word": "нөл",
+      "desc": "Нөл («0» КЖЯ): дөңгелек «О» пішінді қол кеуде алдында",
+      "sigml": "<hns_sign gloss=\"САН-0\"><hamnosys_manual><hamceeall/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 1,
+      "digit": "1",
+      "word": "бір",
+      "desc": "Бір («1» КЖЯ): сұқ саусақ тік жоғары көтерілген, алақан алға-солға бағытталған",
+      "sigml": "<hns_sign gloss=\"САН-1\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 2,
+      "digit": "2",
+      "word": "екі",
+      "desc": "Екі («2» КЖЯ): сұқ және ортаңғы саусақтар жоғары көтерілген («V» пішіні)",
+      "sigml": "<hns_sign gloss=\"САН-2\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 3,
+      "digit": "3",
+      "word": "үш",
+      "desc": "Үш («3» КЖЯ): бас бармақ, сұқ және ортаңғы саусақтар жоғары жайылған",
+      "sigml": "<hns_sign gloss=\"САН-3\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 4,
+      "digit": "4",
+      "word": "төрт",
+      "desc": "Төрт («4» КЖЯ): төрт саусақ тік жоғары, бас бармақ алақанға бүгілген",
+      "sigml": "<hns_sign gloss=\"САН-4\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 5,
+      "digit": "5",
+      "word": "бес",
+      "desc": "Бес («5» КЖЯ): бес саусақ толықтай ашылып, жайылған",
+      "sigml": "<hns_sign gloss=\"САН-5\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 6,
+      "digit": "6",
+      "word": "алты",
+      "desc": "Алты («6» КЖЯ): төрт саусақ ашық, шынашақ алақанға қарай бүгілген (КЖЯ классикалық санау жүйесі)",
+      "sigml": "<hns_sign gloss=\"САН-6\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 7,
+      "digit": "7",
+      "word": "жеті",
+      "desc": "Жеті («7» КЖЯ): ашық қолдың аты жоқ саусағы бүгілген",
+      "sigml": "<hns_sign gloss=\"САН-7\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 8,
+      "digit": "8",
+      "word": "сегіз",
+      "desc": "Сегіз («8» КЖЯ): ашық қолдың ортаңғы саусағы бүгілген",
+      "sigml": "<hns_sign gloss=\"САН-8\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 9,
+      "digit": "9",
+      "word": "тоғыз",
+      "desc": "Тоғыз («9» КЖЯ): ашық қолдың сұқ саусағы бүгілген",
+      "sigml": "<hns_sign gloss=\"САН-9\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 10,
+      "digit": "10",
+      "word": "он",
+      "desc": "Он («10» КЖЯ): бас бармағы жоғары көтерілген жұдырықтың екпінді бұрылысы",
+      "sigml": "<hns_sign gloss=\"САН-10\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingero/><hampalml/><hamneutralspace/><hamtwisting/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 11,
+      "digit": "11",
+      "word": "он бір",
+      "desc": "Он бір («11» КЖЯ): 1 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-11\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 12,
+      "digit": "12",
+      "word": "он екі",
+      "desc": "Он екі («12» КЖЯ): 2 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-12\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 13,
+      "digit": "13",
+      "word": "он үш",
+      "desc": "Он үш («13» КЖЯ): 3 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-13\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 14,
+      "digit": "14",
+      "word": "он төрт",
+      "desc": "Он төрт («14» КЖЯ): 4 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-14\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 15,
+      "digit": "15",
+      "word": "он бес",
+      "desc": "Он бес («15» КЖЯ): 5 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-15\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 16,
+      "digit": "16",
+      "word": "он алты",
+      "desc": "Он алты («16» КЖЯ): 6 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-16\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 17,
+      "digit": "17",
+      "word": "он жеті",
+      "desc": "Он жеті («17» КЖЯ): 7 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-17\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 18,
+      "digit": "18",
+      "word": "он сегіз",
+      "desc": "Он сегіз («18» КЖЯ): 8 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-18\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 19,
+      "digit": "19",
+      "word": "он тоғыз",
+      "desc": "Он тоғыз («19» КЖЯ): 9 саны алға қарай екпінді серпіліспен жасалады",
+      "sigml": "<hns_sign gloss=\"САН-19\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 20,
+      "digit": "20",
+      "word": "жиырма",
+      "desc": "Жиырма («20» КЖЯ): 2 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-20\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 21,
+      "digit": "21",
+      "word": "жиырма бір",
+      "desc": "Жиырма бір («21» КЖЯ): ондық (20) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-21\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 22,
+      "digit": "22",
+      "word": "жиырма екі",
+      "desc": "Жиырма екі («22» КЖЯ): ондық (20) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-22\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 23,
+      "digit": "23",
+      "word": "жиырма үш",
+      "desc": "Жиырма үш («23» КЖЯ): ондық (20) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-23\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 24,
+      "digit": "24",
+      "word": "жиырма төрт",
+      "desc": "Жиырма төрт («24» КЖЯ): ондық (20) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-24\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 25,
+      "digit": "25",
+      "word": "жиырма бес",
+      "desc": "Жиырма бес («25» КЖЯ): ондық (20) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-25\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 26,
+      "digit": "26",
+      "word": "жиырма алты",
+      "desc": "Жиырма алты («26» КЖЯ): ондық (20) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-26\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 27,
+      "digit": "27",
+      "word": "жиырма жеті",
+      "desc": "Жиырма жеті («27» КЖЯ): ондық (20) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-27\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 28,
+      "digit": "28",
+      "word": "жиырма сегіз",
+      "desc": "Жиырма сегіз («28» КЖЯ): ондық (20) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-28\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 29,
+      "digit": "29",
+      "word": "жиырма тоғыз",
+      "desc": "Жиырма тоғыз («29» КЖЯ): ондық (20) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-29\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 30,
+      "digit": "30",
+      "word": "отыз",
+      "desc": "Отыз («30» КЖЯ): 3 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-30\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 31,
+      "digit": "31",
+      "word": "отыз бір",
+      "desc": "Отыз бір («31» КЖЯ): ондық (30) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-31\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 32,
+      "digit": "32",
+      "word": "отыз екі",
+      "desc": "Отыз екі («32» КЖЯ): ондық (30) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-32\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 33,
+      "digit": "33",
+      "word": "отыз үш",
+      "desc": "Отыз үш («33» КЖЯ): ондық (30) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-33\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 34,
+      "digit": "34",
+      "word": "отыз төрт",
+      "desc": "Отыз төрт («34» КЖЯ): ондық (30) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-34\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 35,
+      "digit": "35",
+      "word": "отыз бес",
+      "desc": "Отыз бес («35» КЖЯ): ондық (30) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-35\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 36,
+      "digit": "36",
+      "word": "отыз алты",
+      "desc": "Отыз алты («36» КЖЯ): ондық (30) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-36\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 37,
+      "digit": "37",
+      "word": "отыз жеті",
+      "desc": "Отыз жеті («37» КЖЯ): ондық (30) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-37\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 38,
+      "digit": "38",
+      "word": "отыз сегіз",
+      "desc": "Отыз сегіз («38» КЖЯ): ондық (30) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-38\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 39,
+      "digit": "39",
+      "word": "отыз тоғыз",
+      "desc": "Отыз тоғыз («39» КЖЯ): ондық (30) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-39\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 40,
+      "digit": "40",
+      "word": "қырық",
+      "desc": "Қырық («40» КЖЯ): 4 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-40\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 41,
+      "digit": "41",
+      "word": "қырық бір",
+      "desc": "Қырық бір («41» КЖЯ): ондық (40) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-41\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 42,
+      "digit": "42",
+      "word": "қырық екі",
+      "desc": "Қырық екі («42» КЖЯ): ондық (40) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-42\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 43,
+      "digit": "43",
+      "word": "қырық үш",
+      "desc": "Қырық үш («43» КЖЯ): ондық (40) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-43\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 44,
+      "digit": "44",
+      "word": "қырық төрт",
+      "desc": "Қырық төрт («44» КЖЯ): ондық (40) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-44\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 45,
+      "digit": "45",
+      "word": "қырық бес",
+      "desc": "Қырық бес («45» КЖЯ): ондық (40) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-45\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 46,
+      "digit": "46",
+      "word": "қырық алты",
+      "desc": "Қырық алты («46» КЖЯ): ондық (40) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-46\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 47,
+      "digit": "47",
+      "word": "қырық жеті",
+      "desc": "Қырық жеті («47» КЖЯ): ондық (40) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-47\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 48,
+      "digit": "48",
+      "word": "қырық сегіз",
+      "desc": "Қырық сегіз («48» КЖЯ): ондық (40) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-48\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 49,
+      "digit": "49",
+      "word": "қырық тоғыз",
+      "desc": "Қырық тоғыз («49» КЖЯ): ондық (40) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-49\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 50,
+      "digit": "50",
+      "word": "елу",
+      "desc": "Елу («50» КЖЯ): 5 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-50\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 51,
+      "digit": "51",
+      "word": "елу бір",
+      "desc": "Елу бір («51» КЖЯ): ондық (50) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-51\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 52,
+      "digit": "52",
+      "word": "елу екі",
+      "desc": "Елу екі («52» КЖЯ): ондық (50) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-52\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 53,
+      "digit": "53",
+      "word": "елу үш",
+      "desc": "Елу үш («53» КЖЯ): ондық (50) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-53\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 54,
+      "digit": "54",
+      "word": "елу төрт",
+      "desc": "Елу төрт («54» КЖЯ): ондық (50) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-54\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 55,
+      "digit": "55",
+      "word": "елу бес",
+      "desc": "Елу бес («55» КЖЯ): ондық (50) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-55\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 56,
+      "digit": "56",
+      "word": "елу алты",
+      "desc": "Елу алты («56» КЖЯ): ондық (50) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-56\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 57,
+      "digit": "57",
+      "word": "елу жеті",
+      "desc": "Елу жеті («57» КЖЯ): ондық (50) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-57\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 58,
+      "digit": "58",
+      "word": "елу сегіз",
+      "desc": "Елу сегіз («58» КЖЯ): ондық (50) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-58\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 59,
+      "digit": "59",
+      "word": "елу тоғыз",
+      "desc": "Елу тоғыз («59» КЖЯ): ондық (50) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-59\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 60,
+      "digit": "60",
+      "word": "алпыс",
+      "desc": "Алпыс («60» КЖЯ): 6 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-60\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 61,
+      "digit": "61",
+      "word": "алпыс бір",
+      "desc": "Алпыс бір («61» КЖЯ): ондық (60) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-61\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 62,
+      "digit": "62",
+      "word": "алпыс екі",
+      "desc": "Алпыс екі («62» КЖЯ): ондық (60) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-62\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 63,
+      "digit": "63",
+      "word": "алпыс үш",
+      "desc": "Алпыс үш («63» КЖЯ): ондық (60) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-63\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 64,
+      "digit": "64",
+      "word": "алпыс төрт",
+      "desc": "Алпыс төрт («64» КЖЯ): ондық (60) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-64\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 65,
+      "digit": "65",
+      "word": "алпыс бес",
+      "desc": "Алпыс бес («65» КЖЯ): ондық (60) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-65\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 66,
+      "digit": "66",
+      "word": "алпыс алты",
+      "desc": "Алпыс алты («66» КЖЯ): ондық (60) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-66\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 67,
+      "digit": "67",
+      "word": "алпыс жеті",
+      "desc": "Алпыс жеті («67» КЖЯ): ондық (60) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-67\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 68,
+      "digit": "68",
+      "word": "алпыс сегіз",
+      "desc": "Алпыс сегіз («68» КЖЯ): ондық (60) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-68\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 69,
+      "digit": "69",
+      "word": "алпыс тоғыз",
+      "desc": "Алпыс тоғыз («69» КЖЯ): ондық (60) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-69\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 70,
+      "digit": "70",
+      "word": "жетпіс",
+      "desc": "Жетпіс («70» КЖЯ): 7 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-70\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 71,
+      "digit": "71",
+      "word": "жетпіс бір",
+      "desc": "Жетпіс бір («71» КЖЯ): ондық (70) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-71\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 72,
+      "digit": "72",
+      "word": "жетпіс екі",
+      "desc": "Жетпіс екі («72» КЖЯ): ондық (70) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-72\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 73,
+      "digit": "73",
+      "word": "жетпіс үш",
+      "desc": "Жетпіс үш («73» КЖЯ): ондық (70) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-73\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 74,
+      "digit": "74",
+      "word": "жетпіс төрт",
+      "desc": "Жетпіс төрт («74» КЖЯ): ондық (70) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-74\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 75,
+      "digit": "75",
+      "word": "жетпіс бес",
+      "desc": "Жетпіс бес («75» КЖЯ): ондық (70) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-75\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 76,
+      "digit": "76",
+      "word": "жетпіс алты",
+      "desc": "Жетпіс алты («76» КЖЯ): ондық (70) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-76\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 77,
+      "digit": "77",
+      "word": "жетпіс жеті",
+      "desc": "Жетпіс жеті («77» КЖЯ): ондық (70) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-77\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 78,
+      "digit": "78",
+      "word": "жетпіс сегіз",
+      "desc": "Жетпіс сегіз («78» КЖЯ): ондық (70) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-78\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 79,
+      "digit": "79",
+      "word": "жетпіс тоғыз",
+      "desc": "Жетпіс тоғыз («79» КЖЯ): ондық (70) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-79\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 80,
+      "digit": "80",
+      "word": "сексен",
+      "desc": "Сексен («80» КЖЯ): 8 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-80\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 81,
+      "digit": "81",
+      "word": "сексен бір",
+      "desc": "Сексен бір («81» КЖЯ): ондық (80) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-81\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 82,
+      "digit": "82",
+      "word": "сексен екі",
+      "desc": "Сексен екі («82» КЖЯ): ондық (80) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-82\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 83,
+      "digit": "83",
+      "word": "сексен үш",
+      "desc": "Сексен үш («83» КЖЯ): ондық (80) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-83\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 84,
+      "digit": "84",
+      "word": "сексен төрт",
+      "desc": "Сексен төрт («84» КЖЯ): ондық (80) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-84\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 85,
+      "digit": "85",
+      "word": "сексен бес",
+      "desc": "Сексен бес («85» КЖЯ): ондық (80) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-85\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 86,
+      "digit": "86",
+      "word": "сексен алты",
+      "desc": "Сексен алты («86» КЖЯ): ондық (80) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-86\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 87,
+      "digit": "87",
+      "word": "сексен жеті",
+      "desc": "Сексен жеті («87» КЖЯ): ондық (80) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-87\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 88,
+      "digit": "88",
+      "word": "сексен сегіз",
+      "desc": "Сексен сегіз («88» КЖЯ): ондық (80) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-88\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 89,
+      "digit": "89",
+      "word": "сексен тоғыз",
+      "desc": "Сексен тоғыз («89» КЖЯ): ондық (80) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-89\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 90,
+      "digit": "90",
+      "word": "тоқсан",
+      "desc": "Тоқсан («90» КЖЯ): 9 саны оңға қарай жылжиды (дөңгелек ондық)",
+      "sigml": "<hns_sign gloss=\"САН-90\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 91,
+      "digit": "91",
+      "word": "тоқсан бір",
+      "desc": "Тоқсан бір («91» КЖЯ): ондық (90) және бірлік (1) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-91\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 92,
+      "digit": "92",
+      "word": "тоқсан екі",
+      "desc": "Тоқсан екі («92» КЖЯ): ондық (90) және бірлік (2) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-92\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 93,
+      "digit": "93",
+      "word": "тоқсан үш",
+      "desc": "Тоқсан үш («93» КЖЯ): ондық (90) және бірлік (3) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-93\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 94,
+      "digit": "94",
+      "word": "тоқсан төрт",
+      "desc": "Тоқсан төрт («94» КЖЯ): ондық (90) және бірлік (4) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-94\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 95,
+      "digit": "95",
+      "word": "тоқсан бес",
+      "desc": "Тоқсан бес («95» КЖЯ): ондық (90) және бірлік (5) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-95\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 96,
+      "digit": "96",
+      "word": "тоқсан алты",
+      "desc": "Тоқсан алты («96» КЖЯ): ондық (90) және бірлік (6) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-96\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 97,
+      "digit": "97",
+      "word": "тоқсан жеті",
+      "desc": "Тоқсан жеті («97» КЖЯ): ондық (90) және бірлік (7) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-97\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamringfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 98,
+      "digit": "98",
+      "word": "тоқсан сегіз",
+      "desc": "Тоқсан сегіз («98» КЖЯ): ондық (90) және бірлік (8) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-98\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 99,
+      "digit": "99",
+      "word": "тоқсан тоғыз",
+      "desc": "Тоқсан тоғыз («99» КЖЯ): ондық (90) және бірлік (9) бірізді көрсетіледі",
+      "sigml": "<hns_sign gloss=\"САН-99\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamflathand/><hamthumboutmod/><hamindexfinger/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 100,
+      "digit": "100",
+      "word": "жүз",
+      "desc": "Жүз («100» КЖЯ): «Ж» конфигурациясы (үш саусақ ашық) алға қарай доға жасайды",
+      "sigml": "<hns_sign gloss=\"САН-100\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamextfingeru/><hampalml/><hamneutralspace/><hammoveo/><hamarcu/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    }
+  ],
+  "asl": [
+    {
+      "number": 0,
+      "digit": "0",
+      "word": "zero",
+      "desc": "Zero (0 ASL): O-handshape held in neutral space",
+      "sigml": "<hns_sign gloss=\"NUM-0\"><hamnosys_manual><hamceeall/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 1,
+      "digit": "1",
+      "word": "one",
+      "desc": "One (1 ASL): index finger extended upward",
+      "sigml": "<hns_sign gloss=\"NUM-1\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 2,
+      "digit": "2",
+      "word": "two",
+      "desc": "Two (2 ASL): index and middle fingers extended upward (V-handshape)",
+      "sigml": "<hns_sign gloss=\"NUM-2\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 3,
+      "digit": "3",
+      "word": "three",
+      "desc": "Three (3 ASL): thumb, index, and middle fingers extended upward (ASL 3-handshape)",
+      "sigml": "<hns_sign gloss=\"NUM-3\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 4,
+      "digit": "4",
+      "word": "four",
+      "desc": "Four (4 ASL): four fingers extended upward, thumb across palm",
+      "sigml": "<hns_sign gloss=\"NUM-4\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 5,
+      "digit": "5",
+      "word": "five",
+      "desc": "Five (5 ASL): five fingers spread open (5-handshape)",
+      "sigml": "<hns_sign gloss=\"NUM-5\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 6,
+      "digit": "6",
+      "word": "six",
+      "desc": "Six (6 ASL): thumb touches tip of pinky finger, remaining three fingers upright (W-form)",
+      "sigml": "<hns_sign gloss=\"NUM-6\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 7,
+      "digit": "7",
+      "word": "seven",
+      "desc": "Seven (7 ASL): thumb touches tip of ring finger, other fingers upright",
+      "sigml": "<hns_sign gloss=\"NUM-7\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 8,
+      "digit": "8",
+      "word": "eight",
+      "desc": "Eight (8 ASL): thumb touches tip of middle finger, other fingers upright",
+      "sigml": "<hns_sign gloss=\"NUM-8\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 9,
+      "digit": "9",
+      "word": "nine",
+      "desc": "Nine (9 ASL): thumb touches tip of index finger (F-handshape)",
+      "sigml": "<hns_sign gloss=\"NUM-9\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 10,
+      "digit": "10",
+      "word": "ten",
+      "desc": "Ten (10 ASL): fist with thumb extended upright wiggles side to side",
+      "sigml": "<hns_sign gloss=\"NUM-10\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamswinging/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 11,
+      "digit": "11",
+      "word": "eleven",
+      "desc": "Eleven (11 ASL): finger(s) flick upward from behind thumb",
+      "sigml": "<hns_sign gloss=\"NUM-11\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamflick/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 12,
+      "digit": "12",
+      "word": "twelve",
+      "desc": "Twelve (12 ASL): finger(s) flick upward from behind thumb",
+      "sigml": "<hns_sign gloss=\"NUM-12\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamflick/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 13,
+      "digit": "13",
+      "word": "thirteen",
+      "desc": "Thirteen (13 ASL): fingers bend toward signer twice",
+      "sigml": "<hns_sign gloss=\"NUM-13\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamnodding/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 14,
+      "digit": "14",
+      "word": "fourteen",
+      "desc": "Fourteen (14 ASL): fingers bend toward signer twice",
+      "sigml": "<hns_sign gloss=\"NUM-14\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamnodding/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 15,
+      "digit": "15",
+      "word": "fifteen",
+      "desc": "Fifteen (15 ASL): fingers bend toward signer twice",
+      "sigml": "<hns_sign gloss=\"NUM-15\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamnodding/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 16,
+      "digit": "16",
+      "word": "sixteen",
+      "desc": "Sixteen (16 ASL): 10 handshape twists into digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-16\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hamtwisting/><hamsmallmod/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 17,
+      "digit": "17",
+      "word": "seventeen",
+      "desc": "Seventeen (17 ASL): 10 handshape twists into digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-17\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hamtwisting/><hamsmallmod/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 18,
+      "digit": "18",
+      "word": "eighteen",
+      "desc": "Eighteen (18 ASL): 10 handshape twists into digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-18\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hamtwisting/><hamsmallmod/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 19,
+      "digit": "19",
+      "word": "nineteen",
+      "desc": "Nineteen (19 ASL): 10 handshape twists into digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-19\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hamtwisting/><hamsmallmod/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 20,
+      "digit": "20",
+      "word": "twenty",
+      "desc": "Twenty (20 ASL): L-handshape index and thumb tap closed twice",
+      "sigml": "<hns_sign gloss=\"NUM-20\"><hamnosys_manual><hampinch12open/><hamextfingero/><hampalml/><hamneutralspace/><hampinch12/><hamsmallmod/><hamrepeatfromstart/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 21,
+      "digit": "21",
+      "word": "twenty-one",
+      "desc": "Twenty-one (21 ASL): gun shape (L), thumb bends down twice",
+      "sigml": "<hns_sign gloss=\"NUM-21\"><hamnosys_manual><hamfinger2/><hamthumboutmod/><hamextfingero/><hampalml/><hamneutralspace/><hamthumb/><hamnodding/><hamsmallmod/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 22,
+      "digit": "22",
+      "word": "twenty-two",
+      "desc": "Twenty-two (22 ASL): 2-handshape bounces slightly to the right (double digit)",
+      "sigml": "<hns_sign gloss=\"NUM-22\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamrepeatfromstart/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 23,
+      "digit": "23",
+      "word": "twenty-three",
+      "desc": "Twenty-three (23 ASL): digit 2 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-23\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 24,
+      "digit": "24",
+      "word": "twenty-four",
+      "desc": "Twenty-four (24 ASL): digit 2 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-24\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 25,
+      "digit": "25",
+      "word": "twenty-five",
+      "desc": "Twenty-five (25 ASL): digit 2 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-25\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 26,
+      "digit": "26",
+      "word": "twenty-six",
+      "desc": "Twenty-six (26 ASL): digit 2 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-26\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 27,
+      "digit": "27",
+      "word": "twenty-seven",
+      "desc": "Twenty-seven (27 ASL): digit 2 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-27\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 28,
+      "digit": "28",
+      "word": "twenty-eight",
+      "desc": "Twenty-eight (28 ASL): digit 2 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-28\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 29,
+      "digit": "29",
+      "word": "twenty-nine",
+      "desc": "Twenty-nine (29 ASL): digit 2 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-29\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 30,
+      "digit": "30",
+      "word": "thirty",
+      "desc": "Thirty (30 ASL): digit 3 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-30\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 31,
+      "digit": "31",
+      "word": "thirty-one",
+      "desc": "Thirty-one (31 ASL): digit 3 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-31\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 32,
+      "digit": "32",
+      "word": "thirty-two",
+      "desc": "Thirty-two (32 ASL): digit 3 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-32\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 33,
+      "digit": "33",
+      "word": "thirty-three",
+      "desc": "Thirty-three (33 ASL): digit 3 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-33\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 34,
+      "digit": "34",
+      "word": "thirty-four",
+      "desc": "Thirty-four (34 ASL): digit 3 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-34\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 35,
+      "digit": "35",
+      "word": "thirty-five",
+      "desc": "Thirty-five (35 ASL): digit 3 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-35\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 36,
+      "digit": "36",
+      "word": "thirty-six",
+      "desc": "Thirty-six (36 ASL): digit 3 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-36\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 37,
+      "digit": "37",
+      "word": "thirty-seven",
+      "desc": "Thirty-seven (37 ASL): digit 3 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-37\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 38,
+      "digit": "38",
+      "word": "thirty-eight",
+      "desc": "Thirty-eight (38 ASL): digit 3 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-38\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 39,
+      "digit": "39",
+      "word": "thirty-nine",
+      "desc": "Thirty-nine (39 ASL): digit 3 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-39\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 40,
+      "digit": "40",
+      "word": "forty",
+      "desc": "Forty (40 ASL): digit 4 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-40\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 41,
+      "digit": "41",
+      "word": "forty-one",
+      "desc": "Forty-one (41 ASL): digit 4 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-41\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 42,
+      "digit": "42",
+      "word": "forty-two",
+      "desc": "Forty-two (42 ASL): digit 4 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-42\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 43,
+      "digit": "43",
+      "word": "forty-three",
+      "desc": "Forty-three (43 ASL): digit 4 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-43\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 44,
+      "digit": "44",
+      "word": "forty-four",
+      "desc": "Forty-four (44 ASL): digit 4 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-44\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 45,
+      "digit": "45",
+      "word": "forty-five",
+      "desc": "Forty-five (45 ASL): digit 4 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-45\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 46,
+      "digit": "46",
+      "word": "forty-six",
+      "desc": "Forty-six (46 ASL): digit 4 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-46\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 47,
+      "digit": "47",
+      "word": "forty-seven",
+      "desc": "Forty-seven (47 ASL): digit 4 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-47\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 48,
+      "digit": "48",
+      "word": "forty-eight",
+      "desc": "Forty-eight (48 ASL): digit 4 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-48\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 49,
+      "digit": "49",
+      "word": "forty-nine",
+      "desc": "Forty-nine (49 ASL): digit 4 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-49\"><hamnosys_manual><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 50,
+      "digit": "50",
+      "word": "fifty",
+      "desc": "Fifty (50 ASL): digit 5 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-50\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 51,
+      "digit": "51",
+      "word": "fifty-one",
+      "desc": "Fifty-one (51 ASL): digit 5 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-51\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 52,
+      "digit": "52",
+      "word": "fifty-two",
+      "desc": "Fifty-two (52 ASL): digit 5 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-52\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 53,
+      "digit": "53",
+      "word": "fifty-three",
+      "desc": "Fifty-three (53 ASL): digit 5 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-53\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 54,
+      "digit": "54",
+      "word": "fifty-four",
+      "desc": "Fifty-four (54 ASL): digit 5 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-54\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 55,
+      "digit": "55",
+      "word": "fifty-five",
+      "desc": "Fifty-five (55 ASL): digit 5 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-55\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 56,
+      "digit": "56",
+      "word": "fifty-six",
+      "desc": "Fifty-six (56 ASL): digit 5 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-56\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 57,
+      "digit": "57",
+      "word": "fifty-seven",
+      "desc": "Fifty-seven (57 ASL): digit 5 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-57\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 58,
+      "digit": "58",
+      "word": "fifty-eight",
+      "desc": "Fifty-eight (58 ASL): digit 5 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-58\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 59,
+      "digit": "59",
+      "word": "fifty-nine",
+      "desc": "Fifty-nine (59 ASL): digit 5 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-59\"><hamnosys_manual><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 60,
+      "digit": "60",
+      "word": "sixty",
+      "desc": "Sixty (60 ASL): digit 6 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-60\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 61,
+      "digit": "61",
+      "word": "sixty-one",
+      "desc": "Sixty-one (61 ASL): digit 6 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-61\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 62,
+      "digit": "62",
+      "word": "sixty-two",
+      "desc": "Sixty-two (62 ASL): digit 6 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-62\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 63,
+      "digit": "63",
+      "word": "sixty-three",
+      "desc": "Sixty-three (63 ASL): digit 6 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-63\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 64,
+      "digit": "64",
+      "word": "sixty-four",
+      "desc": "Sixty-four (64 ASL): digit 6 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-64\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 65,
+      "digit": "65",
+      "word": "sixty-five",
+      "desc": "Sixty-five (65 ASL): digit 6 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-65\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 66,
+      "digit": "66",
+      "word": "sixty-six",
+      "desc": "Sixty-six (66 ASL): digit 6 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-66\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 67,
+      "digit": "67",
+      "word": "sixty-seven",
+      "desc": "Sixty-seven (67 ASL): digit 6 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-67\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 68,
+      "digit": "68",
+      "word": "sixty-eight",
+      "desc": "Sixty-eight (68 ASL): digit 6 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-68\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 69,
+      "digit": "69",
+      "word": "sixty-nine",
+      "desc": "Sixty-nine (69 ASL): digit 6 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-69\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 70,
+      "digit": "70",
+      "word": "seventy",
+      "desc": "Seventy (70 ASL): digit 7 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-70\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 71,
+      "digit": "71",
+      "word": "seventy-one",
+      "desc": "Seventy-one (71 ASL): digit 7 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-71\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 72,
+      "digit": "72",
+      "word": "seventy-two",
+      "desc": "Seventy-two (72 ASL): digit 7 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-72\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 73,
+      "digit": "73",
+      "word": "seventy-three",
+      "desc": "Seventy-three (73 ASL): digit 7 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-73\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 74,
+      "digit": "74",
+      "word": "seventy-four",
+      "desc": "Seventy-four (74 ASL): digit 7 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-74\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 75,
+      "digit": "75",
+      "word": "seventy-five",
+      "desc": "Seventy-five (75 ASL): digit 7 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-75\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 76,
+      "digit": "76",
+      "word": "seventy-six",
+      "desc": "Seventy-six (76 ASL): digit 7 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-76\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 77,
+      "digit": "77",
+      "word": "seventy-seven",
+      "desc": "Seventy-seven (77 ASL): digit 7 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-77\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 78,
+      "digit": "78",
+      "word": "seventy-eight",
+      "desc": "Seventy-eight (78 ASL): digit 7 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-78\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 79,
+      "digit": "79",
+      "word": "seventy-nine",
+      "desc": "Seventy-nine (79 ASL): digit 7 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-79\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 80,
+      "digit": "80",
+      "word": "eighty",
+      "desc": "Eighty (80 ASL): digit 8 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-80\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 81,
+      "digit": "81",
+      "word": "eighty-one",
+      "desc": "Eighty-one (81 ASL): digit 8 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-81\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 82,
+      "digit": "82",
+      "word": "eighty-two",
+      "desc": "Eighty-two (82 ASL): digit 8 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-82\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 83,
+      "digit": "83",
+      "word": "eighty-three",
+      "desc": "Eighty-three (83 ASL): digit 8 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-83\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 84,
+      "digit": "84",
+      "word": "eighty-four",
+      "desc": "Eighty-four (84 ASL): digit 8 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-84\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 85,
+      "digit": "85",
+      "word": "eighty-five",
+      "desc": "Eighty-five (85 ASL): digit 8 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-85\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 86,
+      "digit": "86",
+      "word": "eighty-six",
+      "desc": "Eighty-six (86 ASL): digit 8 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-86\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 87,
+      "digit": "87",
+      "word": "eighty-seven",
+      "desc": "Eighty-seven (87 ASL): digit 8 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-87\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 88,
+      "digit": "88",
+      "word": "eighty-eight",
+      "desc": "Eighty-eight (88 ASL): digit 8 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-88\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 89,
+      "digit": "89",
+      "word": "eighty-nine",
+      "desc": "Eighty-nine (89 ASL): digit 8 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-89\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 90,
+      "digit": "90",
+      "word": "ninety",
+      "desc": "Ninety (90 ASL): digit 9 transitions into O (zero)",
+      "sigml": "<hns_sign gloss=\"NUM-90\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammover/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 91,
+      "digit": "91",
+      "word": "ninety-one",
+      "desc": "Ninety-one (91 ASL): digit 9 followed by digit 1",
+      "sigml": "<hns_sign gloss=\"NUM-91\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 92,
+      "digit": "92",
+      "word": "ninety-two",
+      "desc": "Ninety-two (92 ASL): digit 9 followed by digit 2",
+      "sigml": "<hns_sign gloss=\"NUM-92\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 93,
+      "digit": "93",
+      "word": "ninety-three",
+      "desc": "Ninety-three (93 ASL): digit 9 followed by digit 3",
+      "sigml": "<hns_sign gloss=\"NUM-93\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger23spread/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 94,
+      "digit": "94",
+      "word": "ninety-four",
+      "desc": "Ninety-four (94 ASL): digit 9 followed by digit 4",
+      "sigml": "<hns_sign gloss=\"NUM-94\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 95,
+      "digit": "95",
+      "word": "ninety-five",
+      "desc": "Ninety-five (95 ASL): digit 9 followed by digit 5",
+      "sigml": "<hns_sign gloss=\"NUM-95\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hamfinger2345/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 96,
+      "digit": "96",
+      "word": "ninety-six",
+      "desc": "Ninety-six (96 ASL): digit 9 followed by digit 6",
+      "sigml": "<hns_sign gloss=\"NUM-96\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hampinky/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 97,
+      "digit": "97",
+      "word": "ninety-seven",
+      "desc": "Ninety-seven (97 ASL): digit 9 followed by digit 7",
+      "sigml": "<hns_sign gloss=\"NUM-97\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hamringfinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 98,
+      "digit": "98",
+      "word": "ninety-eight",
+      "desc": "Ninety-eight (98 ASL): digit 9 followed by digit 8",
+      "sigml": "<hns_sign gloss=\"NUM-98\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinchall/><hamfingerstraightmod/><hammiddlefinger/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 99,
+      "digit": "99",
+      "word": "ninety-nine",
+      "desc": "Ninety-nine (99 ASL): digit 9 followed by digit 9",
+      "sigml": "<hns_sign gloss=\"NUM-99\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hammover/><hamsmallmod/><hamparbegin/><hamreplace/><hampinch12open/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparend/></hamnosys_manual></hns_sign>"
+    },
+    {
+      "number": 100,
+      "digit": "100",
+      "word": "one hundred",
+      "desc": "One hundred (100 ASL): 1 handshape transitions forward into C handshape (Roman 100)",
+      "sigml": "<hns_sign gloss=\"NUM-100\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamneutralspace/><hamparbegin/><hammoveo/><hamsmallmod/><hamreplace/><hamceeall/><hamparend/></hamnosys_manual></hns_sign>"
+    }
+  ]
+}

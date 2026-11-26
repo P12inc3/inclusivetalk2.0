@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "ru_А",
+    "letter": "А",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-А",
+    "image": "/assets/signs/ru/А.png",
+    "svg": "/assets/gestures/ru/а.svg",
+    "animation": "gesture_ru_а",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        15,
+        10,
+        0,
+        -10
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Пальцы плотно сжаты в вертикальный кулак перед грудью, большой палец прижат сбоку к указательному («А» РЖЯ)",
+    "description_ru": "Пальцы плотно сжаты в вертикальный кулак перед грудью, большой палец прижат сбоку к указательному («А» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_А\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Б",
+    "letter": "Б",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Б",
+    "image": "/assets/signs/ru/Б.png",
+    "svg": "/assets/gestures/ru/б.svg",
+    "animation": "gesture_ru_б",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -20
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        38,
+        65,
+        45,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный палец выпрямлен вверх, средний полусогнут над ним («козырёк»), безымянный и мизинец сжаты в кулак; кисть делает лёгкое акцентированное движение («Б» РЖЯ)",
+    "description_ru": "Указательный палец выпрямлен вверх, средний полусогнут над ним («козырёк»), безымянный и мизинец сжаты в кулак; кисть делает лёгкое акцентированное движение («Б» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Б\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hammiddlefinger/><hamfingerbendmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hamcircleo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_В",
+    "letter": "В",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-В",
+    "image": "/assets/signs/ru/В.png",
+    "svg": "/assets/gestures/ru/в.svg",
+    "animation": "gesture_ru_в",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        5,
+        5,
+        0,
+        32
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Открытая ладонь вертикально; 4 пальца выпрямлены вверх и сомкнуты, большой палец прижат к ладони («В» РЖЯ)",
+    "description_ru": "Открытая ладонь вертикально; 4 пальца выпрямлены вверх и сомкнуты, большой палец прижат к ладони («В» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_В\"><hamnosys_manual><hamflathand/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Г",
+    "letter": "Г",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Г",
+    "image": "/assets/signs/ru/Г.png",
+    "svg": "/assets/gestures/ru/г.svg",
+    "animation": "gesture_ru_г",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerd",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный палец направлен вертикально вниз, большой отведён горизонтально вбок под углом 90°, тыльная сторона кисти к зрителю без излома запястья («Г» РЖЯ)",
+    "description_ru": "Указательный палец направлен вертикально вниз, большой отведён горизонтально вбок под углом 90°, тыльная сторона кисти к зрителю без излома запястья («Г» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Г\"><hamnosys_manual><hamfinger2/><hamthumboutmod/><hamextfingerd/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Д",
+    "letter": "Д",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Д",
+    "image": "/assets/signs/ru/Д.png",
+    "svg": "/assets/gestures/ru/д.svg",
+    "animation": "gesture_ru_д",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы выпрямлены и сомкнуты вверх, очерчивают малый кружок («Д» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы выпрямлены и сомкнуты вверх, очерчивают малый кружок («Д» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Д\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hamcircleo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Е",
+    "letter": "Е",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Е",
+    "image": "/assets/signs/ru/Е.png",
+    "svg": "/assets/gestures/ru/е.svg",
+    "animation": "gesture_ru_е",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        42,
+        35,
+        20,
+        -10
+      ],
+      "index": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "middle": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "ring": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "pinky": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Все пять пальцев полусогнуты и соединены кончиками с большим пальцем в округлую щепоть («Е» РЖЯ)",
+    "description_ru": "Все пять пальцев полусогнуты и соединены кончиками с большим пальцем в округлую щепоть («Е» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Е\"><hamnosys_manual><hampinchall/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ё",
+    "letter": "Ё",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ё",
+    "image": "/assets/signs/ru/Ё.png",
+    "svg": "/assets/gestures/ru/ё.svg",
+    "animation": "gesture_ru_ё",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        42,
+        35,
+        20,
+        -10
+      ],
+      "index": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "middle": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "ring": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "pinky": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "Динамический жест: конфигурация «Е» с коротким акцентированным поворотом-движением кисти.",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Конфигурация «Е» (пальцы собраны округлой щепотью к большому) с коротким акцентированным поворотом-движением кисти («Ё» РЖЯ)",
+    "description_ru": "Конфигурация «Е» (пальцы собраны округлой щепотью к большому) с коротким акцентированным поворотом-движением кисти («Ё» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ё\"><hamnosys_manual><hampinchall/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/><hammoved/><hamarcr/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ж",
+    "letter": "Ж",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ж",
+    "image": "/assets/signs/ru/Ж.png",
+    "svg": "/assets/gestures/ru/ж.svg",
+    "animation": "gesture_ru_ж",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        38,
+        12,
+        5,
+        -8
+      ],
+      "index": [
+        72,
+        12,
+        5,
+        0
+      ],
+      "middle": [
+        72,
+        12,
+        5,
+        0
+      ],
+      "ring": [
+        72,
+        12,
+        5,
+        0
+      ],
+      "pinky": [
+        72,
+        12,
+        5,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Все четыре пальца сомкнуты и сложены горизонтальной плоской щепотью («клювом») с большим пальцем («Ж» РЖЯ)",
+    "description_ru": "Все четыре пальца сомкнуты и сложены горизонтальной плоской щепотью («клювом») с большим пальцем («Ж» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ж\"><hamnosys_manual><hampinchall/><hamfingerstraightmod/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_З",
+    "letter": "З",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-З",
+    "image": "/assets/signs/ru/З.png",
+    "svg": "/assets/gestures/ru/з.svg",
+    "animation": "gesture_ru_з",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Выпрямленный указательный палец вычерчивает в воздухе дугу буквы «З» (РЖЯ)",
+    "description_ru": "Выпрямленный указательный палец вычерчивает в воздухе дугу буквы «З» (РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_З\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammoved/><hamarcr/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_И",
+    "letter": "И",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-И",
+    "image": "/assets/signs/ru/И.png",
+    "svg": "/assets/gestures/ru/и.svg",
+    "animation": "gesture_ru_и",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Безымянный палец и мизинец полностью выпрямлены вверх, указательный и средний прижаты большим («И» РЖЯ)",
+    "description_ru": "Безымянный палец и мизинец полностью выпрямлены вверх, указательный и средний прижаты большим («И» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_И\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamringfinger/><hampinky/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Й",
+    "letter": "Й",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Й",
+    "image": "/assets/signs/ru/Й.png",
+    "svg": "/assets/gestures/ru/й.svg",
+    "animation": "gesture_ru_й",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Безымянный и мизинец подняты вверх (конфигурация «И») с коротким дугообразным движением («Й» РЖЯ)",
+    "description_ru": "Безымянный и мизинец подняты вверх (конфигурация «И») с коротким дугообразным движением («Й» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Й\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamringfinger/><hampinky/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammoved/><hamarcu/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_К",
+    "letter": "К",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-К",
+    "image": "/assets/signs/ru/К.png",
+    "svg": "/assets/gestures/ru/к.svg",
+    "animation": "gesture_ru_к",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        -2
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы выпрямлены вверх и делают характерный толчок вперёд («К» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы выпрямлены вверх и делают характерный толчок вперёд («К» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_К\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammoveo/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Л",
+    "letter": "Л",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Л",
+    "image": "/assets/signs/ru/Л.png",
+    "svg": "/assets/gestures/ru/л.svg",
+    "animation": "gesture_ru_л",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        -8
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerd",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы выпрямлены, разведены углом и направлены кончиками вертикально вниз («ножки Л» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы выпрямлены, разведены углом и направлены кончиками вертикально вниз («ножки Л» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Л\"><hamnosys_manual><hamfinger23spread/><hamthumbacrossmod/><hamextfingerd/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_М",
+    "letter": "М",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-М",
+    "image": "/assets/signs/ru/М.png",
+    "svg": "/assets/gestures/ru/м.svg",
+    "animation": "gesture_ru_м",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        -10
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerd",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный, средний и безымянный пальцы разведены и направлены кончиками вертикально вниз («М» РЖЯ)",
+    "description_ru": "Указательный, средний и безымянный пальцы разведены и направлены кончиками вертикально вниз («М» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_М\"><hamnosys_manual><hamfinger23spread/><hamthumbacrossmod/><hamringfinger/><hamextfingerd/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Н",
+    "letter": "Н",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Н",
+    "image": "/assets/signs/ru/Н.png",
+    "svg": "/assets/gestures/ru/н.svg",
+    "animation": "gesture_ru_н",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        48,
+        35,
+        20,
+        -28
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        75,
+        85,
+        60,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -8
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный, средний и мизинец выпрямлены вверх, большой палец прижимает согнутый безымянный палец («Н» РЖЯ)",
+    "description_ru": "Указательный, средний и мизинец выпрямлены вверх, большой палец прижимает согнутый безымянный палец («Н» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Н\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hamringfinger/><hamfingerbendmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_О",
+    "letter": "О",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-О",
+    "image": "/assets/signs/ru/О.png",
+    "svg": "/assets/gestures/ru/о.svg",
+    "animation": "gesture_ru_о",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        45,
+        35,
+        20,
+        -12
+      ],
+      "index": [
+        52,
+        62,
+        42,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        -2
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -8
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и большой пальцы соединены в кольцо «О», остальные три пальца приподняты вверх («О» РЖЯ)",
+    "description_ru": "Указательный и большой пальцы соединены в кольцо «О», остальные три пальца приподняты вверх («О» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_О\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_П",
+    "letter": "П",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-П",
+    "image": "/assets/signs/ru/П.png",
+    "svg": "/assets/gestures/ru/п.svg",
+    "animation": "gesture_ru_п",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerd",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы плотно сомкнуты и направлены кончиками вертикально вниз («П» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы плотно сомкнуты и направлены кончиками вертикально вниз («П» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_П\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingerd/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Р",
+    "letter": "Р",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Р",
+    "image": "/assets/signs/ru/Р.png",
+    "svg": "/assets/gestures/ru/р.svg",
+    "animation": "gesture_ru_р",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        45,
+        35,
+        20,
+        -22
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "middle": [
+        75,
+        85,
+        60,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -10
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Средний палец согнут к большому пальцу, указательный, безымянный и мизинец выпрямлены вверх («Р» РЖЯ)",
+    "description_ru": "Средний палец согнут к большому пальцу, указательный, безымянный и мизинец выпрямлены вверх («Р» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Р\"><hamnosys_manual><hamflathand/><hamthumboutmod/><hammiddlefinger/><hamfingerbendmod/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_С",
+    "letter": "С",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-С",
+    "image": "/assets/signs/ru/С.png",
+    "svg": "/assets/gestures/ru/с.svg",
+    "animation": "gesture_ru_с",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        30,
+        35,
+        25,
+        -5
+      ],
+      "index": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "middle": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "ring": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "pinky": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Четыре пальца полусогнуты вместе, большой противопоставлен снизу — вертикальная кисть образует дугу «С» (РЖЯ)",
+    "description_ru": "Четыре пальца полусогнуты вместе, большой противопоставлен снизу — вертикальная кисть образует дугу «С» (РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_С\"><hamnosys_manual><hamceeall/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Т",
+    "letter": "Т",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Т",
+    "image": "/assets/signs/ru/Т.png",
+    "svg": "/assets/gestures/ru/т.svg",
+    "animation": "gesture_ru_т",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerd",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный, средний и безымянный пальцы плотно сомкнуты и направлены кончиками вертикально вниз («Т» РЖЯ)",
+    "description_ru": "Указательный, средний и безымянный пальцы плотно сомкнуты и направлены кончиками вертикально вниз («Т» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Т\"><hamnosys_manual><hamflathand/><hamthumbacrossmod/><hampinky/><hamdoublehooked/><hamextfingerd/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_У",
+    "letter": "У",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-У",
+    "image": "/assets/signs/ru/У.png",
+    "svg": "/assets/gestures/ru/у.svg",
+    "animation": "gesture_ru_у",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        46
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -14
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmul"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Большой палец и мизинец выпрямлены и отведены в стороны, указательный, средний и безымянный сжаты в кулак («У» РЖЯ)",
+    "description_ru": "Большой палец и мизинец выпрямлены и отведены в стороны, указательный, средний и безымянный сжаты в кулак («У» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_У\"><hamnosys_manual><hamfist/><hamthumboutmod/><hampinky/><hamextfingeru/><hampalmul/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ф",
+    "letter": "Ф",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ф",
+    "image": "/assets/signs/ru/Ф.png",
+    "svg": "/assets/gestures/ru/ф.svg",
+    "animation": "gesture_ru_ф",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        12,
+        8,
+        5,
+        18
+      ],
+      "index": [
+        75,
+        45,
+        25,
+        0
+      ],
+      "middle": [
+        75,
+        45,
+        25,
+        0
+      ],
+      "ring": [
+        75,
+        45,
+        25,
+        0
+      ],
+      "pinky": [
+        75,
+        45,
+        25,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Четыре сомкнутых пальца дугообразно согнуты и приложены к вертикальному большому пальцу («Ф» РЖЯ)",
+    "description_ru": "Четыре сомкнутых пальца дугообразно согнуты и приложены к вертикальному большому пальцу («Ф» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ф\"><hamnosys_manual><hamflathand/><hamfingerbendmod/><hamthumboutmod/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Х",
+    "letter": "Х",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Х",
+    "image": "/assets/signs/ru/Х.png",
+    "svg": "/assets/gestures/ru/х.svg",
+    "animation": "gesture_ru_х",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        18,
+        88,
+        75,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный палец согнут крючком вверх, остальные пальцы сжаты в кулак («Х» РЖЯ)",
+    "description_ru": "Указательный палец согнут крючком вверх, остальные пальцы сжаты в кулак («Х» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Х\"><hamnosys_manual><hamfinger2/><hamfingerhookmod/><hamthumbacrossmod/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ц",
+    "letter": "Ц",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ц",
+    "image": "/assets/signs/ru/Ц.png",
+    "svg": "/assets/gestures/ru/ц.svg",
+    "animation": "gesture_ru_ц",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы сомкнуты вверх с коротким опусканием кисти вниз («Ц» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы сомкнуты вверх с коротким опусканием кисти вниз («Ц» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ц\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammoved/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ч",
+    "letter": "Ч",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ч",
+    "image": "/assets/signs/ru/Ч.png",
+    "svg": "/assets/gestures/ru/ч.svg",
+    "animation": "gesture_ru_ч",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        42,
+        25,
+        10,
+        -15
+      ],
+      "index": [
+        62,
+        35,
+        18,
+        0
+      ],
+      "middle": [
+        62,
+        35,
+        18,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Большой, указательный и средний пальцы сложены плоской щепотью, безымянный и мизинец поджаты («Ч» РЖЯ)",
+    "description_ru": "Большой, указательный и средний пальцы сложены плоской щепотью, безымянный и мизинец поджаты («Ч» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ч\"><hamnosys_manual><hampinch12/><hamthumbacrossmod/><hammiddlefinger/><hamfingerbendmod/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ш",
+    "letter": "Ш",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ш",
+    "image": "/assets/signs/ru/Ш.png",
+    "svg": "/assets/gestures/ru/ш.svg",
+    "animation": "gesture_ru_ш",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -30
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный, средний и безымянный пальцы выпрямлены вверх, мизинец прижат большим пальцем («Ш» РЖЯ)",
+    "description_ru": "Указательный, средний и безымянный пальцы выпрямлены вверх, мизинец прижат большим пальцем («Ш» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ш\"><hamnosys_manual><hamflathand/><hamthumbacrossmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Щ",
+    "letter": "Щ",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Щ",
+    "image": "/assets/signs/ru/Щ.png",
+    "svg": "/assets/gestures/ru/щ.svg",
+    "animation": "gesture_ru_щ",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -30
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Конфигурация «Ш» (три пальца вверх) с коротким смещением кисти вниз («Щ» РЖЯ)",
+    "description_ru": "Конфигурация «Ш» (три пальца вверх) с коротким смещением кисти вниз («Щ» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Щ\"><hamnosys_manual><hamflathand/><hamthumbacrossmod/><hampinky/><hamdoublehooked/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammoved/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ъ",
+    "letter": "Ъ",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ъ",
+    "image": "/assets/signs/ru/Ъ.png",
+    "svg": "/assets/gestures/ru/ъ.svg",
+    "animation": "gesture_ru_ъ",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        46
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный палец выпрямлен вверх, большой отведён под углом («L») с коротким поворотом-сдвигом кисти влево («Ъ» РЖЯ)",
+    "description_ru": "Указательный палец выпрямлен вверх, большой отведён под углом («L») с коротким поворотом-сдвигом кисти влево («Ъ» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ъ\"><hamnosys_manual><hamfinger2/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammovel/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ы",
+    "letter": "Ы",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ы",
+    "image": "/assets/signs/ru/Ы.png",
+    "svg": "/assets/gestures/ru/ы.svg",
+    "animation": "gesture_ru_ы",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        42
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerdl",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы выпрямлены и направлены наклонно вниз-влево, большой палец отведён сбоку, безымянный и мизинец сжаты («Ы» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы выпрямлены и направлены наклонно вниз-влево, большой палец отведён сбоку, безымянный и мизинец сжаты («Ы» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ы\"><hamnosys_manual><hamfinger23/><hamthumboutmod/><hamextfingerdl/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ь",
+    "letter": "Ь",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ь",
+    "image": "/assets/signs/ru/Ь.png",
+    "svg": "/assets/gestures/ru/ь.svg",
+    "animation": "gesture_ru_ь",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        46
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный палец выпрямлен вверх, большой отведён под углом («L») с коротким поворотом-сдвигом кисти вправо («Ь» РЖЯ)",
+    "description_ru": "Указательный палец выпрямлен вверх, большой отведён под углом («L») с коротким поворотом-сдвигом кисти вправо («Ь» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ь\"><hamnosys_manual><hamfinger2/><hamthumboutmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/><hammover/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Э",
+    "letter": "Э",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Э",
+    "image": "/assets/signs/ru/Э.png",
+    "svg": "/assets/gestures/ru/э.svg",
+    "animation": "gesture_ru_э",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        28,
+        30,
+        20,
+        8
+      ],
+      "index": [
+        35,
+        45,
+        30,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и большой пальцы изогнуты полукругом «Э», остальные пальцы поджаты к ладони («Э» РЖЯ)",
+    "description_ru": "Указательный и большой пальцы изогнуты полукругом «Э», остальные пальцы поджаты к ладони («Э» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Э\"><hamnosys_manual><hamcee12/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Ю",
+    "letter": "Ю",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Ю",
+    "image": "/assets/signs/ru/Ю.png",
+    "svg": "/assets/gestures/ru/ю.svg",
+    "animation": "gesture_ru_ю",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        45,
+        35,
+        20,
+        -12
+      ],
+      "index": [
+        52,
+        62,
+        42,
+        0
+      ],
+      "middle": [
+        52,
+        62,
+        42,
+        0
+      ],
+      "ring": [
+        52,
+        62,
+        42,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -14
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Мизинец отведён вверх, указательный, средний и безымянный сложены кольцом с большим пальцем («Ю» РЖЯ)",
+    "description_ru": "Мизинец отведён вверх, указательный, средний и безымянный сложены кольцом с большим пальцем («Ю» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Ю\"><hamnosys_manual><hampinchall/><hampinky/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "ru_Я",
+    "letter": "Я",
+    "lang": "ru",
+    "sl": "rsl",
+    "gloss": "БУКВА-Я",
+    "image": "/assets/signs/ru/Я.png",
+    "svg": "/assets/gestures/ru/я.svg",
+    "animation": "gesture_ru_я",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        8,
+        0,
+        0,
+        -6
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        14
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "Официальная таблица дактильной азбуки РЖЯ (ВОГ / Slovo)",
+    "description": "Указательный и средний пальцы подняты вверх и перекрещены (средний поверх указательного), безымянный и мизинец прижаты большим пальцем («Я» РЖЯ)",
+    "description_ru": "Указательный и средний пальцы подняты вверх и перекрещены (средний поверх указательного), безымянный и мизинец прижаты большим пальцем («Я» РЖЯ)",
+    "sigml": "<hns_sign gloss=\"RSL_Я\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamindexfinger/><hamfingernail/><hammiddlefinger/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  }
+]

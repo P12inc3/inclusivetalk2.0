@@ -1,0 +1,26 @@
+# Keeps the free Render backend awake: a free instance sleeps after 15 minutes
+# without requests, and the first lesson after that would wait ~1 minute.
+#
+# Setup: GitHub → Settings → Secrets and variables → Actions → Variables →
+#   BACKEND_URL = https://<your-service>.onrender.com
+#
+# GitHub may delay scheduled runs by a few minutes; for a guaranteed 5-minute
+# interval also add a free UptimeRobot monitor (see README → «Деплой»).
+name: Keep backend awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    if: ${{ vars.BACKEND_URL != '' }}
+    steps:
+      - name: Ping backend health check
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 20 --max-time 90 "${{ vars.BACKEND_URL }}/"

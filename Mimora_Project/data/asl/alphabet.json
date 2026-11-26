@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "en_A",
+    "letter": "A",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-A",
+    "image": "/assets/signs/en/A.png",
+    "svg": "/assets/gestures/en/a.svg",
+    "animation": "gesture_en_a",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        10,
+        5,
+        0,
+        22
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Closed vertical fist in front of chest; 4 fingers curled against the palm, thumb resting upright along the side of the index finger",
+    "description_en": "Closed vertical fist in front of chest; 4 fingers curled against the palm, thumb resting upright along the side of the index finger",
+    "description_ru": "Пальцы плотно сжаты в кулак перед грудью, ладонь вперёд к зрителю, большой палец прижат вертикально сбоку к указательному («A» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_A\"><hamnosys_manual><hamfist/><hamthumboutmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_B",
+    "letter": "B",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-B",
+    "image": "/assets/signs/en/B.png",
+    "svg": "/assets/gestures/en/b.svg",
+    "animation": "gesture_en_b",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Open flat palm facing forward; 4 fingers extended straight up and held together, thumb folded across the palm",
+    "description_en": "Open flat palm facing forward; 4 fingers extended straight up and held together, thumb folded across the palm",
+    "description_ru": "Указательный, средний, безымянный и мизинец выпрямлены вверх и сомкнуты, большой согнут поперёк ладони («B» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_B\"><hamnosys_manual><hamflathand/><hamthumbacrossmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_C",
+    "letter": "C",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-C",
+    "image": "/assets/signs/en/C.png",
+    "svg": "/assets/gestures/en/c.svg",
+    "animation": "gesture_en_c",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        30,
+        35,
+        25,
+        -5
+      ],
+      "index": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "middle": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "ring": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "pinky": [
+        32,
+        45,
+        35,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "All 4 fingers and the thumb curved in a smooth semicircle to form the letter C",
+    "description_en": "All 4 fingers and the thumb curved in a smooth semicircle to form the letter C",
+    "description_ru": "Все четыре пальца и большой палец изогнуты полукругом в форме буквы «C» (ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_C\"><hamnosys_manual><hamceeall/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_D",
+    "letter": "D",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-D",
+    "image": "/assets/signs/en/D.png",
+    "svg": "/assets/gestures/en/d.svg",
+    "animation": "gesture_en_d",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        45,
+        35,
+        20,
+        -15
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        55,
+        65,
+        45,
+        0
+      ],
+      "ring": [
+        55,
+        65,
+        45,
+        0
+      ],
+      "pinky": [
+        55,
+        65,
+        45,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger extended straight up; middle, ring, and pinky fingers curved down touching the tip of the thumb",
+    "description_en": "Index finger extended straight up; middle, ring, and pinky fingers curved down touching the tip of the thumb",
+    "description_ru": "Указательный палец выпрямлен вертикально вверх, средний, безымянный и мизинец согнуты кольцом к большому пальцу («D» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_D\"><hamnosys_manual><hamfinger2/><hamthumbopenmod/><hammiddlefinger/><hamfingerbendmod/><hamringfinger/><hamfingerbendmod/><hampinky/><hamfingerbendmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_E",
+    "letter": "E",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-E",
+    "image": "/assets/signs/en/E.png",
+    "svg": "/assets/gestures/en/e.svg",
+    "animation": "gesture_en_e",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        48,
+        28,
+        -28
+      ],
+      "index": [
+        45,
+        92,
+        75,
+        0
+      ],
+      "middle": [
+        45,
+        92,
+        75,
+        0
+      ],
+      "ring": [
+        45,
+        92,
+        75,
+        0
+      ],
+      "pinky": [
+        45,
+        92,
+        75,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "All 4 fingers bent at the knuckles and resting their tips against the thumb folded horizontally across the palm",
+    "description_en": "All 4 fingers bent at the knuckles and resting their tips against the thumb folded horizontally across the palm",
+    "description_ru": "Все четыре пальца согнуты в фалангах и опираются кончиками на согнутый поперёк ладони большой палец («E» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_E\"><hamnosys_manual><hamflathand/><hamthumbacrossmod/><hamfingerhookmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_F",
+    "letter": "F",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-F",
+    "image": "/assets/signs/en/F.png",
+    "svg": "/assets/gestures/en/f.svg",
+    "animation": "gesture_en_f",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        45,
+        35,
+        20,
+        -12
+      ],
+      "index": [
+        52,
+        62,
+        42,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        8
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -10
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger and thumb touch tips to form a round ring; middle, ring, and pinky fingers extended straight up and spread",
+    "description_en": "Index finger and thumb touch tips to form a round ring; middle, ring, and pinky fingers extended straight up and spread",
+    "description_ru": "Указательный и большой пальцы соединены в кольцо, средний, безымянный и мизинец выпрямлены вверх («F» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_F\"><hamnosys_manual><hampinch12open/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_G",
+    "letter": "G",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-G",
+    "image": "/assets/signs/en/G.png",
+    "svg": "/assets/gestures/en/g.svg",
+    "animation": "gesture_en_g",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        15,
+        5,
+        0,
+        25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingerl",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger and thumb extended horizontally to the side parallel to each other; remaining 3 fingers curled into the palm",
+    "description_en": "Index finger and thumb extended horizontally to the side parallel to each other; remaining 3 fingers curled into the palm",
+    "description_ru": "Указательный и большой пальцы направлены горизонтально влево параллельно друг другу («G» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_G\"><hamnosys_manual><hamfinger2/><hamthumbopenmod/><hamextfingerl/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_H",
+    "letter": "H",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-H",
+    "image": "/assets/signs/en/H.png",
+    "svg": "/assets/gestures/en/h.svg",
+    "animation": "gesture_en_h",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingerl",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index and middle fingers extended horizontally to the side and held together; ring and pinky folded under the thumb",
+    "description_en": "Index and middle fingers extended horizontally to the side and held together; ring and pinky folded under the thumb",
+    "description_ru": "Указательный и средний пальцы направлены горизонтально влево и сомкнуты («H» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_H\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingerl/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_I",
+    "letter": "I",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-I",
+    "image": "/assets/signs/en/I.png",
+    "svg": "/assets/gestures/en/i.svg",
+    "animation": "gesture_en_i",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Pinky finger extended straight up; index, middle, and ring fingers curled into a fist with the thumb across them",
+    "description_en": "Pinky finger extended straight up; index, middle, and ring fingers curled into a fist with the thumb across them",
+    "description_ru": "Мизинец поднят вертикально вверх, остальные пальцы сжаты в кулак («I» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_I\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hampinky/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_J",
+    "letter": "J",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-J",
+    "image": "/assets/signs/en/J.png",
+    "svg": "/assets/gestures/en/j.svg",
+    "animation": "gesture_en_j",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -4
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Pinky finger extended up (I-handshape) and traces a smooth hook-shaped curve of the letter J downwards in the air (dynamic)",
+    "description_en": "Pinky finger extended up (I-handshape) and traces a smooth hook-shaped curve of the letter J downwards in the air (dynamic)",
+    "description_ru": "Выпрямленный мизинец очерчивает в воздухе дугу буквы «J» (ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_J\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hampinky/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/><hammoved/><hamarcl/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_K",
+    "letter": "K",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-K",
+    "image": "/assets/signs/en/K.png",
+    "svg": "/assets/gestures/en/k.svg",
+    "animation": "gesture_en_k",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        35,
+        18,
+        5,
+        -18
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        8
+      ],
+      "middle": [
+        38,
+        0,
+        0,
+        -6
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger straight up, middle finger angled forward, thumb tip placed between their bases; ring and pinky curled",
+    "description_en": "Index finger straight up, middle finger angled forward, thumb tip placed between their bases; ring and pinky curled",
+    "description_ru": "Указательный палец вверх, средний под углом вперёд, большой палец между ними («K» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_K\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hammiddlefinger/><hamfingerstraightmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_L",
+    "letter": "L",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-L",
+    "image": "/assets/signs/en/L.png",
+    "svg": "/assets/gestures/en/l.svg",
+    "animation": "gesture_en_l",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger extended straight up and thumb abducted horizontally at a 90° angle to form an L; other 3 fingers curled",
+    "description_en": "Index finger extended straight up and thumb abducted horizontally at a 90° angle to form an L; other 3 fingers curled",
+    "description_ru": "Указательный палец выпрямлен вверх, большой отведён под прямым углом «L» (ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_L\"><hamnosys_manual><hamfinger2/><hamthumboutmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_M",
+    "letter": "M",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-M",
+    "image": "/assets/signs/en/M.png",
+    "svg": "/assets/gestures/en/m.svg",
+    "animation": "gesture_en_m",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -32
+      ],
+      "index": [
+        82,
+        75,
+        45,
+        0
+      ],
+      "middle": [
+        82,
+        75,
+        45,
+        0
+      ],
+      "ring": [
+        82,
+        75,
+        45,
+        0
+      ],
+      "pinky": [
+        92,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index, middle, and ring fingers folded down over the thumb; pinky tucked underneath",
+    "description_en": "Index, middle, and ring fingers folded down over the thumb; pinky tucked underneath",
+    "description_ru": "Указательный, средний и безымянный пальцы согнуты поверх большого пальца («M» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_M\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamindexfinger/><hamfingerbendmod/><hammiddlefinger/><hamfingerbendmod/><hamringfinger/><hamfingerbendmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_N",
+    "letter": "N",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-N",
+    "image": "/assets/signs/en/N.png",
+    "svg": "/assets/gestures/en/n.svg",
+    "animation": "gesture_en_n",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -24
+      ],
+      "index": [
+        82,
+        75,
+        45,
+        0
+      ],
+      "middle": [
+        82,
+        75,
+        45,
+        0
+      ],
+      "ring": [
+        92,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        92,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index and middle fingers folded down over the thumb; ring and pinky tucked underneath",
+    "description_en": "Index and middle fingers folded down over the thumb; ring and pinky tucked underneath",
+    "description_ru": "Указательный и средний пальцы согнуты поверх большого пальца («N» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_N\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamindexfinger/><hamfingerbendmod/><hammiddlefinger/><hamfingerbendmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_O",
+    "letter": "O",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-O",
+    "image": "/assets/signs/en/O.png",
+    "svg": "/assets/gestures/en/o.svg",
+    "animation": "gesture_en_o",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        42,
+        35,
+        20,
+        -10
+      ],
+      "index": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "middle": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "ring": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "pinky": [
+        48,
+        58,
+        42,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalml"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "All 4 fingers curved to meet the tip of the thumb, forming a closed circular O shape",
+    "description_en": "All 4 fingers curved to meet the tip of the thumb, forming a closed circular O shape",
+    "description_ru": "Все пять пальцев изогнуты и соединены кончиками в круглое кольцо «O» (ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_O\"><hamnosys_manual><hampinchall/><hamextfingeru/><hampalml/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_P",
+    "letter": "P",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-P",
+    "image": "/assets/signs/en/P.png",
+    "svg": "/assets/gestures/en/p.svg",
+    "animation": "gesture_en_p",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        35,
+        18,
+        5,
+        -18
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "middle": [
+        42,
+        0,
+        0,
+        -6
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerdo",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "K-handshape tilted downwards: index finger pointing forward/horizontally, middle finger angled down, thumb between them",
+    "description_en": "K-handshape tilted downwards: index finger pointing forward/horizontally, middle finger angled down, thumb between them",
+    "description_ru": "Конфигурация «K», наклонённая вниз перед грудью («P» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_P\"><hamnosys_manual><hamfinger23spread/><hamthumboutmod/><hammiddlefinger/><hamfingerstraightmod/><hamextfingerdo/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_Q",
+    "letter": "Q",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-Q",
+    "image": "/assets/signs/en/Q.png",
+    "svg": "/assets/gestures/en/q.svg",
+    "animation": "gesture_en_q",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        15,
+        5,
+        0,
+        25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 50,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingerdo",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "G-handshape pointing straight downwards: index finger and thumb extended down towards the floor; other 3 fingers curled",
+    "description_en": "G-handshape pointing straight downwards: index finger and thumb extended down towards the floor; other 3 fingers curled",
+    "description_ru": "Указательный и большой пальцы направлены кончиками вниз («Q» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_Q\"><hamnosys_manual><hamfinger2/><hamthumbopenmod/><hamextfingerdo/><hampalmd/><hamshoulders/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_R",
+    "letter": "R",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-R",
+    "image": "/assets/signs/en/R.png",
+    "svg": "/assets/gestures/en/r.svg",
+    "animation": "gesture_en_r",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        8,
+        0,
+        0,
+        -6
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        14
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index and middle fingers extended straight up with the middle finger crossed over the index finger; ring and pinky held by thumb",
+    "description_en": "Index and middle fingers extended straight up with the middle finger crossed over the index finger; ring and pinky held by thumb",
+    "description_ru": "Указательный и средний пальцы подняты вверх и перекрещены («R» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_R\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamindexfinger/><hamfingernail/><hammiddlefinger/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_S",
+    "letter": "S",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-S",
+    "image": "/assets/signs/en/S.png",
+    "svg": "/assets/gestures/en/s.svg",
+    "animation": "gesture_en_s",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Closed fist facing forward; all 4 fingers curled tightly, thumb folded horizontally across the front of the fingers",
+    "description_en": "Closed fist facing forward; all 4 fingers curled tightly, thumb folded horizontally across the front of the fingers",
+    "description_ru": "Пальцы плотно сжаты в кулак перед грудью, большой палец лежит поперёк согнутых пальцев спереди («S» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_S\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_T",
+    "letter": "T",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-T",
+    "image": "/assets/signs/en/T.png",
+    "svg": "/assets/gestures/en/t.svg",
+    "animation": "gesture_en_t",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        42,
+        22,
+        5,
+        -15
+      ],
+      "index": [
+        84,
+        92,
+        72,
+        6
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        -6
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Closed fist with the thumb tucked up between the curled index and middle fingers",
+    "description_en": "Closed fist with the thumb tucked up between the curled index and middle fingers",
+    "description_ru": "Пальцы сжаты в кулак, большой палец продет между указательным и средним («T» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_T\"><hamnosys_manual><hamfist/><hamthumbacrossmod/><hamindexfinger/><hambetween/><hammiddlefinger/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_U",
+    "letter": "U",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-U",
+    "image": "/assets/signs/en/U.png",
+    "svg": "/assets/gestures/en/u.svg",
+    "animation": "gesture_en_u",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index and middle fingers extended straight up and held tightly together; ring and pinky curled under the thumb",
+    "description_en": "Index and middle fingers extended straight up and held tightly together; ring and pinky curled under the thumb",
+    "description_ru": "Указательный и средний пальцы выпрямлены вертикально вверх и плотно сомкнуты («U» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_U\"><hamnosys_manual><hamfinger23/><hamthumbacrossmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_V",
+    "letter": "V",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-V",
+    "image": "/assets/signs/en/V.png",
+    "svg": "/assets/gestures/en/v.svg",
+    "animation": "gesture_en_v",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        -10
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index and middle fingers extended straight up and spread apart in a V shape; ring and pinky curled under the thumb",
+    "description_en": "Index and middle fingers extended straight up and spread apart in a V shape; ring and pinky curled under the thumb",
+    "description_ru": "Указательный и средний пальцы выпрямлены вверх и разведены вилкой «V» (ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_V\"><hamnosys_manual><hamfinger23spread/><hamthumbacrossmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_W",
+    "letter": "W",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-W",
+    "image": "/assets/signs/en/W.png",
+    "svg": "/assets/gestures/en/w.svg",
+    "animation": "gesture_en_w",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -28
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "middle": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ring": [
+        0,
+        0,
+        0,
+        -12
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index, middle, and ring fingers extended straight up and spread apart in a W; pinky held down by the thumb",
+    "description_en": "Index, middle, and ring fingers extended straight up and spread apart in a W; pinky held down by the thumb",
+    "description_ru": "Указательный, средний и безымянный пальцы выпрямлены и разведены вверх («W» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_W\"><hamnosys_manual><hamfinger23spread/><hamthumbacrossmod/><hamringfinger/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_X",
+    "letter": "X",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-X",
+    "image": "/assets/signs/en/X.png",
+    "svg": "/assets/gestures/en/x.svg",
+    "animation": "gesture_en_x",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        18,
+        88,
+        75,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": -25,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmdl"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger raised and bent into a hook at the middle and distal joints; other 3 fingers and thumb closed in a fist",
+    "description_en": "Index finger raised and bent into a hook at the middle and distal joints; other 3 fingers and thumb closed in a fist",
+    "description_ru": "Указательный палец согнут крючком, остальные пальцы сжаты в кулак («X» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_X\"><hamnosys_manual><hamfinger2/><hamfingerhookmod/><hamthumbacrossmod/><hamextfingeru/><hampalmdl/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_Y",
+    "letter": "Y",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-Y",
+    "image": "/assets/signs/en/Y.png",
+    "svg": "/assets/gestures/en/y.svg",
+    "animation": "gesture_en_y",
+    "dynamic": false,
+    "handPose": {
+      "thumb": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "index": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        0,
+        0,
+        0,
+        -14
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Thumb and pinky finger extended wide out to opposite sides; index, middle, and ring fingers curled into the palm",
+    "description_en": "Thumb and pinky finger extended wide out to opposite sides; index, middle, and ring fingers curled into the palm",
+    "description_ru": "Большой палец и мизинец широко отведены в стороны, остальные сжаты в кулак («Y» ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_Y\"><hamnosys_manual><hamfist/><hamthumboutmod/><hampinky/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/></hamnosys_manual></hns_sign>"
+  },
+  {
+    "id": "en_Z",
+    "letter": "Z",
+    "lang": "en",
+    "sl": "asl",
+    "gloss": "LETTER-Z",
+    "image": "/assets/signs/en/Z.png",
+    "svg": "/assets/gestures/en/z.svg",
+    "animation": "gesture_en_z",
+    "dynamic": true,
+    "handPose": {
+      "thumb": [
+        55,
+        45,
+        25,
+        -25
+      ],
+      "index": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "middle": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "ring": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "pinky": [
+        88,
+        98,
+        78,
+        0
+      ],
+      "wrist": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0,
+        "ext": "hamextfingeru",
+        "palm": "hampalmd"
+      }
+    },
+    "status": "VERIFIED",
+    "review_note": "",
+    "source": "American Sign Language (ASL) Manual Alphabet (A-Z / ASL-LEX 2.0)",
+    "description": "Index finger extended up and traces a three-stroke zigzag path of the letter Z in the air (dynamic)",
+    "description_en": "Index finger extended up and traces a three-stroke zigzag path of the letter Z in the air (dynamic)",
+    "description_ru": "Выпрямленный указательный палец чертит в воздухе зигзаг буквы «Z» (ASL)",
+    "sigml": "<hns_sign gloss=\"ASL_Z\"><hamnosys_manual><hamfinger2/><hamthumbacrossmod/><hamextfingeru/><hampalmd/><hamchest/><hamlrbeside/><hammoved/><hamarcr/><hamsmallmod/></hamnosys_manual></hns_sign>"
+  }
+]

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Avatar test — RussianSignAI</title>
+<link rel="stylesheet" href="/cwa/cwasa.css">
+<style>
+body{font-family:system-ui;margin:0;background:#1b1d23;color:#eee;display:flex;gap:16px;padding:12px}
+.CWASAAvatar.av0{width:640px;height:540px;background:#333}
+#side{width:420px}select,button{font-size:15px;margin:3px;padding:5px}
+#log{background:#000;color:#9f9;font:12px monospace;height:240px;overflow:auto;padding:6px;white-space:pre-wrap}
+</style></head><body>
+<div><div class="CWASAAvatar av0"></div><div class="CWASAGUI av0" style="display:none"></div></div>
+<div id="side">
+<h3>Avatar: <span id="avname"></span></h3>
+<div>Avatar: <select id="av"><option>anna</option><option>marc</option><option>francoise</option><option>luna</option><option>siggi</option></select></div>
+<div>Source: <select id="src"><option value="American_SL_ASL.sigml">ASL (14 seed)</option><option value="asl_alphabet_sigml.sigml">ASL alphabet</option></select></div>
+<div>Sign: <select id="sign"></select></div>
+<button id="play">Play</button><button id="stop">Stop</button><button id="all">Play all (batch test)</button>
+<div id="state">state: init</div>
+<div id="log"></div>
+</div>
+<script src="/cwa/allcsa.js"></script>
+<script>
+const $=id=>document.getElementById(id), P=new URLSearchParams(location.search);
+const av=P.get('av')||'anna'; $('av').value=av; $('avname').textContent=av;
+$('av').onchange=()=>{P.set('av',$('av').value);location.search=P.toString()};
+window.TESTLOG=[]; window.ERRORS=[];
+function log(m){const s=new Date().toISOString().slice(11,23)+' '+m;TESTLOG.push(s);$('log').textContent+=s+'\n';$('log').scrollTop=1e9}
+window.addEventListener('error',e=>{ERRORS.push(String(e.message));log('ERROR '+e.message)});
+window.addEventListener('unhandledrejection',e=>{ERRORS.push(String(e.reason));log('REJECT '+e.reason)});
+let signs={};
+async function loadSrc(){const t=await (await fetch('/cwa/sigml/'+$('src').value)).text();
+ const d=new DOMParser().parseFromString(t,'text/xml'); signs={};$('sign').innerHTML='';
+ for(const n of d.getElementsByTagName('hns_sign')){const g=n.getAttribute('gloss');signs[g]=new XMLSerializer().serializeToString(n);$('sign').add(new Option(g,g))}
+ log('loaded '+Object.keys(signs).length+' signs');}
+$('src').onchange=loadSrc;
+function wrap(x){return '<?xml version="1.0" encoding="utf-8"?><sigml>'+x+'</sigml>'}
+window.playGloss=g=>{log('play '+g);CWASA.playSiGMLText(wrap(signs[g]),0)};
+$('play').onclick=()=>playGloss($('sign').value);
+$('stop').onclick=()=>CWASA.stop(0);
+$('all').onclick=()=>playGloss0();
+window.playGloss0=()=>{CWASA.playSiGMLText(wrap(Object.values(signs).join('')),0)};
+CWASA.init({useClientConfig:false,useCwaConfig:true,avSettings:[{width:640,height:540,avList:'avsfull',initAv:av,ambIdle:true,allowFrameSteps:true,allowSiGMLText:false}]});
+CWASA.addHook('avatarready',()=>{$('state').textContent='state: avatarready';window.AVREADY=true;log('avatarready '+av)},0);
+CWASA.addHook('animactive',()=>{$('state').textContent='state: playing';log('animactive')},0);
+CWASA.addHook('animidle',()=>{$('state').textContent='state: idle';log('animidle')},0);
+CWASA.addHook('avatarframe',i=>{window.LASTFRAME=i},0);
+loadSrc();
+</script></body></html>

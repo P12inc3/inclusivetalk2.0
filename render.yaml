@@ -1,0 +1,12 @@
+# Render Blueprint: the WebSocket backend as a free Docker web service.
+# Render → New → Blueprint → pick this repository.
+# The frontend is deployed separately on Vercel (see README → «Деплой»).
+services:
+  - type: web
+    name: inclusivetalk-backend
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /

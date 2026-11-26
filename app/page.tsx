@@ -48,6 +48,14 @@ export default function Home() {
                 Я студент
               </Link>
             </div>
+            <p>
+              <Link
+                href="/signs"
+                className="text-lg font-semibold text-blue-800 dark:text-blue-300 underline underline-offset-4 hover:text-blue-900 dark:hover:text-blue-200"
+              >
+                Жестовый аватар — дактиль РЖЯ, КЖЯ и ASL
+              </Link>
+            </p>
           </div>
         </section>
 
