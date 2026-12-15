@@ -79,14 +79,16 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
     const student = await connect(t, backend.url, { role: 'student', code, name: 'Студент' })
     student.register()
     const { lessonId, downloadToken } = await student.next('joined')
-    function download(url = backend.url, token = downloadToken) {
-      return fetch(url + '/lessons/' + lessonId + '/transcript', {
+    function download(url = backend.url, token = downloadToken, format) {
+      const suffix = format ? '?format=' + format : ''
+      return fetch(url + '/lessons/' + lessonId + '/transcript' + suffix, {
         headers: token ? { Authorization: 'Bearer ' + token } : {},
       })
     }
 
     assert.equal((await download(backend.url, '')).status, 404)
     assert.equal((await download()).status, 409)
+    assert.equal((await download(backend.url, downloadToken, 'pdf')).status, 409)
     teacher.send({ type: 'caption_ai', enabled: true })
     assert.equal((await teacher.next('caption_ai')).enabled, true)
     const phrase = { type: 'transcript', id: 'first', text: 'Сегодня изучаем футбол.', lang: 'ru' }
@@ -106,20 +108,58 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
     assert.equal((await teacher.next('caption_conflict')).caption.text, hint.text)
     teacher.send({ type: 'caption_edit', id: hint.id, version: 2, text: 'Сегодня изучаем фтор и хлор.' })
     assert.equal((await student.next('caption_updated')).caption.version, 3)
+    await teacher.next('caption')
+
+    teacher.send({ type: 'caption_ai', enabled: false })
+    assert.equal((await teacher.next('caption_ai')).enabled, false)
+    teacher.send({ type: 'transcript', id: 'python', text: 'Бүгін пайтон үйренеміз.', lang: 'kk' })
+    assert.equal((await student.next('transcript')).text, 'Бүгін пайтон үйренеміз.')
+    await teacher.next('caption')
+    const glossaryHint = await teacher.next('caption_suggestion')
+    assert.equal(glossaryHint.source, 'glossary')
+    assert.equal(glossaryHint.text, 'Бүгін Python үйренеміз.')
+    teacher.send({ type: 'caption_edit', id: glossaryHint.id, version: glossaryHint.version, text: glossaryHint.text })
+    assert.equal((await student.next('caption_updated')).caption.text, glossaryHint.text)
+    await teacher.next('caption')
+
+    teacher.send({ type: 'caption_glossary', glossary: 'NumPy = нампай\nPython = пайтон' })
+    assert.match((await teacher.next('caption_glossary')).glossary, /NumPy/)
+    teacher.send({ type: 'transcript', id: 'numpy', text: 'Тест: нампай, пайтон, пайтончик.', lang: 'ru' })
+    assert.equal((await student.next('transcript')).text, 'Тест: нампай, пайтон, пайтончик.')
+    await teacher.next('caption')
+    const customHint = await teacher.next('caption_suggestion')
+    assert.equal(customHint.text, 'Тест: NumPy, Python, пайтончик.')
+    teacher.send({ type: 'caption_edit', id: customHint.id, version: customHint.version, text: customHint.text })
+    assert.equal((await student.next('caption_updated')).caption.text, customHint.text)
+    await teacher.next('caption')
     student.close()
 
     const resumed = await connect(t, backend.url, { role: 'student', code, name: 'Студент', lessonId, downloadToken })
     resumed.register()
     const rejoined = await resumed.next('joined')
     assert.equal(rejoined.downloadToken, downloadToken)
-    assert.deepEqual(rejoined.captions.map(caption => caption.version), [3])
+    assert.deepEqual(rejoined.captions.map(caption => caption.version), [3, 2, 2])
     resumed.close()
 
     teacher.send({ type: 'end_lesson' })
     await teacher.next('lesson_ended')
     const file = await download()
     assert.match(file.headers.get('content-type'), /text\/plain; charset=utf-8/i)
-    assert.equal(await file.text(), 'Сегодня изучаем фтор и хлор.\n')
+    const expected = 'Сегодня изучаем фтор и хлор.\n\nБүгін Python үйренеміз.\n\nТест: NumPy, Python, пайтончик.\n'
+    assert.equal(await file.text(), expected)
+    assert.equal((await download(backend.url, '', 'pdf')).status, 404)
+    assert.equal((await download(backend.url, downloadToken, 'doc')).status, 400)
+    for (const [format, mime, prefix] of [
+      ['docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'PK'],
+      ['pdf', 'application/pdf', '%PDF-'],
+    ]) {
+      const response = await download(backend.url, downloadToken, format)
+      assert.equal(response.status, 200)
+      assert.equal(response.headers.get('content-type'), mime)
+      assert.match(response.headers.get('content-disposition'), new RegExp('\\.' + format + '"$'))
+      const buffer = Buffer.from(await response.arrayBuffer())
+      assert.equal(buffer.subarray(0, prefix.length).toString(), prefix)
+    }
     const late = await connect(t, backend.url, { role: 'student', code, name: 'Поздний вход' })
     late.register()
     assert.equal((await late.next('error')).code, 'room_not_found')
@@ -135,7 +175,7 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
 
     await backend.stop()
     backend = await startBackend(t, env)
-    assert.equal(await (await download()).text(), 'Сегодня изучаем фтор и хлор.\n')
+    assert.equal(await (await download()).text(), expected)
   } finally {
     await backend?.stop()
     provider.close()

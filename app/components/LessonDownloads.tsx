@@ -10,6 +10,12 @@ export interface LessonGrant {
 
 const STORAGE_KEY = 'inclusivetalk_lesson_downloads'
 const MAX_AGE = 8 * 24 * 60 * 60 * 1000
+const formats = [
+  { id: 'docx', label: 'Word' },
+  { id: 'pdf', label: 'PDF' },
+  { id: 'txt', label: 'TXT' },
+] as const
+type LectureFormat = typeof formats[number]['id']
 
 function readGrants(): LessonGrant[] {
   try {
@@ -32,19 +38,19 @@ export function saveLessonGrant(grant: LessonGrant): void {
 
 const labels = {
   ru: {
-    title: 'Лекции в этом браузере', download: 'Скачать лекцию (TXT)', loading: 'Скачиваем…',
+    title: 'Лекции в этом браузере', download: 'Скачать лекцию', loading: 'Скачиваем…',
     pending: 'Лекцию можно скачать после завершения урока.',
     unavailable: 'Срок доступа к этой лекции истёк или она недоступна.',
     retry: 'Не удалось скачать. Проверьте связь и попробуйте снова.',
   },
   kk: {
-    title: 'Осы браузердегі дәрістер', download: 'Дәрісті жүктеп алу (TXT)', loading: 'Жүктелуде…',
+    title: 'Осы браузердегі дәрістер', download: 'Дәрісті жүктеп алу', loading: 'Жүктелуде…',
     pending: 'Дәрісті сабақ аяқталған соң жүктеп алуға болады.',
     unavailable: 'Бұл дәрістің қолжетімділік мерзімі аяқталды немесе дәріс қолжетімсіз.',
     retry: 'Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайта көріңіз.',
   },
   en: {
-    title: 'Lectures in this browser', download: 'Download lecture (TXT)', loading: 'Downloading…',
+    title: 'Lectures in this browser', download: 'Download lecture', loading: 'Downloading…',
     pending: 'The lecture is available to download after the lesson ends.',
     unavailable: 'This lecture has expired or is no longer available.',
     retry: 'Download failed. Check your connection and try again.',
@@ -52,16 +58,17 @@ const labels = {
 }
 
 function DownloadLecture({ grant, lang, showDate }: { grant: LessonGrant; lang: Lang; showDate: boolean }) {
-  const [downloading, setDownloading] = useState(false)
+  const [downloading, setDownloading] = useState<LectureFormat | null>(null)
   const [error, setError] = useState<'pending' | 'unavailable' | 'retry' | null>(null)
   const t = labels[lang]
 
-  const download = async () => {
-    setDownloading(true)
+  const download = async (format: LectureFormat) => {
+    setDownloading(format)
     setError(null)
     try {
       const url = new URL('/lessons/' + encodeURIComponent(grant.lessonId) + '/transcript', getWsUrl())
       url.protocol = url.protocol === 'wss:' ? 'https:' : 'http:'
+      url.searchParams.set('format', format)
       const response = await fetch(url, {
         headers: { Authorization: 'Bearer ' + grant.token },
         cache: 'no-store',
@@ -74,7 +81,7 @@ function DownloadLecture({ grant, lang, showDate }: { grant: LessonGrant; lang: 
       const file = URL.createObjectURL(await response.blob())
       const link = document.createElement('a')
       link.href = file
-      link.download = 'InclusiveTalk-' + grant.code + '-' + grant.lessonId + '.txt'
+      link.download = 'InclusiveTalk-' + grant.code + '-' + grant.lessonId + '.' + format
       document.body.append(link)
       link.click()
       link.remove()
@@ -82,7 +89,7 @@ function DownloadLecture({ grant, lang, showDate }: { grant: LessonGrant; lang: 
     } catch {
       setError('retry')
     } finally {
-      setDownloading(false)
+      setDownloading(null)
     }
   }
 
@@ -93,11 +100,19 @@ function DownloadLecture({ grant, lang, showDate }: { grant: LessonGrant; lang: 
           {new Date(grant.joinedAt).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' })} · {grant.code}
         </p>
       )}
-      <button type="button" onClick={download} disabled={downloading}
-        className="min-h-11 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60">
-        {downloading ? t.loading : t.download}
-      </button>
-      <p role="status" className="it-text text-sm text-gray-800 dark:text-gray-100">{error ? t[error] : ''}</p>
+      <p className="it-text text-sm font-semibold text-gray-900 dark:text-gray-100">{t.download}</p>
+      <div role="group" aria-label={t.download} className={`flex flex-wrap gap-2 ${showDate ? 'justify-start' : 'justify-center'}`}>
+        {formats.map(({ id, label }) => (
+          <button key={id} type="button" onClick={() => download(id)} disabled={downloading !== null}
+            aria-label={t.download + ' (' + label + ')'}
+            className="min-h-11 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60">
+            {label}
+          </button>
+        ))}
+      </div>
+      <p role="status" className="it-text text-sm text-gray-800 dark:text-gray-100">
+        {error ? t[error] : downloading ? t.loading : ''}
+      </p>
     </div>
   )
 }

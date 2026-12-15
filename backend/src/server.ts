@@ -8,6 +8,8 @@ import {
   grantDownload, lectureText, purgeExpiredLessons, recentCaptions, type Caption,
 } from './lessonArchive.js'
 import { correctionAvailable, suggestCorrection } from './captionSuggestions.js'
+import { defaultCaptionGlossary, glossarySuggestion, parseCaptionGlossary, type CaptionGlossary } from './captionGlossary.js'
+import { exportLecture, lectureFormats } from './lectureExport.js'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -37,6 +39,7 @@ interface Room {
   micOn: boolean
   aiEnabled: boolean
   aiBusy: boolean
+  glossary: CaptionGlossary
 }
 
 interface SocketMeta {
@@ -77,14 +80,21 @@ function closeRoom(code: string, reason: 'ended_by_teacher' | 'teacher_timeout')
 }
 
 async function reviewCaption(code: string, room: Room, caption: Caption): Promise<void> {
+  const dictionaryText = glossarySuggestion(room.glossary, caption.text)
+  if (dictionaryText && dictionaryText.length <= MAX_TRANSCRIPT_LEN && room.teacher) {
+    send(room.teacher, {
+      type: 'caption_suggestion', id: caption.id, version: caption.version, source: 'glossary', text: dictionaryText,
+    })
+    return
+  }
   if (!room.aiEnabled || room.aiBusy) return
   room.aiBusy = true
   try {
     const previous = recentCaptions(room.lessonId, 4).filter(line => line.seq < caption.seq)
-    const text = await suggestCorrection(caption, previous)
+    const text = await suggestCorrection(caption, previous, room.glossary.terms)
     if (text && rooms.get(code) === room && room.aiEnabled && room.teacher
       && findCaption(room.lessonId, caption.id)?.version === caption.version) {
-      send(room.teacher, { type: 'caption_suggestion', id: caption.id, version: caption.version, text })
+      send(room.teacher, { type: 'caption_suggestion', id: caption.id, version: caption.version, source: 'ai', text })
     }
   } finally {
     room.aiBusy = false
@@ -112,7 +122,7 @@ await app.register(websocketPlugin)
 
 app.get('/', async () => ({ status: 'ok', rooms: rooms.size }))
 
-app.get<{ Params: { lessonId: string } }>('/lessons/:lessonId/transcript', async (request, reply) => {
+app.get<{ Params: { lessonId: string }; Querystring: { format?: unknown } }>('/lessons/:lessonId/transcript', async (request, reply) => {
   const token = request.headers.authorization?.match(/^Bearer ([\w-]{43})$/i)?.[1]
   const { lessonId } = request.params
   const lesson = token ? findParticipantLesson(lessonId, token) : undefined
@@ -120,11 +130,16 @@ app.get<{ Params: { lessonId: string } }>('/lessons/:lessonId/transcript', async
   if (!lesson) return reply.code(404).send({ code: 'lecture_unavailable' })
   if (lesson.endedAt === null) return reply.code(409).send({ code: 'lesson_active' })
 
+  const format = request.query.format === undefined ? 'txt' : request.query.format
+  if (format !== 'txt' && format !== 'docx' && format !== 'pdf') {
+    return reply.code(400).send({ code: 'unsupported_format' })
+  }
+  const file = await exportLecture(lectureText(lessonId), format)
   return reply
-    .type('text/plain; charset=utf-8')
+    .type(lectureFormats[format])
     .header('X-Content-Type-Options', 'nosniff')
-    .header('Content-Disposition', 'attachment; filename="InclusiveTalk-' + lessonId + '.txt"')
-    .send(lectureText(lessonId))
+    .header('Content-Disposition', 'attachment; filename="InclusiveTalk-' + lessonId + '.' + format + '"')
+    .send(file)
 })
 
 app.get('/ws', { websocket: true }, (socket: WebSocket) => {
@@ -166,6 +181,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
               micOn: true,
               aiEnabled: false,
               aiBusy: false,
+              glossary: parseCaptionGlossary(msg.glossary) ?? defaultCaptionGlossary,
               students: new Map<string, Student>(),
               language,
             })
@@ -200,6 +216,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           send(socket, {
             type: 'registered', students: studentsList, teacherToken: room.teacherToken,
             captions: recentCaptions(room.lessonId), aiAvailable: correctionAvailable, aiEnabled: room.aiEnabled,
+            glossary: room.glossary.source,
           })
 
           if (isReconnect) {
@@ -334,6 +351,19 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (!room || room.teacher !== socket) return
         room.aiEnabled = correctionAvailable && msg.enabled === true
         send(socket, { type: 'caption_ai', enabled: room.aiEnabled })
+
+      } else if (msg.type === 'caption_glossary') {
+        const meta = socketMeta.get(socket)
+        if (meta?.role !== 'teacher') return
+        const room = rooms.get(meta.code)
+        if (!room || room.teacher !== socket) return
+        const glossary = parseCaptionGlossary(msg.glossary)
+        if (!glossary) {
+          send(socket, { type: 'caption_glossary', error: true })
+          return
+        }
+        room.glossary = glossary
+        send(socket, { type: 'caption_glossary', glossary: glossary.source })
 
       // ── signal (student → teacher) ────────────────────────────────────────
       } else if (msg.type === 'signal') {

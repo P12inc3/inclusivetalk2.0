@@ -18,6 +18,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 COPY tsconfig.json ./
 COPY src ./src
+COPY assets ./assets
 RUN mkdir -p /app/data && chown node:node /app/data
 
 # Run as the unprivileged user that ships with the image.

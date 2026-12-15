@@ -27,6 +27,7 @@ const AVATAR_COLORS = [
 ]
 
 const LS_SOUND_KEY = 'inclusivetalk_teacher_sound'
+const LS_GLOSSARY_KEY = 'inclusivetalk_teacher_glossary'
 
 // Speech errors that mean "the microphone can't be used" — shown to the teacher in plain words
 const MIC_ERRORS: Record<string, string> = {
@@ -36,9 +37,15 @@ const MIC_ERRORS: Record<string, string> = {
 }
 const TOAST_MS = 8_000
 const MAX_CAPTION_LENGTH = 3000
+const MAX_GLOSSARY_LENGTH = 2000
 
 type PendingCaption = Pick<Caption, 'id' | 'text' | 'lang'>
-type CaptionSuggestion = Pick<Caption, 'version' | 'text'>
+type CaptionSuggestion = Pick<Caption, 'version' | 'text'> & { source: 'glossary' | 'ai' }
+
+function currentSuggestion(caption: Caption, suggestions: Record<string, CaptionSuggestion>, aiEnabled: boolean) {
+  const suggestion = suggestions[caption.id]
+  if (suggestion?.version === caption.version && (suggestion.source === 'glossary' || aiEnabled)) return suggestion
+}
 
 function getAvatarColor(name: string): string {
   let hash = 0
@@ -148,6 +155,9 @@ export default function TeacherPage() {
   const [suggestions, setSuggestions] = useState<Record<string, CaptionSuggestion>>({})
   const [aiAvailable, setAiAvailable] = useState(false)
   const [aiEnabled, setAiEnabled] = useState(false)
+  const [glossary, setGlossary] = useState<string | null>(null)
+  const [glossaryDraft, setGlossaryDraft] = useState<string | null>(null)
+  const [glossaryState, setGlossaryState] = useState<'saving' | 'invalid' | 'disconnected' | null>(null)
   const [ending, setEnding] = useState(false)
   // Words being recognized right now (not final yet) — shows the teacher that the mic hears them
   const [interim, setInterim] = useState('')
@@ -292,6 +302,12 @@ export default function TeacherPage() {
         language: lang,
       }
       if (token) msg.token = token
+      else {
+        try {
+          const savedGlossary = localStorage.getItem(LS_GLOSSARY_KEY)
+          if (savedGlossary !== null) msg.glossary = savedGlossary
+        } catch { /* storage unavailable */ }
+      }
       ws.send(JSON.stringify(msg))
     }
 
@@ -311,6 +327,7 @@ export default function TeacherPage() {
           if (Array.isArray(msg.captions)) setTranscript(msg.captions as Caption[])
           setAiAvailable(msg.aiAvailable === true)
           setAiEnabled(msg.aiEnabled === true)
+          setGlossary(typeof msg.glossary === 'string' ? msg.glossary : null)
           sendPendingCaptions(ws)
           if (endingRef.current) return
 
@@ -420,9 +437,19 @@ export default function TeacherPage() {
         } else if (msg.type === 'caption_suggestion' && typeof msg.id === 'string'
           && typeof msg.version === 'number' && typeof msg.text === 'string') {
           const { id, version, text } = msg
-          setSuggestions(previous => ({ ...previous, [id]: { version, text } }))
+          const source = msg.source === 'glossary' ? 'glossary' : 'ai'
+          setSuggestions(previous => ({ ...previous, [id]: { version, text, source } }))
         } else if (msg.type === 'caption_ai') {
           setAiEnabled(msg.enabled === true)
+        } else if (msg.type === 'caption_glossary') {
+          if (typeof msg.glossary === 'string') {
+            setGlossary(msg.glossary)
+            setGlossaryDraft(null)
+            setGlossaryState(null)
+            try { localStorage.setItem(LS_GLOSSARY_KEY, msg.glossary) } catch { /* storage unavailable */ }
+          } else if (msg.error === true) {
+            setGlossaryState('invalid')
+          }
         } else if (msg.type === 'lesson_ended') {
           clearSavedLesson()
           stopAll()
@@ -492,6 +519,7 @@ export default function TeacherPage() {
       setConnected(false)
       if (wsRef.current !== ws) return  // we already moved on (closeWs called)
       wsRef.current = null
+      setGlossaryState(value => value === 'saving' ? 'disconnected' : value)
       if (pendingEdit.current) {
         pendingEdit.current = null
         setEditSaving(false)
@@ -545,6 +573,9 @@ export default function TeacherPage() {
     setEditing(null)
     setEditSaving(false)
     setSuggestions({})
+    setGlossary(null)
+    setGlossaryDraft(null)
+    setGlossaryState(null)
     setTranscript([])
     setInterim('')
     setConnected(false)
@@ -890,9 +921,7 @@ export default function TeacherPage() {
     : reconnecting
     ? 'Восстанавливаем связь…'
     : 'Нет связи'
-  const suggestion = editing && aiEnabled && suggestions[editing.id]?.version === editing.version
-    ? suggestions[editing.id]
-    : null
+  const suggestion = editing ? currentSuggestion(editing, suggestions, aiEnabled) : undefined
 
   const sheetClass = 'md:hidden fixed bottom-20 left-0 right-0 z-30 bg-white dark:bg-gray-900 rounded-t-2xl border-t border-gray-300 dark:border-gray-700 shadow-2xl max-h-72 flex flex-col'
   const closeBtnClass = 'w-10 h-10 flex items-center justify-center rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 text-lg leading-none'
@@ -942,6 +971,39 @@ export default function TeacherPage() {
           </div>
         </Dialog>
       )}
+      {glossaryDraft !== null && (
+        <Dialog title="Словарь терминов" closeLabel="Закрыть" onClose={() => setGlossaryDraft(null)}>
+          <form className="space-y-4" onSubmit={event => {
+            event.preventDefault()
+            if (wsRef.current?.readyState !== WebSocket.OPEN) return
+            setGlossaryState('saving')
+            wsRef.current.send(JSON.stringify({ type: 'caption_glossary', glossary: glossaryDraft }))
+          }}>
+            <label htmlFor="lesson-glossary" className="block font-semibold">Термины и варианты распознавания</label>
+            <p id="glossary-help" className="text-sm text-gray-700 dark:text-gray-200">
+              По одному термину на строку. Например, <code>Python = пайтон, питон</code>.
+              Словарь сохранится в этом браузере и будет предлагать правки к новым фразам.
+            </p>
+            <textarea id="lesson-glossary" data-autofocus aria-describedby="glossary-help"
+              value={glossaryDraft} maxLength={MAX_GLOSSARY_LENGTH} rows={9} spellCheck={false}
+              onChange={event => { setGlossaryDraft(event.target.value); setGlossaryState(null) }}
+              disabled={glossaryState === 'saving'}
+              className="w-full rounded-lg border border-gray-400 bg-white p-3 font-mono text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100"
+            />
+            {(glossaryState === 'invalid' || glossaryState === 'disconnected') && (
+              <p role="alert" className="text-sm text-red-800 dark:text-red-200">
+                {glossaryState === 'invalid'
+                  ? 'Проверьте формат строк. У каждого варианта распознавания должен быть один термин.'
+                  : 'Связь прервалась. Повторите сохранение после переподключения.'}
+              </p>
+            )}
+            <button type="submit" disabled={!connected || ending || glossaryState === 'saving'}
+              className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
+              {glossaryState === 'saving' ? 'Сохраняем…' : 'Сохранить словарь'}
+            </button>
+          </form>
+        </Dialog>
+      )}
       {editing && (
         <Dialog title="Исправить фразу" closeLabel="Закрыть" onClose={() => setEditing(null)}>
           <form className="space-y-4" onSubmit={event => { event.preventDefault(); saveCaption(editText) }}>
@@ -958,7 +1020,7 @@ export default function TeacherPage() {
             />
             {suggestion && (
               <div className="space-y-2 rounded-lg bg-blue-50 p-3 text-gray-900 dark:bg-blue-950 dark:text-gray-100">
-                <p className="font-semibold">Подсказка ИИ</p>
+                <p className="font-semibold">{suggestion.source === 'glossary' ? 'Подсказка словаря' : 'Подсказка ИИ'}</p>
                 <p lang={editing.lang}>{suggestion.text}</p>
                 <button type="button" disabled={!connected || editSaving} onClick={() => saveCaption(suggestion.text)}
                   className="underline underline-offset-4 disabled:opacity-50">
@@ -1057,6 +1119,13 @@ export default function TeacherPage() {
           <section aria-labelledby="transcript-title" className="flex-1 bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 min-h-64">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 id="transcript-title" className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Текст урока</h2>
+              {glossary !== null && (
+                <button type="button" aria-haspopup="dialog" disabled={!connected || ending}
+                  onClick={() => { setGlossaryDraft(glossary); setGlossaryState(null) }}
+                  className="min-h-10 text-sm font-semibold text-blue-800 underline underline-offset-4 disabled:opacity-50 dark:text-blue-200">
+                  Словарь терминов
+                </button>
+              )}
               {aiAvailable && (
                 <label className="flex min-h-10 items-center gap-2 text-sm text-gray-800 dark:text-gray-100">
                   <input type="checkbox" checked={aiEnabled} disabled={!connected || ending}
@@ -1075,7 +1144,7 @@ export default function TeacherPage() {
                       aria-label={'Исправить фразу: ' + phrase.text}
                       onClick={() => { setEditing(phrase); setEditText(phrase.text); setEditError('') }}
                       className="min-h-10 text-sm font-semibold text-blue-800 underline underline-offset-4 disabled:opacity-50 dark:text-blue-200">
-                      {aiEnabled && suggestions[phrase.id]?.version === phrase.version ? 'Проверить подсказку ИИ' : 'Исправить'}
+                      {currentSuggestion(phrase, suggestions, aiEnabled) ? 'Проверить подсказку' : 'Исправить'}
                     </button>
                   </div>
                 ))}
