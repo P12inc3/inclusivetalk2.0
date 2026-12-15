@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
-import type { FeedbackItem, SignalType, StudentInfo } from '../types'
+import type { Caption, FeedbackItem, SignalType, StudentInfo } from '../types'
 import SiteHeader from '../components/SiteHeader'
 import Dialog from '../components/Dialog'
 import { useWakeLock } from '../useWakeLock'
@@ -35,6 +35,10 @@ const MIC_ERRORS: Record<string, string> = {
   'audio-capture': 'Микрофон не найден. Подключите микрофон и включите его снова.',
 }
 const TOAST_MS = 8_000
+const MAX_CAPTION_LENGTH = 3000
+
+type PendingCaption = Pick<Caption, 'id' | 'text' | 'lang'>
+type CaptionSuggestion = Pick<Caption, 'version' | 'text'>
 
 function getAvatarColor(name: string): string {
   let hash = 0
@@ -136,7 +140,15 @@ export default function TeacherPage() {
   const [language, setLanguage] = useState<Lang>('ru')
   const [code, setCode] = useState('')
   // Each phrase keeps its language, so screen readers read mixed RU/KZ lessons correctly
-  const [transcript, setTranscript] = useState<Array<{ text: string; lang: Lang }>>([])
+  const [transcript, setTranscript] = useState<Caption[]>([])
+  const [editing, setEditing] = useState<Caption | null>(null)
+  const [editText, setEditText] = useState('')
+  const [editError, setEditError] = useState('')
+  const [editSaving, setEditSaving] = useState(false)
+  const [suggestions, setSuggestions] = useState<Record<string, CaptionSuggestion>>({})
+  const [aiAvailable, setAiAvailable] = useState(false)
+  const [aiEnabled, setAiEnabled] = useState(false)
+  const [ending, setEnding] = useState(false)
   // Words being recognized right now (not final yet) — shows the teacher that the mic hears them
   const [interim, setInterim] = useState('')
   const [connected, setConnected] = useState(false)
@@ -173,6 +185,12 @@ export default function TeacherPage() {
 
   const wsRef = useRef<WebSocket | null>(null)
   const recognitionRef = useRef<SpeechRecognition | null>(null)
+  const pendingCaptions = useRef(new Map<string, PendingCaption>())
+  const pendingEdit = useRef<string | null>(null)
+  const endingRef = useRef(false)
+  const endReadyRef = useRef(false)
+  const finishSpeechRef = useRef<(() => void) | null>(null)
+  const finishSpeechTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const isLiveRef = useRef(false)
   const micOnRef = useRef(true)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -180,6 +198,7 @@ export default function TeacherPage() {
   const reconnectAttemptsRef = useRef(0)
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const languageRef = useRef<Lang>('ru')
+  const recognitionLangRef = useRef<Lang>('ru')
   const soundOnRef = useRef(soundOn)
   const signalsRef = useRef<FeedbackItem[]>([])
   // Used to call connectWs from within its own onclose without circular dep
@@ -210,6 +229,8 @@ export default function TeacherPage() {
 
   const stopAll = useCallback(() => {
     isLiveRef.current = false
+    if (finishSpeechTimer.current) clearTimeout(finishSpeechTimer.current)
+    finishSpeechRef.current = null
     if (reconnectTimerRef.current) {
       clearTimeout(reconnectTimerRef.current)
       reconnectTimerRef.current = null
@@ -217,6 +238,13 @@ export default function TeacherPage() {
     stopRecognition()
     closeWs()
   }, [stopRecognition, closeWs])
+
+  const sendPendingCaptions = useCallback((ws: WebSocket) => {
+    for (const caption of pendingCaptions.current.values()) {
+      ws.send(JSON.stringify({ type: 'transcript', ...caption }))
+    }
+    if (endReadyRef.current) ws.send(JSON.stringify({ type: 'end_lesson' }))
+  }, [])
 
   useEffect(() => () => {
     stopAll()
@@ -280,6 +308,11 @@ export default function TeacherPage() {
           setReconnecting(false)
           setState('active')
           setConnected(true)
+          if (Array.isArray(msg.captions)) setTranscript(msg.captions as Caption[])
+          setAiAvailable(msg.aiAvailable === true)
+          setAiEnabled(msg.aiEnabled === true)
+          sendPendingCaptions(ws)
+          if (endingRef.current) return
 
           const rawStudents = msg.students
           if (Array.isArray(rawStudents)) {
@@ -306,6 +339,7 @@ export default function TeacherPage() {
 
             const recognition = new SpeechAPI()
             recognition.lang = SPEECH_LOCALE[lang]
+            recognitionLangRef.current = lang
             recognition.continuous = true
             recognition.interimResults = true
             recognitionRef.current = recognition
@@ -314,11 +348,12 @@ export default function TeacherPage() {
               let draft = ''
               for (let i = evt.resultIndex; i < evt.results.length; i++) {
                 const text = evt.results[i][0].transcript.trim()
-                if (!text) continue
+                if (!text || text.length > MAX_CAPTION_LENGTH) continue
                 if (evt.results[i].isFinal) {
-                  setTranscript(prev => [...prev, { text, lang: languageRef.current }])
+                  const caption = { id: makeId(), text, lang: recognitionLangRef.current }
+                  pendingCaptions.current.set(caption.id, caption)
                   if (wsRef.current?.readyState === WebSocket.OPEN) {
-                    wsRef.current.send(JSON.stringify({ type: 'transcript', text }))
+                    wsRef.current.send(JSON.stringify({ type: 'transcript', ...caption }))
                   }
                 } else {
                   draft += text + ' '
@@ -344,7 +379,13 @@ export default function TeacherPage() {
             }
 
             recognition.onend = () => {
+              if (finishSpeechRef.current) {
+                finishSpeechRef.current()
+                return
+              }
               if (isLiveRef.current && micOnRef.current) {
+                recognitionLangRef.current = languageRef.current
+                recognition.lang = SPEECH_LOCALE[recognitionLangRef.current]
                 try { recognition.start() } catch { /* already restarting */ }
               }
             }
@@ -352,8 +393,46 @@ export default function TeacherPage() {
             if (micOnRef.current) recognition.start()
           }
 
+        } else if (msg.type === 'caption' || msg.type === 'caption_conflict') {
+          const caption = msg.caption as Caption | undefined
+          if (caption) {
+            pendingCaptions.current.delete(caption.id)
+            setTranscript(previous => previous.some(line => line.id === caption.id)
+              ? previous.map(line => line.id === caption.id ? caption : line)
+              : [...previous, caption])
+            setSuggestions(previous => {
+              if (!previous[caption.id] || previous[caption.id].version === caption.version) return previous
+              const next = { ...previous }
+              delete next[caption.id]
+              return next
+            })
+          }
+          if (pendingEdit.current === (caption?.id ?? msg.id)) {
+            pendingEdit.current = null
+            setEditSaving(false)
+            if (msg.type === 'caption_conflict') {
+              setEditError('Фраза уже изменилась. Проверьте текст и повторите сохранение.')
+              if (caption) setEditing(caption)
+            } else {
+              setEditing(null)
+            }
+          }
+        } else if (msg.type === 'caption_suggestion' && typeof msg.id === 'string'
+          && typeof msg.version === 'number' && typeof msg.text === 'string') {
+          const { id, version, text } = msg
+          setSuggestions(previous => ({ ...previous, [id]: { version, text } }))
+        } else if (msg.type === 'caption_ai') {
+          setAiEnabled(msg.enabled === true)
+        } else if (msg.type === 'lesson_ended') {
+          clearSavedLesson()
+          stopAll()
+          setInterim('')
+          setConnected(false)
+          setReconnecting(false)
+          setEnding(false)
+          setState('stopped')
         } else if (msg.type === 'error') {
-          if (msg.code === 'room_taken') clearSavedLesson()
+          if (msg.code === 'room_taken' || msg.code === 'lesson_expired') clearSavedLesson()
           stopAll()
           setState('error')
           setErrorMsg(String(msg.message ?? 'Ошибка сервера'))
@@ -413,6 +492,11 @@ export default function TeacherPage() {
       setConnected(false)
       if (wsRef.current !== ws) return  // we already moved on (closeWs called)
       wsRef.current = null
+      if (pendingEdit.current) {
+        pendingEdit.current = null
+        setEditSaving(false)
+        setEditError('Связь прервалась. Проверьте текст после переподключения.')
+      }
 
       if (!isLiveRef.current) return    // user stopped the lesson
 
@@ -434,7 +518,7 @@ export default function TeacherPage() {
     }
 
     ws.onerror = () => { /* onclose handles it */ }
-  }, [closeWs, stopAll, showToast])
+  }, [closeWs, sendPendingCaptions, stopAll, showToast])
 
   // Keep ref in sync so onclose can call connectWs without circular dep
   useEffect(() => {
@@ -453,6 +537,14 @@ export default function TeacherPage() {
     setLanguage(lang)
     setSavedLesson(null)
     setCode(roomCode)
+    endingRef.current = false
+    endReadyRef.current = false
+    pendingCaptions.current.clear()
+    pendingEdit.current = null
+    setEnding(false)
+    setEditing(null)
+    setEditSaving(false)
+    setSuggestions({})
     setTranscript([])
     setInterim('')
     setConnected(false)
@@ -507,19 +599,38 @@ export default function TeacherPage() {
   }, [state])
 
   const stopLesson = useCallback(() => {
-    // Tell the server explicitly, so students see "lesson ended" right away
-    // instead of "teacher lost connection" for the 60 s grace period
-    if (wsRef.current?.readyState === WebSocket.OPEN) {
-      wsRef.current.send(JSON.stringify({ type: 'end_lesson' }))
-    }
-    clearSavedLesson()
-    stopAll()
-    setInterim('')
+    if (endingRef.current) return
+    endingRef.current = true
+    micOnRef.current = false
+    setMicOn(false)
+    setEnding(true)
     setConfirmEndOpen(false)
-    setConnected(false)
-    setReconnecting(false)
-    setState('stopped')
-  }, [stopAll])
+    const finish = () => {
+      if (finishSpeechTimer.current) clearTimeout(finishSpeechTimer.current)
+      finishSpeechRef.current = null
+      endReadyRef.current = true
+      stopRecognition()
+      setInterim('')
+      if (wsRef.current?.readyState === WebSocket.OPEN) sendPendingCaptions(wsRef.current)
+    }
+    const recognition = recognitionRef.current
+    if (!recognition) {
+      finish()
+      return
+    }
+    // stop() may still emit a final result before onend.
+    finishSpeechRef.current = finish
+    finishSpeechTimer.current = setTimeout(finish, 2000)
+    try { recognition.stop() } catch { /* a previous stop may still be draining */ }
+  }, [sendPendingCaptions, stopRecognition])
+
+  const saveCaption = (text: string) => {
+    if (!editing || ending || editSaving || !text.trim() || wsRef.current?.readyState !== WebSocket.OPEN) return
+    pendingEdit.current = editing.id
+    setEditSaving(true)
+    setEditError('')
+    wsRef.current.send(JSON.stringify({ type: 'caption_edit', id: editing.id, version: editing.version, text }))
+  }
 
   const retry = useCallback(() => {
     stopAll()
@@ -554,7 +665,6 @@ export default function TeacherPage() {
     setInterim('')
     const recognition = recognitionRef.current
     if (recognition) {
-      recognition.lang = SPEECH_LOCALE[lang]
       // stop() finalizes the current phrase; onend restarts recognition in the new language
       if (micOnRef.current) { try { recognition.stop() } catch { /* already stopped */ } }
     }
@@ -583,7 +693,11 @@ export default function TeacherPage() {
     if (recognition) {
       if (next) {
         // If the previous stop() is still finishing, onend will restart it instead
-        try { recognition.start() } catch { /* still stopping */ }
+        try {
+          recognition.lang = SPEECH_LOCALE[languageRef.current]
+          recognition.start()
+          recognitionLangRef.current = languageRef.current
+        } catch { /* still stopping */ }
       } else {
         try { recognition.stop() } catch { /* already stopped */ }
       }
@@ -767,13 +881,18 @@ export default function TeacherPage() {
   // ── Active ─────────────────────────────────────────────────────────────────
   // "New" = not yet acknowledged by the teacher
   const unreadCount = signals.filter(s => !s.acknowledged).length
-  const statusText = connected
+  const statusText = ending
+    ? 'Сохраняем лекцию…'
+    : connected
     ? 'Подключено'
     : state === 'connecting'
     ? 'Подключение…'
     : reconnecting
     ? 'Восстанавливаем связь…'
     : 'Нет связи'
+  const suggestion = editing && aiEnabled && suggestions[editing.id]?.version === editing.version
+    ? suggestions[editing.id]
+    : null
 
   const sheetClass = 'md:hidden fixed bottom-20 left-0 right-0 z-30 bg-white dark:bg-gray-900 rounded-t-2xl border-t border-gray-300 dark:border-gray-700 shadow-2xl max-h-72 flex flex-col'
   const closeBtnClass = 'w-10 h-10 flex items-center justify-center rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 text-lg leading-none'
@@ -793,6 +912,7 @@ export default function TeacherPage() {
         </button>
         <button
           onClick={() => setConfirmEndOpen(true)}
+          disabled={ending || state !== 'active'}
           aria-haspopup="dialog"
           className="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-lg transition-colors"
         >
@@ -820,6 +940,45 @@ export default function TeacherPage() {
               Завершить урок
             </button>
           </div>
+        </Dialog>
+      )}
+      {editing && (
+        <Dialog title="Исправить фразу" closeLabel="Закрыть" onClose={() => setEditing(null)}>
+          <form className="space-y-4" onSubmit={event => { event.preventDefault(); saveCaption(editText) }}>
+            <label htmlFor="caption-edit-text" className="block font-semibold">Текст субтитров</label>
+            <textarea
+              id="caption-edit-text"
+              data-autofocus
+              lang={editing.lang}
+              value={editText}
+              onChange={event => setEditText(event.target.value)}
+              maxLength={MAX_CAPTION_LENGTH}
+              rows={4}
+              className="w-full rounded-lg border border-gray-400 bg-white p-3 text-gray-900 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100"
+            />
+            {suggestion && (
+              <div className="space-y-2 rounded-lg bg-blue-50 p-3 text-gray-900 dark:bg-blue-950 dark:text-gray-100">
+                <p className="font-semibold">Подсказка ИИ</p>
+                <p lang={editing.lang}>{suggestion.text}</p>
+                <button type="button" disabled={!connected || editSaving} onClick={() => saveCaption(suggestion.text)}
+                  className="underline underline-offset-4 disabled:opacity-50">
+                  Принять подсказку
+                </button>
+                <button type="button" onClick={() => setSuggestions(previous => {
+                  const next = { ...previous }
+                  delete next[editing.id]
+                  return next
+                })} className="ml-4 underline underline-offset-4">
+                  Отклонить
+                </button>
+              </div>
+            )}
+            {editError && <p role="alert" className="text-red-800 dark:text-red-200">{editError}</p>}
+            <button type="submit" disabled={!connected || editSaving || !editText.trim() || editText.trim() === editing.text}
+              className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
+              {editSaving ? 'Сохраняем…' : 'Сохранить правку'}
+            </button>
+          </form>
         </Dialog>
       )}
       <div className="flex flex-1 min-h-0">
@@ -850,6 +1009,7 @@ export default function TeacherPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   onClick={toggleMic}
+                  disabled={ending}
                   aria-describedby="mic-status"
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-semibold border-2 transition-colors ${
                     micOn
@@ -875,6 +1035,7 @@ export default function TeacherPage() {
                     lang={lang}
                     aria-pressed={language === lang}
                     onClick={() => changeLessonLanguage(lang)}
+                    disabled={ending}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${
                       language === lang
                         ? 'bg-blue-700 border-blue-700 text-white'
@@ -894,17 +1055,37 @@ export default function TeacherPage() {
           </section>
 
           <section aria-labelledby="transcript-title" className="flex-1 bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 min-h-64">
-            <h2 id="transcript-title" className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-4">Текст урока</h2>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 id="transcript-title" className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Текст урока</h2>
+              {aiAvailable && (
+                <label className="flex min-h-10 items-center gap-2 text-sm text-gray-800 dark:text-gray-100">
+                  <input type="checkbox" checked={aiEnabled} disabled={!connected || ending}
+                    onChange={event => wsRef.current?.send(JSON.stringify({ type: 'caption_ai', enabled: event.target.checked }))}
+                  />
+                  Подсказки ИИ
+                </label>
+              )}
+            </div>
             {transcript.length > 0 || interim ? (
-              <p className="text-gray-900 dark:text-gray-100 text-lg leading-relaxed whitespace-pre-wrap">
-                {transcript.map((phrase, i) => <span key={i} lang={phrase.lang}>{phrase.text} </span>)}
+              <div className="text-gray-900 dark:text-gray-100 text-lg leading-relaxed whitespace-pre-wrap">
+                {transcript.map(phrase => (
+                  <div key={phrase.id} className="flex flex-wrap items-baseline gap-x-4 border-b border-gray-200 py-2 dark:border-gray-800">
+                    <p lang={phrase.lang} className="min-w-0 flex-1 break-words">{phrase.text}</p>
+                    <button type="button" disabled={!connected || ending} aria-haspopup="dialog"
+                      aria-label={'Исправить фразу: ' + phrase.text}
+                      onClick={() => { setEditing(phrase); setEditText(phrase.text); setEditError('') }}
+                      className="min-h-10 text-sm font-semibold text-blue-800 underline underline-offset-4 disabled:opacity-50 dark:text-blue-200">
+                      {aiEnabled && suggestions[phrase.id]?.version === phrase.version ? 'Проверить подсказку ИИ' : 'Исправить'}
+                    </button>
+                  </div>
+                ))}
                 {interim && (
                   <span lang={language} className="text-gray-600 dark:text-gray-300 italic" title="Распознаётся — студенты увидят фразу целиком">
                     {interim}
                     <span className="sr-only"> (распознаётся)</span>
                   </span>
                 )}
-              </p>
+              </div>
             ) : (
               <p className="text-gray-600 dark:text-gray-300">
                 {micOn ? 'Говорите — текст появится здесь и у студентов.' : 'Микрофон выключен. Включите его, чтобы продолжить субтитры.'}

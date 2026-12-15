@@ -18,3 +18,10 @@ export interface StudentInfo {
   name: string
   joinedAt: number
 }
+export interface Caption {
+  id: string
+  seq: number
+  version: number
+  text: string
+  lang: import('./constants').Lang
+}

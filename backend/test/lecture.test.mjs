@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { createInterface } from 'node:readline'
+import { test } from 'node:test'
+import WebSocket from 'ws'
+
+async function startBackend(t, env) {
+  const child = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
+    cwd: new URL('../', import.meta.url),
+    env: { ...process.env, ...env, PORT: '0' },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  })
+  const exited = once(child, 'exit')
+  async function stop() {
+    if (child.exitCode === null && child.signalCode === null) child.kill()
+    await exited
+  }
+  t.after(stop)
+
+  const logs = createInterface({ input: child.stdout })
+  for await (const line of logs) {
+    const port = line.match(/Server listening at http:\/\/127\.0\.0\.1:(\d+)/)?.[1]
+    if (port) return { url: 'http://127.0.0.1:' + port, stop }
+  }
+  throw new Error('Backend exited before it started listening')
+}
+
+async function connect(t, url, registration) {
+  const ws = new WebSocket(url.replace('http:', 'ws:') + '/ws')
+  const inbox = []
+  ws.on('message', data => inbox.push(JSON.parse(String(data))))
+  await once(ws, 'open', { signal: AbortSignal.timeout(3000) })
+  t.after(() => ws.terminate())
+
+  return {
+    send: payload => ws.send(JSON.stringify(payload)),
+    close: () => ws.close(),
+    async next(type) {
+      const signal = AbortSignal.timeout(5000)
+      for (;;) {
+        const index = inbox.findIndex(message => message.type === type)
+        if (index >= 0) return inbox.splice(index, 1)[0]
+        await once(ws, 'message', { signal })
+      }
+    },
+    register: () => ws.send(JSON.stringify({ type: 'register', ...registration })),
+  }
+}
+
+test('lecture access, confirmed corrections and persisted export', { timeout: 20000 }, async t => {
+  const folder = await mkdtemp(join(tmpdir(), 'inclusivetalk-'))
+  const provider = createServer((_request, response) => {
+    response.setHeader('Content-Type', 'application/json')
+    response.end(JSON.stringify({
+      choices: [{ message: { content: JSON.stringify({ from: 'футбол', to: 'фтор' }) } }],
+    }))
+  })
+  provider.listen(0, '127.0.0.1')
+  await once(provider, 'listening')
+
+  const env = {
+    LESSON_DB_PATH: join(folder, 'archive.sqlite'),
+    AI_CHAT_COMPLETIONS_URL: 'http://127.0.0.1:' + provider.address().port,
+    AI_MODEL: 'test',
+    AI_API_KEY: '',
+  }
+  let backend
+  try {
+    backend = await startBackend(t, env)
+    const code = '123456'
+    const teacher = await connect(t, backend.url, { role: 'teacher', code, language: 'ru' })
+    teacher.register()
+    assert.equal((await teacher.next('registered')).aiAvailable, true)
+    const student = await connect(t, backend.url, { role: 'student', code, name: 'Студент' })
+    student.register()
+    const { lessonId, downloadToken } = await student.next('joined')
+    function download(url = backend.url, token = downloadToken) {
+      return fetch(url + '/lessons/' + lessonId + '/transcript', {
+        headers: token ? { Authorization: 'Bearer ' + token } : {},
+      })
+    }
+
+    assert.equal((await download(backend.url, '')).status, 404)
+    assert.equal((await download()).status, 409)
+    teacher.send({ type: 'caption_ai', enabled: true })
+    assert.equal((await teacher.next('caption_ai')).enabled, true)
+    const phrase = { type: 'transcript', id: 'first', text: 'Сегодня изучаем футбол.', lang: 'ru' }
+    teacher.send(phrase)
+    assert.equal((await student.next('transcript')).text, phrase.text)
+    const hint = await teacher.next('caption_suggestion')
+    assert.equal(hint.text, 'Сегодня изучаем фтор.')
+    teacher.send(phrase)
+    assert.equal((await teacher.next('caption')).caption.version, 1)
+    assert.equal((await teacher.next('caption')).caption.version, 1)
+
+    student.send({ type: 'caption_edit', id: hint.id, version: hint.version, text: 'Подмена' })
+    teacher.send({ type: 'caption_edit', id: hint.id, version: hint.version, text: hint.text })
+    assert.equal((await student.next('caption_updated')).caption.text, hint.text)
+    assert.equal((await teacher.next('caption')).caption.version, 2)
+    teacher.send({ type: 'caption_edit', id: hint.id, version: hint.version, text: 'Устаревшая редакция' })
+    assert.equal((await teacher.next('caption_conflict')).caption.text, hint.text)
+    teacher.send({ type: 'caption_edit', id: hint.id, version: 2, text: 'Сегодня изучаем фтор и хлор.' })
+    assert.equal((await student.next('caption_updated')).caption.version, 3)
+    student.close()
+
+    const resumed = await connect(t, backend.url, { role: 'student', code, name: 'Студент', lessonId, downloadToken })
+    resumed.register()
+    const rejoined = await resumed.next('joined')
+    assert.equal(rejoined.downloadToken, downloadToken)
+    assert.deepEqual(rejoined.captions.map(caption => caption.version), [3])
+    resumed.close()
+
+    teacher.send({ type: 'end_lesson' })
+    await teacher.next('lesson_ended')
+    const file = await download()
+    assert.match(file.headers.get('content-type'), /text\/plain; charset=utf-8/i)
+    assert.equal(await file.text(), 'Сегодня изучаем фтор и хлор.\n')
+    const late = await connect(t, backend.url, { role: 'student', code, name: 'Поздний вход' })
+    late.register()
+    assert.equal((await late.next('error')).code, 'room_not_found')
+
+    const otherTeacher = await connect(t, backend.url, { role: 'teacher', code, language: 'kk' })
+    otherTeacher.register()
+    await otherTeacher.next('registered')
+    const second = await connect(t, backend.url, { role: 'student', code, name: 'Другой участник' })
+    second.register()
+    const secondGrant = await second.next('joined')
+    assert.notEqual(secondGrant.lessonId, lessonId)
+    assert.equal((await download(backend.url, secondGrant.downloadToken)).status, 404)
+
+    await backend.stop()
+    backend = await startBackend(t, env)
+    assert.equal(await (await download()).text(), 'Сегодня изучаем фтор и хлор.\n')
+  } finally {
+    await backend?.stop()
+    provider.close()
+    await rm(folder, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
+  }
+})
