@@ -3,6 +3,11 @@ import cors from '@fastify/cors'
 import websocketPlugin from '@fastify/websocket'
 import { WebSocket } from 'ws'
 import { randomUUID } from 'node:crypto'
+import {
+  appendCaption, createLesson, editCaption, findCaption, findParticipantLesson, finishLesson,
+  grantDownload, lectureText, purgeExpiredLessons, recentCaptions, type Caption,
+} from './lessonArchive.js'
+import { correctionAvailable, suggestCorrection } from './captionSuggestions.js'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -23,12 +28,15 @@ interface Student {
 }
 
 interface Room {
+  lessonId: string
   teacher: WebSocket | null
   teacherToken: string
   gracePeriodTimer: ReturnType<typeof setTimeout> | null
   students: Map<string, Student>
   language: RoomLanguage
   micOn: boolean
+  aiEnabled: boolean
+  aiBusy: boolean
 }
 
 interface SocketMeta {
@@ -57,10 +65,30 @@ function broadcastStudents(room: Room, msg: object): void {
 function closeRoom(code: string, reason: 'ended_by_teacher' | 'teacher_timeout'): void {
   const room = rooms.get(code)
   if (!room) return
+  finishLesson(room.lessonId, reason === 'teacher_timeout')
   if (room.gracePeriodTimer) clearTimeout(room.gracePeriodTimer)
   broadcastStudents(room, { type: 'room_closed', reason })
   rooms.delete(code)
+  for (const { socket } of room.students.values()) {
+    socketMeta.delete(socket)
+    socket.close()
+  }
   app.log.info({ code, reason }, 'Room closed')
+}
+
+async function reviewCaption(code: string, room: Room, caption: Caption): Promise<void> {
+  if (!room.aiEnabled || room.aiBusy) return
+  room.aiBusy = true
+  try {
+    const previous = recentCaptions(room.lessonId, 4).filter(line => line.seq < caption.seq)
+    const text = await suggestCorrection(caption, previous)
+    if (text && rooms.get(code) === room && room.aiEnabled && room.teacher
+      && findCaption(room.lessonId, caption.id)?.version === caption.version) {
+      send(room.teacher, { type: 'caption_suggestion', id: caption.id, version: caption.version, text })
+    }
+  } finally {
+    room.aiBusy = false
+  }
 }
 
 /** Client-generated id of a signal/question/gesture (for "Undo" and "Seen"); short printable string or ''. */
@@ -84,6 +112,21 @@ await app.register(websocketPlugin)
 
 app.get('/', async () => ({ status: 'ok', rooms: rooms.size }))
 
+app.get<{ Params: { lessonId: string } }>('/lessons/:lessonId/transcript', async (request, reply) => {
+  const token = request.headers.authorization?.match(/^Bearer ([\w-]{43})$/i)?.[1]
+  const { lessonId } = request.params
+  const lesson = token ? findParticipantLesson(lessonId, token) : undefined
+  reply.header('Cache-Control', 'private, no-store')
+  if (!lesson) return reply.code(404).send({ code: 'lecture_unavailable' })
+  if (lesson.endedAt === null) return reply.code(409).send({ code: 'lesson_active' })
+
+  return reply
+    .type('text/plain; charset=utf-8')
+    .header('X-Content-Type-Options', 'nosniff')
+    .header('Content-Disposition', 'attachment; filename="InclusiveTalk-' + lessonId + '.txt"')
+    .send(lectureText(lessonId))
+})
+
 app.get('/ws', { websocket: true }, (socket: WebSocket) => {
   isAlive.set(socket, true)
   socket.on('pong', () => isAlive.set(socket, true))
@@ -96,20 +139,33 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
       if (msg.type === 'register') {
         const role = String(msg.role ?? '')
         const code = String(msg.code ?? '')
-        if (!role || !code) return
+        if (socketMeta.has(socket)) return
+        if (!/^\d{6}$/.test(code)) {
+          send(socket, { type: 'error', code: 'room_not_found', message: 'Неверный код урока' })
+          socket.close()
+          return
+        }
 
         if (role === 'teacher') {
           const language = toLang(String(msg.language ?? 'ru'))
           const existingRoom = rooms.get(code)
 
           if (!existingRoom) {
+            if (msg.token) {
+              send(socket, { type: 'error', code: 'lesson_expired', message: 'Этот урок уже завершён. Начните новый урок.' })
+              socket.close()
+              return
+            }
             // New room — generate token
             const teacherToken = randomUUID()
             rooms.set(code, {
+              lessonId: createLesson(),
               teacher: null,
               teacherToken,
               gracePeriodTimer: null,
               micOn: true,
+              aiEnabled: false,
+              aiBusy: false,
               students: new Map<string, Student>(),
               language,
             })
@@ -132,6 +188,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
 
           const room = rooms.get(code)!
           const isReconnect = room.teacher === null && existingRoom !== undefined
+          room.teacher?.close()
           room.teacher = socket
           socketMeta.set(socket, { code, role: 'teacher' })
 
@@ -140,7 +197,10 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
             name: s.name,
             joinedAt: s.joinedAt,
           }))
-          send(socket, { type: 'registered', students: studentsList, teacherToken: room.teacherToken })
+          send(socket, {
+            type: 'registered', students: studentsList, teacherToken: room.teacherToken,
+            captions: recentCaptions(room.lessonId), aiAvailable: correctionAvailable, aiEnabled: room.aiEnabled,
+          })
 
           if (isReconnect) {
             broadcastStudents(room, { type: 'teacher_reconnected' })
@@ -151,7 +211,15 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
 
         } else if (role === 'student') {
           const room = rooms.get(code)
-          if (!room) {
+          const resuming = typeof msg.lessonId === 'string' || typeof msg.downloadToken === 'string'
+          const token = typeof msg.downloadToken === 'string' ? msg.downloadToken : ''
+          const previous = typeof msg.lessonId === 'string' ? findParticipantLesson(msg.lessonId, token) : undefined
+          if (previous?.endedAt != null) {
+            send(socket, { type: 'room_closed', reason: previous.interrupted ? 'teacher_timeout' : 'ended_by_teacher' })
+            socket.close()
+            return
+          }
+          if (!room || (resuming && (msg.lessonId !== room.lessonId || !previous))) {
             send(socket, { type: 'error', code: 'room_not_found', message: 'Комната не найдена' })
             socket.close()
             return
@@ -167,7 +235,11 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           const student: Student = { id: studentId, name, socket, joinedAt }
           room.students.set(studentId, student)
           socketMeta.set(socket, { code, role: 'student', name, studentId })
-          send(socket, { type: 'joined', studentId, language: room.language, micOn: room.micOn })
+          send(socket, {
+            type: 'joined', studentId, language: room.language, micOn: room.micOn,
+            lessonId: room.lessonId, downloadToken: resuming ? token : grantDownload(room.lessonId),
+            captions: recentCaptions(room.lessonId),
+          })
 
           if (room.teacher) {
             send(room.teacher, { type: 'student_joined', studentId, name, joinedAt })
@@ -185,8 +257,9 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (!meta || meta.role !== 'teacher') return
         const room = rooms.get(meta.code)
         if (!room || room.teacher !== socket) return
-        socketMeta.delete(socket)  // so the following 'close' isn't treated as a disconnect
         closeRoom(meta.code, 'ended_by_teacher')
+        socketMeta.delete(socket)
+        send(socket, { type: 'lesson_ended' })
         socket.close()
 
       } else if (msg.type === 'ack') {
@@ -230,9 +303,37 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         const room = rooms.get(meta.code)
         if (!room || room.teacher !== socket) return
         const text = String(msg.text ?? '').trim()
+        // Older clients don't supply an id or a language per phrase.
+        const id = toFeedbackId(msg.id) || randomUUID()
         if (!text || text.length > MAX_TRANSCRIPT_LEN) return
-        broadcastStudents(room, { type: 'transcript', text, lang: room.language })
-        app.log.info({ code: meta.code, students: room.students.size }, 'Transcript broadcast')
+        const { caption, inserted } = appendCaption(room.lessonId, id, text, toLang(String(msg.lang ?? room.language)))
+        send(socket, { type: 'caption', caption })
+        if (inserted) {
+          broadcastStudents(room, { type: 'transcript', ...caption })
+          void reviewCaption(meta.code, room, caption).catch(() => app.log.warn('Caption review failed'))
+        }
+
+      } else if (msg.type === 'caption_edit') {
+        const meta = socketMeta.get(socket)
+        if (meta?.role !== 'teacher') return
+        const room = rooms.get(meta.code)
+        if (!room || room.teacher !== socket) return
+        const id = toFeedbackId(msg.id)
+        const text = typeof msg.text === 'string' ? msg.text.trim() : ''
+        if (!id || !text || text.length > MAX_TRANSCRIPT_LEN || typeof msg.version !== 'number'
+          || !Number.isSafeInteger(msg.version) || msg.version < 1) return
+        const edited = editCaption(room.lessonId, id, msg.version, text)
+        const caption = findCaption(room.lessonId, id)
+        send(socket, { type: edited ? 'caption' : 'caption_conflict', id, caption })
+        if (edited && caption) broadcastStudents(room, { type: 'caption_updated', caption })
+
+      } else if (msg.type === 'caption_ai') {
+        const meta = socketMeta.get(socket)
+        if (meta?.role !== 'teacher') return
+        const room = rooms.get(meta.code)
+        if (!room || room.teacher !== socket) return
+        room.aiEnabled = correctionAvailable && msg.enabled === true
+        send(socket, { type: 'caption_ai', enabled: room.aiEnabled })
 
       // ── signal (student → teacher) ────────────────────────────────────────
       } else if (msg.type === 'signal') {
@@ -343,13 +444,14 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
 
 // ── Start ─────────────────────────────────────────────────────────────────────
 
-const port = Number(process.env.PORT) || 3001
+const port = process.env.PORT ? Number(process.env.PORT) : 3001
 await app.listen({ port, host: '0.0.0.0' })
 
 // ── Heartbeat ─────────────────────────────────────────────────────────────────
 
 const wss = app.websocketServer
 const heartbeatInterval = setInterval(() => {
+  purgeExpiredLessons()
   wss.clients.forEach((ws: WebSocket) => {
     if (isAlive.get(ws) === false) {
       ws.terminate()

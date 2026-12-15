@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
-import type { SignalType } from '../types'
+import type { Caption, SignalType } from '../types'
 import ThemeToggle from '../components/ThemeToggle'
 import GestureMockModal from '../components/GestureMockModal'
 import DisplaySettingsDialog from '../components/DisplaySettingsDialog'
 import SiteHeader from '../components/SiteHeader'
+import LessonDownloads, { saveLessonGrant, type LessonGrant } from '../components/LessonDownloads'
 import { useMounted } from '../useMounted'
 import { useWakeLock } from '../useWakeLock'
 import { SIGNAL_LABELS, UI_LABELS, type UILabels } from '../i18n'
@@ -18,7 +19,7 @@ import { applyDisplaySettings, clearDisplaySettings, getDisplaySettings, useDisp
 type StudentState = 'idle' | 'connecting' | 'active' | 'error'
 type LabelKey = keyof UILabels
 /** A caption line in its own language, or a note that the lesson language changed. */
-interface CaptionLine { text: string; lang: Lang; note?: boolean }
+type CaptionLine = (Caption & { note?: false }) | { id: string; text: ''; lang: Lang; note: true }
 
 const LS_NAME_KEY = 'inclusivetalk_student_name'
 const LS_LANG_KEY = 'inclusivetalk_student_lang'
@@ -73,6 +74,7 @@ export default function StudentPage() {
   const [errorKey, setErrorKey] = useState<LabelKey | null>(null)
   const [errorField, setErrorField] = useState<'name' | 'code' | null>(null)
   const [lessonEnded, setLessonEnded] = useState(false)
+  const [lessonGrant, setLessonGrant] = useState<LessonGrant | null>(null)
 
   const [reconnecting, setReconnecting] = useState(false)
   const [teacherReconnecting, setTeacherReconnecting] = useState(false)
@@ -103,6 +105,7 @@ export default function StudentPage() {
   const wsRef = useRef<WebSocket | null>(null)
   const stateRef = useRef<StudentState>('idle')
   const lessonEndedRef = useRef(false)
+  const lessonGrantRef = useRef<LessonGrant | null>(null)
   const userDisconnectedRef = useRef(false)
   const atBottomRef = useRef(true)
   const lessonLangRef = useRef<Lang>('ru')
@@ -163,11 +166,12 @@ export default function StudentPage() {
   }, [])
 
   // Auto-scroll only if the student is already at the bottom — never pull them away while re-reading
+  const lastCaptionId = subtitles.at(-1)?.id
   useEffect(() => {
     if (display.captionMode === 'feed' && atBottomRef.current) {
       scrollPageToBottom()
     }
-  }, [subtitles, display.captionMode])
+  }, [lastCaptionId, display.captionMode])
 
   useEffect(() => {
     if (state !== 'active') return
@@ -238,7 +242,11 @@ export default function StudentPage() {
     wsRef.current = ws
 
     ws.onopen = () => {
-      ws.send(JSON.stringify({ type: 'register', role: 'student', code, name }))
+      const grant = lessonGrantRef.current
+      ws.send(JSON.stringify({
+        type: 'register', role: 'student', code, name,
+        ...(grant ? { lessonId: grant.lessonId, downloadToken: grant.token } : {}),
+      }))
     }
 
     ws.onmessage = (event: MessageEvent<string>) => {
@@ -247,6 +255,16 @@ export default function StudentPage() {
 
         if (msg.type === 'joined') {
           try { localStorage.setItem(LS_NAME_KEY, name) } catch { /* storage unavailable */ }
+          if (typeof msg.lessonId === 'string' && typeof msg.downloadToken === 'string') {
+            const grant = {
+              lessonId: msg.lessonId, token: msg.downloadToken, code,
+              joinedAt: lessonGrantRef.current?.joinedAt ?? Date.now(),
+            }
+            lessonGrantRef.current = grant
+            setLessonGrant(grant)
+            saveLessonGrant(grant)
+          }
+          if (Array.isArray(msg.captions)) setSubtitles((msg.captions as Caption[]).slice(-MAX_SUBTITLES))
           if (LANGS.includes(msg.language as Lang)) {
             lessonLangRef.current = msg.language as Lang
             setLessonLang(msg.language as Lang)
@@ -266,8 +284,18 @@ export default function StudentPage() {
         } else if (msg.type === 'transcript') {
           const text = String(msg.text ?? '')
           const lang = LANGS.includes(msg.lang as Lang) ? (msg.lang as Lang) : lessonLangRef.current
-          setSubtitles(prev => [...prev, { text, lang }].slice(-MAX_SUBTITLES))
+          const id = typeof msg.id === 'string' ? msg.id : makeId()
+          const version = typeof msg.version === 'number' ? msg.version : 1
+          const seq = typeof msg.seq === 'number' ? msg.seq : 0
+          setSubtitles(prev => prev.some(line => line.id === id)
+            ? prev
+            : [...prev, { id, version, seq, text, lang }].slice(-MAX_SUBTITLES))
           if (!atBottomRef.current && getDisplaySettings().captionMode === 'feed') setUnseenCaptions(n => n + 1)
+
+        } else if (msg.type === 'caption_updated') {
+          const caption = msg.caption as Caption
+          setSubtitles(prev => prev.map(line =>
+            !line.note && line.id === caption.id && line.version < caption.version ? caption : line))
 
         } else if (msg.type === 'lesson_language') {
           // Teacher switched language mid-lesson (common in RU/KZ classes): mark it in the feed
@@ -275,7 +303,8 @@ export default function StudentPage() {
           const lang = msg.language as Lang
           lessonLangRef.current = lang
           setLessonLang(lang)
-          setSubtitles(prev => [...prev, { text: '', lang, note: true }].slice(-MAX_SUBTITLES))
+          const note: CaptionLine = { id: makeId(), text: '', lang, note: true }
+          setSubtitles(prev => [...prev, note].slice(-MAX_SUBTITLES))
 
         } else if (msg.type === 'room_closed') {
           lessonEndedRef.current = true
@@ -351,6 +380,8 @@ export default function StudentPage() {
     setErrorField(null)
     setStateSynced('connecting')
     setSubtitles([])
+    lessonGrantRef.current = null
+    setLessonGrant(null)
     resetLessonUi()
     lessonEndedRef.current = false
     userDisconnectedRef.current = false
@@ -560,6 +591,7 @@ export default function StudentPage() {
               >
                 {t.connect}
               </button>
+              <LessonDownloads lang={studentLang} />
             </form>
           )}
         </main>
@@ -643,6 +675,11 @@ export default function StudentPage() {
 
       <main id="main" className="flex-1 flex flex-col">
         <h1 className="sr-only">{t.lesson} {connectedCode}</h1>
+        {lessonEnded && lessonGrant && (
+          <div className="px-5 pt-6 text-center">
+            <LessonDownloads lang={studentLang} grant={lessonGrant} />
+          </div>
+        )}
 
         <div role="status">
           {teacherReconnecting && !lessonEnded ? (
@@ -668,13 +705,13 @@ export default function StudentPage() {
             lang={lessonLang}
             className={display.captionMode === 'last' ? 'min-h-[40vh] flex items-center' : 'space-y-6'}
           >
-            {shownSubtitles.map((line, i) => line.note ? (
-              <p key={i} lang={studentLang} className="it-muted text-center text-sm font-medium text-gray-600 dark:text-gray-300 py-1">
+            {shownSubtitles.map(line => line.note ? (
+              <p key={line.id} lang={studentLang} className="it-muted text-center text-sm font-medium text-gray-600 dark:text-gray-300 py-1">
                 — {t.lessonLangChanged.replace('{lang}', LANG_NAMES[line.lang])} —
               </p>
             ) : (
               <p
-                key={display.captionMode === 'last' ? captionLines.length : i}
+                key={line.id}
                 lang={line.lang}
                 className="it-caption font-medium text-gray-900 dark:text-white"
               >
