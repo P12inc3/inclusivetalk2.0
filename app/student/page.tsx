@@ -65,7 +65,11 @@ export default function StudentPage() {
     if (typeof window === 'undefined') return ''
     try { return localStorage.getItem(LS_NAME_KEY) ?? '' } catch { return '' }
   })
-  const [codeInput, setCodeInput] = useState('')
+  const [codeInput, setCodeInput] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    const codes = new URLSearchParams(window.location.search).getAll('code')
+    return codes.length === 1 && /^\d{6}$/.test(codes[0]) ? codes[0] : ''
+  })
   const [connectedCode, setConnectedCode] = useState('')
   const [connectedName, setConnectedName] = useState('')
   const [lessonLang, setLessonLang] = useState<Lang>('ru')

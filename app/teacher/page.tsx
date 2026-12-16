@@ -1,5 +1,7 @@
 'use client'
 
+import LessonInvite from './LessonInvite'
+
 import { useState, useRef, useEffect, useCallback } from 'react'
 import type { Caption, FeedbackItem, SignalType, StudentInfo } from '../types'
 import SiteHeader from '../components/SiteHeader'
@@ -1066,6 +1068,8 @@ export default function TeacherPage() {
               </button>
               <span role="status" className="sr-only">{copied ? 'Код скопирован' : ''}</span>
             </div>
+
+            {connected && !ending && <LessonInvite key={code} code={code} />}
 
             {state === 'active' && (
               <div className="flex flex-wrap items-center gap-3 pt-1">
