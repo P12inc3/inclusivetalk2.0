@@ -1,11 +1,13 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
+import dynamic from 'next/dynamic'
 import type { Caption, SignalType } from '../types'
 import ThemeToggle from '../components/ThemeToggle'
 import GestureMockModal from '../components/GestureMockModal'
 import DisplaySettingsDialog from '../components/DisplaySettingsDialog'
 import SiteHeader from '../components/SiteHeader'
+import Dialog from '../components/Dialog'
 import LessonDownloads, { saveLessonGrant, type LessonGrant } from '../components/LessonDownloads'
 import { useMounted } from '../useMounted'
 import { useWakeLock } from '../useWakeLock'
@@ -15,6 +17,9 @@ import {
   reconnectDelay, makeId, prefersReducedMotion, type Lang,
 } from '../constants'
 import { applyDisplaySettings, clearDisplaySettings, getDisplaySettings, useDisplaySettings } from '../displaySettings'
+import { captionSignLabels, selectedCaptionExcerpts, type CaptionExcerpt } from './captionSigns'
+
+const CaptionSignPlayer = dynamic(() => import('./CaptionSignPlayer'), { ssr: false })
 
 type StudentState = 'idle' | 'connecting' | 'active' | 'error'
 type LabelKey = keyof UILabels
@@ -100,6 +105,8 @@ export default function StudentPage() {
   const [questionSent, setQuestionSent] = useState(false)
 
   const [gestureOpen, setGestureOpen] = useState(false)
+  const [signExcerpts, setSignExcerpts] = useState<CaptionExcerpt[] | null>(null)
+  const [hasCaptionSelection, setHasCaptionSelection] = useState(false)
   const [gestureSent, setGestureSent] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [panelHeight, setPanelHeight] = useState(160)
@@ -116,6 +123,8 @@ export default function StudentPage() {
   // What each sent signal/question/gesture was, so the teacher's "Seen" can be shown in words
   const sentRef = useRef(new Map<string, string>())
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const captionLogRef = useRef<HTMLDivElement>(null)
+  const captionSelectionRef = useRef<CaptionExcerpt[]>([])
   const panelRef = useRef<HTMLElement>(null)
   const reconnectAttemptsRef = useRef(0)
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -125,6 +134,7 @@ export default function StudentPage() {
   const connectWsRef = useRef<((code: string, name: string) => void) | null>(null)
 
   const t = UI_LABELS[studentLang]
+  const signLabels = captionSignLabels[studentLang]
 
   // Keep the phone screen on while captions are coming in
   useWakeLock(state === 'active' && !lessonEnded)
@@ -172,10 +182,22 @@ export default function StudentPage() {
   // Auto-scroll only if the student is already at the bottom — never pull them away while re-reading
   const lastCaptionId = subtitles.at(-1)?.id
   useEffect(() => {
-    if (display.captionMode === 'feed' && atBottomRef.current) {
+    if (display.captionMode === 'feed' && atBottomRef.current && !hasCaptionSelection && !signExcerpts) {
       scrollPageToBottom()
     }
-  }, [lastCaptionId, display.captionMode])
+  }, [lastCaptionId, display.captionMode, hasCaptionSelection, signExcerpts])
+
+  useEffect(() => {
+    if (state !== 'active') return
+    const trackSelection = () => {
+      const log = captionLogRef.current
+      const excerpts = log ? selectedCaptionExcerpts(log, window.getSelection()) : []
+      captionSelectionRef.current = excerpts
+      setHasCaptionSelection(excerpts.length > 0)
+    }
+    document.addEventListener('selectionchange', trackSelection)
+    return () => document.removeEventListener('selectionchange', trackSelection)
+  }, [state])
 
   useEffect(() => {
     if (state !== 'active') return
@@ -221,6 +243,9 @@ export default function StudentPage() {
     setQuestionText('')
     setQuestionSent(false)
     setGestureOpen(false)
+    setSignExcerpts(null)
+    setHasCaptionSelection(false)
+    captionSelectionRef.current = []
     setGestureSent(false)
     setReconnecting(false)
     setTeacherReconnecting(false)
@@ -488,7 +513,7 @@ export default function StudentPage() {
   useEffect(() => {
     if (state !== 'active') return
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || settingsOpen || gestureOpen) return
+      if (e.ctrlKey || e.metaKey || e.altKey || settingsOpen || gestureOpen || signExcerpts) return
       const target = e.target as HTMLElement
       if (target.closest('input, textarea, [contenteditable="true"]')) return
       const index = Number(e.key) - 1
@@ -499,7 +524,7 @@ export default function StudentPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [state, settingsOpen, gestureOpen, sendSignal])
+  }, [state, settingsOpen, gestureOpen, signExcerpts, sendSignal])
 
   const settingsDialog = settingsOpen && (
     <DisplaySettingsDialog t={t} onClose={() => setSettingsOpen(false)} />
@@ -702,6 +727,7 @@ export default function StudentPage() {
             <p className="it-muted text-center text-gray-600 dark:text-gray-300 text-2xl mt-16">{t.waitingTeacher}</p>
           )}
           <div
+            ref={captionLogRef}
             role="log"
             aria-live="polite"
             aria-atomic={display.captionMode === 'last'}
@@ -714,13 +740,19 @@ export default function StudentPage() {
                 — {t.lessonLangChanged.replace('{lang}', LANG_NAMES[line.lang])} —
               </p>
             ) : (
-              <p
-                key={line.id}
-                lang={line.lang}
-                className="it-caption font-medium text-gray-900 dark:text-white"
-              >
-                {line.text}
-              </p>
+              <div key={line.id} className="min-w-0">
+                <p data-sign-caption lang={line.lang} className="it-caption font-medium text-gray-900 dark:text-white">
+                  {line.text}
+                </p>
+                <button
+                  type="button"
+                  lang={studentLang}
+                  onClick={() => setSignExcerpts([{ text: line.text, lang: line.lang }])}
+                  className="it-text it-border mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-400 px-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+                >
+                  <span aria-hidden="true">🤟</span>{signLabels.show}
+                </button>
+              </div>
             ))}
           </div>
           {lessonEnded && (
@@ -737,7 +769,20 @@ export default function StudentPage() {
         </div>
       </main>
 
-      {unseenCaptions > 0 && display.captionMode === 'feed' && (
+      {hasCaptionSelection && !signExcerpts && (
+        <button
+          type="button"
+          style={{ bottom: panelHeight + 12 }}
+          onPointerDown={event => event.preventDefault()}
+          onClick={() => {
+            if (captionSelectionRef.current.length) setSignExcerpts(captionSelectionRef.current)
+          }}
+          className="it-surface it-text it-border fixed left-1/2 z-40 flex min-h-11 w-max max-w-[calc(100%_-_2rem)] -translate-x-1/2 items-center gap-2 rounded-full border-2 border-blue-700 bg-white px-4 py-2 text-sm font-semibold text-blue-800 shadow-lg dark:border-blue-400 dark:bg-gray-900 dark:text-blue-200"
+        >
+          <span aria-hidden="true">🤟</span>{signLabels.showSelection}
+        </button>
+      )}
+      {!hasCaptionSelection && unseenCaptions > 0 && display.captionMode === 'feed' && (
         <button
           onClick={scrollToLatest}
           style={{ bottom: panelHeight + 12 }}
@@ -905,6 +950,11 @@ export default function StudentPage() {
 
       {gestureOpen && (
         <GestureMockModal t={t} onClose={() => setGestureOpen(false)} onSendGesture={sendGesture} />
+      )}
+      {signExcerpts && (
+        <Dialog title={signLabels.title} closeLabel={t.close} onClose={() => setSignExcerpts(null)}>
+          <CaptionSignPlayer excerpts={signExcerpts} uiLang={studentLang} />
+        </Dialog>
       )}
       {settingsDialog}
     </div>

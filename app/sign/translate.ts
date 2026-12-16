@@ -4,6 +4,7 @@
  * Word order follows the text (no grammatical reordering yet).
  */
 import type { SignLang } from './alphabets'
+import type { Lang } from '../constants'
 import { LEXICON, getSign } from './signs'
 
 export interface Token {
@@ -47,19 +48,22 @@ function stems(dict: Record<string, string>): Map<string, string | null> {
   return idx
 }
 
-function lookup(phrase: string, lang: SignLang, allowStem: boolean): string | undefined {
-  for (const dict of dictionaries(lang)) {
+function lookup(phrase: string, lang: SignLang, allowStem: boolean, sourceLang?: Lang): string | undefined {
+  const dicts = sourceLang ? [LEXICON.words[sourceLang]] : dictionaries(lang)
+  // Lesson playback uses only signs recorded for the student's chosen language.
+  const hasSign = (code: string) => sourceLang ? LEXICON.signs[lang][code] : getSign(lang, code)
+  for (const dict of dicts) {
     const code = dict[phrase]
-    if (code && getSign(lang, code)) return code
+    if (code && hasSign(code)) return code
   }
-  if (!allowStem || phrase.includes(' ') || lang === 'asl') return
-  for (const dict of dictionaries(lang)) {
+  if (!allowStem || phrase.includes(' ') || (sourceLang ? sourceLang !== 'ru' : lang === 'asl')) return
+  for (const dict of dicts) {
     const code = stems(dict).get(ruStem(phrase))
-    if (code && getSign(lang, code)) return code
+    if (code && hasSign(code)) return code
   }
 }
 
-export function translate(text: string, lang: SignLang): Token[] {
+export function translate(text: string, lang: SignLang, sourceLang?: Lang): Token[] {
   const tokens: Token[] = []
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     const isQuestion = /\?\s*$/.test(sentence)
@@ -70,7 +74,7 @@ export function translate(text: string, lang: SignLang): Token[] {
       let matched = false
       for (let n = Math.min(MAX_PHRASE, words.length - i); n >= 1; n--) {
         const phrase = words.slice(i, i + n).join(' ')
-        const code = lookup(phrase, lang, n === 1)
+        const code = lookup(phrase, lang, n === 1, sourceLang)
         if (code) {
           tokens.push({ text: original.slice(i, i + n).join(' '), kind: 'sign', code })
           i += n

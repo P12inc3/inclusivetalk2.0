@@ -24,6 +24,7 @@ export interface SignAvatarProps {
   onCursor?: (c: Cursor) => void
   onEnd?: () => void
   label: string
+  messages?: { loading: string; error: string }
 }
 
 export default function SignAvatar(props: SignAvatarProps) {
@@ -176,11 +177,13 @@ export default function SignAvatar(props: SignAvatarProps) {
         aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown 0"
         className="block w-full h-full touch-none cursor-grab active:cursor-grabbing rounded-2xl"
       >
-        3D-аватар недоступен: браузер не поддерживает WebGL.
+        {props.messages?.error ?? '3D-аватар недоступен: браузер не поддерживает WebGL.'}
       </canvas>
       {status !== 'ready' && (
         <p role="status" className="absolute inset-0 flex items-center justify-center text-center px-6 text-lg font-medium text-gray-800">
-          {status === 'loading' ? 'Загружаем аватар…' : 'Не удалось показать 3D-аватар. Обновите страницу или попробуйте другой браузер.'}
+          {status === 'loading'
+            ? props.messages?.loading ?? 'Загружаем аватар…'
+            : props.messages?.error ?? 'Не удалось показать 3D-аватар. Обновите страницу или попробуйте другой браузер.'}
         </p>
       )}
     </div>
