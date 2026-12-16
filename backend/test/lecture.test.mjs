@@ -75,7 +75,9 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
     const code = '123456'
     const teacher = await connect(t, backend.url, { role: 'teacher', code, language: 'ru' })
     teacher.register()
-    assert.equal((await teacher.next('registered')).aiAvailable, true)
+    const registered = await teacher.next('registered')
+    assert.equal(registered.aiAvailable, true)
+    assert.equal(registered.glossary, '')
     const student = await connect(t, backend.url, { role: 'student', code, name: 'Студент' })
     student.register()
     const { lessonId, downloadToken } = await student.next('joined')
@@ -112,6 +114,9 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
 
     teacher.send({ type: 'caption_ai', enabled: false })
     assert.equal((await teacher.next('caption_ai')).enabled, false)
+    const lessonGlossary = 'Python = пайтон\nфотосинтез = фото синтез\nжылу өткізгіштік = жылу откизгиштик'
+    teacher.send({ type: 'caption_glossary', glossary: lessonGlossary })
+    assert.equal((await teacher.next('caption_glossary')).glossary, lessonGlossary)
     teacher.send({ type: 'transcript', id: 'python', text: 'Бүгін пайтон үйренеміз.', lang: 'kk' })
     assert.equal((await student.next('transcript')).text, 'Бүгін пайтон үйренеміз.')
     await teacher.next('caption')
@@ -122,13 +127,13 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
     assert.equal((await student.next('caption_updated')).caption.text, glossaryHint.text)
     await teacher.next('caption')
 
-    teacher.send({ type: 'caption_glossary', glossary: 'NumPy = нампай\nPython = пайтон' })
-    assert.match((await teacher.next('caption_glossary')).glossary, /NumPy/)
-    teacher.send({ type: 'transcript', id: 'numpy', text: 'Тест: нампай, пайтон, пайтончик.', lang: 'ru' })
-    assert.equal((await student.next('transcript')).text, 'Тест: нампай, пайтон, пайтончик.')
+    teacher.send({
+      type: 'transcript', id: 'science', text: 'Термины: фото синтез, жылу откизгиштик, пайтончик.', lang: 'ru',
+    })
+    assert.equal((await student.next('transcript')).text, 'Термины: фото синтез, жылу откизгиштик, пайтончик.')
     await teacher.next('caption')
     const customHint = await teacher.next('caption_suggestion')
-    assert.equal(customHint.text, 'Тест: NumPy, Python, пайтончик.')
+    assert.equal(customHint.text, 'Термины: фотосинтез, жылу өткізгіштік, пайтончик.')
     teacher.send({ type: 'caption_edit', id: customHint.id, version: customHint.version, text: customHint.text })
     assert.equal((await student.next('caption_updated')).caption.text, customHint.text)
     await teacher.next('caption')
@@ -145,7 +150,7 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
     await teacher.next('lesson_ended')
     const file = await download()
     assert.match(file.headers.get('content-type'), /text\/plain; charset=utf-8/i)
-    const expected = 'Сегодня изучаем фтор и хлор.\n\nБүгін Python үйренеміз.\n\nТест: NumPy, Python, пайтончик.\n'
+    const expected = 'Сегодня изучаем фтор и хлор.\n\nБүгін Python үйренеміз.\n\nТермины: фотосинтез, жылу өткізгіштік, пайтончик.\n'
     assert.equal(await file.text(), expected)
     assert.equal((await download(backend.url, '', 'pdf')).status, 404)
     assert.equal((await download(backend.url, downloadToken, 'doc')).status, 400)

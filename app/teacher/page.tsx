@@ -983,11 +983,13 @@ export default function TeacherPage() {
           }}>
             <label htmlFor="lesson-glossary" className="block font-semibold">Термины и варианты распознавания</label>
             <p id="glossary-help" className="text-sm text-gray-700 dark:text-gray-200">
-              По одному термину на строку. Например, <code>Python = пайтон, питон</code>.
-              Словарь сохранится в этом браузере и будет предлагать правки к новым фразам.
+              Добавьте термины по теме урока. Слева напишите правильный вариант, справа через запятую укажите,
+              как его может записать распознавание речи. Один термин на строку.
+              Словарь сохранится в этом браузере. Чтобы очистить его, удалите все строки и сохраните.
             </p>
             <textarea id="lesson-glossary" data-autofocus aria-describedby="glossary-help"
               value={glossaryDraft} maxLength={MAX_GLOSSARY_LENGTH} rows={9} spellCheck={false}
+              placeholder={'фотосинтез = фото синтез\nтемпература = тимпература\nжылу өткізгіштік = жылу откизгиштик'}
               onChange={event => { setGlossaryDraft(event.target.value); setGlossaryState(null) }}
               disabled={glossaryState === 'saving'}
               className="w-full rounded-lg border border-gray-400 bg-white p-3 font-mono text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100"

@@ -1,22 +1,5 @@
 export const MAX_GLOSSARY_LENGTH = 2000
 
-const defaults = [
-  'Python = пайтон, питон, пайтонг',
-  'JavaScript = джаваскрипт, джава скрипт, жаваскрипт',
-  'TypeScript = тайпскрипт, тайп скрипт',
-  'GitHub = гитхаб, гит хаб',
-  'Git = гит',
-  'HTML = эйч ти эм эл, аш тэ эм эль',
-  'CSS = си эс эс, цсс',
-  'SQL = эскуэль, эс кью эл, сиквел',
-  'React = реакт, риакт',
-  'Next.js = некст джей эс, некст джи эс',
-  'Node.js = нод джей эс, нод джи эс, нода джей эс',
-  'FastAPI = фаст апи, фаст эй пи ай',
-  'API = эй пи ай, апи',
-  'JSON = джейсон, джей сон',
-].join('\n')
-
 export interface CaptionGlossary {
   source: string
   terms: string[]
@@ -37,7 +20,7 @@ export function parseCaptionGlossary(value: unknown): CaptionGlossary | null {
   for (const line of source.split(/\r?\n/).map(line => line.trim()).filter(Boolean)) {
     const [word, aliases = '', extra] = line.split('=')
     const term = word.trim()
-    if (extra !== undefined || !/^[\w.+# /-]{1,60}$/.test(term) || !/[a-z]/i.test(term)) return null
+    if (extra !== undefined || !/^[\p{L}\p{M}\p{N}_.+# /-]{1,60}$/u.test(term) || !/\p{L}/u.test(term)) return null
     terms.push(term)
 
     for (const value of [term, ...aliases.split(',')]) {
@@ -60,7 +43,7 @@ export function parseCaptionGlossary(value: unknown): CaptionGlossary | null {
   return { source, terms, spellings, matcher }
 }
 
-export const defaultCaptionGlossary = parseCaptionGlossary(defaults)!
+export const defaultCaptionGlossary = parseCaptionGlossary('')!
 
 export function glossarySuggestion(glossary: CaptionGlossary, text: string): string | undefined {
   if (!glossary.matcher) return
