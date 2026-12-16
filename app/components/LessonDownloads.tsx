@@ -18,38 +18,41 @@ const formats = [
 type LectureFormat = typeof formats[number]['id']
 
 function readGrants(): LessonGrant[] {
-  try {
-    const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    if (!Array.isArray(stored)) return []
-    return stored.filter(grant => grant && typeof grant.lessonId === 'string'
-      && typeof grant.token === 'string' && typeof grant.code === 'string'
-      && typeof grant.joinedAt === 'number' && grant.joinedAt > Date.now() - MAX_AGE)
-  } catch {
-    return []
-  }
+  const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+  if (!Array.isArray(stored)) return []
+  return stored.filter(grant => grant && typeof grant.lessonId === 'string'
+    && typeof grant.token === 'string' && typeof grant.code === 'string'
+    && typeof grant.joinedAt === 'number' && grant.joinedAt > Date.now() - MAX_AGE)
+}
+
+function readAvailableGrants(): LessonGrant[] {
+  try { return readGrants() } catch { return [] }
 }
 
 export function saveLessonGrant(grant: LessonGrant): void {
   try {
-    const grants = readGrants().filter(item => item.lessonId !== grant.lessonId)
+    const grants = readAvailableGrants().filter(item => item.lessonId !== grant.lessonId)
     localStorage.setItem(STORAGE_KEY, JSON.stringify([grant, ...grants]))
   } catch { /* The current tab can still download with its in-memory grant. */ }
 }
 
 const labels = {
   ru: {
+    remove: 'Убрать из списка', removeFailed: 'Не удалось обновить список лекций.',
     title: 'Лекции в этом браузере', download: 'Скачать лекцию', loading: 'Скачиваем…',
     pending: 'Лекцию можно скачать после завершения урока.',
     unavailable: 'Срок доступа к этой лекции истёк или она недоступна.',
     retry: 'Не удалось скачать. Проверьте связь и попробуйте снова.',
   },
   kk: {
+    remove: 'Тізімнен алып тастау', removeFailed: 'Дәрістер тізімін жаңарту мүмкін болмады.',
     title: 'Осы браузердегі дәрістер', download: 'Дәрісті жүктеп алу', loading: 'Жүктелуде…',
     pending: 'Дәрісті сабақ аяқталған соң жүктеп алуға болады.',
     unavailable: 'Бұл дәрістің қолжетімділік мерзімі аяқталды немесе дәріс қолжетімсіз.',
     retry: 'Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайта көріңіз.',
   },
   en: {
+    remove: 'Remove from list', removeFailed: 'Could not update the lecture list.',
     title: 'Lectures in this browser', download: 'Download lecture', loading: 'Downloading…',
     pending: 'The lecture is available to download after the lesson ends.',
     unavailable: 'This lecture has expired or is no longer available.',
@@ -118,15 +121,37 @@ function DownloadLecture({ grant, lang, showDate }: { grant: LessonGrant; lang: 
 }
 
 export default function LessonDownloads({ lang, grant }: { lang: Lang; grant?: LessonGrant }) {
-  const [grants] = useState(() => grant ? [] : readGrants())
+  const [grants, setGrants] = useState(() => grant ? [] : readAvailableGrants())
+  const [removeFailed, setRemoveFailed] = useState(false)
+
+  function removeLecture(lessonId: string) {
+    try {
+      const remaining = readGrants().filter(item => item.lessonId !== lessonId)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining))
+      setGrants(remaining)
+      setRemoveFailed(false)
+    } catch {
+      setRemoveFailed(true)
+    }
+  }
   if (grant) return <DownloadLecture key={grant.lessonId} grant={grant} lang={lang} showDate={false} />
   if (!grants.length) return null
   return (
     <section className="w-full space-y-4 text-left" aria-label={labels[lang].title}>
       <h2 className="it-text font-semibold text-gray-900 dark:text-gray-100">{labels[lang].title}</h2>
       <ul className="space-y-4">
-        {grants.map(item => <li key={item.lessonId}><DownloadLecture grant={item} lang={lang} showDate /></li>)}
+        {grants.map(item => (
+          <li key={item.lessonId}>
+            <DownloadLecture grant={item} lang={lang} showDate />
+            <button type="button" onClick={() => removeLecture(item.lessonId)}
+              aria-label={labels[lang].remove + ' · ' + item.code}
+              className="it-text min-h-11 rounded-lg px-3 text-sm font-medium underline">
+              {labels[lang].remove}
+            </button>
+          </li>
+        ))}
       </ul>
+      {removeFailed && <p role="alert">{labels[lang].removeFailed}</p>}
     </section>
   )
 }
