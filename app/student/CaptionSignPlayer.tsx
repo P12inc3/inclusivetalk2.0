@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import SignAvatar from '../components/SignAvatar'
 import type { Lang } from '../constants'
 import { letterMap, type SignLang } from '../sign/alphabets'
-import type { Body } from '../sign/skinnedAvatar'
+import { AVATARS, type AvatarId, type Body } from '../sign/skinnedAvatar'
 import { buildTimeline } from '../sign/timeline'
 import { translate } from '../sign/translate'
 import { captionSignLabels, type CaptionExcerpt } from './captionSigns'
@@ -12,6 +12,8 @@ import { captionSignLabels, type CaptionExcerpt } from './captionSigns'
 const LANGUAGES = ['ksl', 'rsl', 'asl'] as const
 const FROM_CAPTION: Record<Lang, SignLang> = { kk: 'ksl', ru: 'rsl', en: 'asl' }
 const LANGUAGE_KEY = 'inclusivetalk_student_sign_language'
+const AVATAR_KEY = 'inclusivetalk_student_sign_avatar'
+const AVATAR_IDS = Object.keys(AVATARS) as AvatarId[]
 const MAX_EXCERPT_LENGTH = 3000
 const buttonStyle = 'it-text it-border min-h-11 rounded-lg border border-gray-400 px-3 font-medium disabled:opacity-50'
 
@@ -20,6 +22,12 @@ export default function CaptionSignPlayer({ excerpts, uiLang }: {
   uiLang: Lang
 }) {
   const t = captionSignLabels[uiLang]
+  const [avatar, setAvatar] = useState<AvatarId>(() => {
+    try {
+      const saved = localStorage.getItem(AVATAR_KEY)
+      return AVATAR_IDS.find(id => id === saved) ?? 'aigerim'
+    } catch { return 'aigerim' }
+  })
   const [signLang, setSignLang] = useState<SignLang>(() => {
     try {
       const saved = localStorage.getItem(LANGUAGE_KEY)
@@ -90,9 +98,26 @@ export default function CaptionSignPlayer({ excerpts, uiLang }: {
         <p role="status" className="it-text text-sm font-medium">{tooLong ? t.tooLong : t.unavailable}</p>
       ) : (
         <>
+          <label className="it-text flex flex-wrap items-center justify-between gap-2 font-medium">
+            {t.avatar}
+            <select
+              value={avatar}
+              className={`${buttonStyle} it-surface bg-white dark:bg-gray-900`}
+              onChange={event => {
+                const id = AVATAR_IDS.find(item => item === event.target.value)
+                if (!id || id === avatar) return
+                setBody(null)
+                setAvatar(id)
+                try { localStorage.setItem(AVATAR_KEY, id) } catch { /* Browser storage may be unavailable. */ }
+                replay()
+              }}
+            >
+              {AVATAR_IDS.map(id => <option key={id} value={id}>{AVATARS[id].label}</option>)}
+            </select>
+          </label>
           <div className="h-[clamp(230px,42dvh,360px)] rounded-xl bg-slate-200">
             <SignAvatar
-              avatar="aigerim"
+              avatar={avatar}
               timeline={timeline}
               playing={playing}
               speed={slow ? 0.65 : 1}
@@ -101,7 +126,7 @@ export default function CaptionSignPlayer({ excerpts, uiLang }: {
               restartKey={restartKey}
               onReady={setBody}
               onEnd={() => { setPlaying(false); setFinished(true) }}
-              label={`${t.title} · ${t.languages[signLang]}`}
+              label={`${t.title} · ${AVATARS[avatar].label} · ${t.languages[signLang]}`}
               messages={t}
             />
           </div>
