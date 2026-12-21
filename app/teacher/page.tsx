@@ -1,6 +1,8 @@
 'use client'
 
 import LessonInvite from './LessonInvite'
+import { teacherLabels } from './teacherLabels'
+import { useInterfaceLanguage } from '../interfaceLanguage'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import type { Caption, FeedbackItem, SignalType, StudentInfo } from '../types'
@@ -20,8 +22,8 @@ const SPEECH_LOCALE: Record<Lang, string> = {
 }
 
 const SIGNAL_CONFIG = Object.fromEntries(
-  SIGNALS.map(s => [s.type, { icon: s.icon, bg: s.bg, label: SIGNAL_LABELS.ru[s.type] }]),
-) as Record<SignalType, { icon: string; bg: string; label: string }>
+  SIGNALS.map(s => [s.type, { icon: s.icon, bg: s.bg }]),
+) as Record<SignalType, { icon: string; bg: string }>
 
 // -700 shades keep the white initial readable (WCAG AA)
 const AVATAR_COLORS = [
@@ -32,11 +34,12 @@ const LS_SOUND_KEY = 'inclusivetalk_teacher_sound'
 const LS_GLOSSARY_KEY = 'inclusivetalk_teacher_glossary'
 
 // Speech errors that mean "the microphone can't be used" — shown to the teacher in plain words
-const MIC_ERRORS: Record<string, string> = {
-  'not-allowed': 'Браузер не дал доступ к микрофону. Нажмите на значок замка в адресной строке, разрешите микрофон и включите его снова.',
-  'service-not-allowed': 'Браузер не дал доступ к распознаванию речи. Разрешите микрофон для этого сайта и включите его снова.',
-  'audio-capture': 'Микрофон не найден. Подключите микрофон и включите его снова.',
-}
+const MIC_ERRORS = {
+  'not-allowed': 'denied',
+  'service-not-allowed': 'speechDenied',
+  'audio-capture': 'noMic',
+} as const
+type MicError = typeof MIC_ERRORS[keyof typeof MIC_ERRORS]
 const TOAST_MS = 8_000
 const MAX_CAPTION_LENGTH = 3000
 const MAX_GLOSSARY_LENGTH = 2000
@@ -70,21 +73,24 @@ function playBeep(): void {
   } catch { /* audio unavailable */ }
 }
 
-function formatTime(timestamp: number): string {
-  const diffSec = Math.floor((Date.now() - timestamp) / 1000)
-  if (diffSec < 60) return 'сейчас'
-  if (diffSec < 3600) return `${Math.floor(diffSec / 60)} мин назад`
-  return `${Math.floor(diffSec / 3600)} ч назад`
+function formatTime(timestamp: number, lang: Lang): string {
+  const seconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000))
+  const relative = new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' })
+  if (seconds < 60) return relative.format(0, 'second')
+  if (seconds < 3600) return relative.format(-Math.floor(seconds / 60), 'minute')
+  return relative.format(-Math.floor(seconds / 3600), 'hour')
 }
 
 function generateCode(): string {
   return Math.floor(100000 + Math.random() * 900000).toString()
 }
 
-function feedbackText(item: FeedbackItem): string {
-  if (item.kind === 'question') return `${item.studentName}: «${item.questionText}»`
-  if (item.kind === 'gesture') return `${item.studentName}: жест «${item.gestureLetter}»`
-  return `${item.studentName}: ${SIGNAL_CONFIG[item.signalType!].label}`
+function feedbackText(item: FeedbackItem, lang: Lang): string {
+  const t = teacherLabels[lang]
+  const name = item.studentName || t.studentFallback
+  if (item.kind === 'question') return `${name}: «${item.questionText}»`
+  if (item.kind === 'gesture') return `${name}: ${t.gesture} «${item.gestureLetter}»`
+  return `${name}: ${SIGNAL_LABELS[lang][item.signalType!]}`
 }
 
 function FeedbackIcon({ item }: { item: FeedbackItem }) {
@@ -145,14 +151,17 @@ function endLeftoverLesson(lesson: SavedLesson): void {
 }
 
 export default function TeacherPage() {
+  const uiLang = useInterfaceLanguage()
+  const t = teacherLabels[uiLang]
   const [state, setState] = useState<LessonState>('idle')
-  const [language, setLanguage] = useState<Lang>('ru')
+  const [chosenLanguage, setLanguage] = useState<Lang | null>(null)
+  const language = chosenLanguage ?? uiLang
   const [code, setCode] = useState('')
   // Each phrase keeps its language, so screen readers read mixed RU/KZ lessons correctly
   const [transcript, setTranscript] = useState<Caption[]>([])
   const [editing, setEditing] = useState<Caption | null>(null)
   const [editText, setEditText] = useState('')
-  const [editError, setEditError] = useState('')
+  const [editError, setEditError] = useState<'captionConflict' | 'editDisconnected' | ''>('')
   const [editSaving, setEditSaving] = useState(false)
   const [suggestions, setSuggestions] = useState<Record<string, CaptionSuggestion>>({})
   const [aiAvailable, setAiAvailable] = useState(false)
@@ -166,7 +175,7 @@ export default function TeacherPage() {
   const [connected, setConnected] = useState(false)
   const [reconnecting, setReconnecting] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [errorMsg, setErrorMsg] = useState('')
+  const [errorMsg, setErrorMsg] = useState<'serverError' | 'connectionLost' | 'unsupported' | ''>('')
 
   const [signals, setSignals] = useState<FeedbackItem[]>([])
   const [toast, setToast] = useState<FeedbackItem | null>(null)
@@ -179,7 +188,7 @@ export default function TeacherPage() {
   })
 
   const [micOn, setMicOn] = useState(true)
-  const [micError, setMicError] = useState('')
+  const [micError, setMicError] = useState<MicError | ''>('')
   const [confirmEndOpen, setConfirmEndOpen] = useState(false)
   // Read on the client only; rendered after hydration (see `mounted`)
   const mounted = useMounted()
@@ -383,7 +392,7 @@ export default function TeacherPage() {
             }
 
             recognition.onerror = (evt: SpeechRecognitionErrorEvent) => {
-              const micProblem = MIC_ERRORS[evt.error]
+              const micProblem = MIC_ERRORS[evt.error as keyof typeof MIC_ERRORS]
               if (micProblem) {
                 // Don't pretend the mic works: switch it off and tell the teacher why
                 micOnRef.current = false
@@ -430,7 +439,7 @@ export default function TeacherPage() {
             pendingEdit.current = null
             setEditSaving(false)
             if (msg.type === 'caption_conflict') {
-              setEditError('Фраза уже изменилась. Проверьте текст и повторите сохранение.')
+              setEditError('captionConflict')
               if (caption) setEditing(caption)
             } else {
               setEditing(null)
@@ -464,7 +473,7 @@ export default function TeacherPage() {
           if (msg.code === 'room_taken' || msg.code === 'lesson_expired') clearSavedLesson()
           stopAll()
           setState('error')
-          setErrorMsg(String(msg.message ?? 'Ошибка сервера'))
+          setErrorMsg('serverError')
 
         } else if (msg.type === 'student_joined') {
           const name = String(msg.name ?? '')
@@ -485,7 +494,7 @@ export default function TeacherPage() {
             id: String(msg.signalId || msg.feedbackId || '') || makeId(),
             timestamp: typeof msg.timestamp === 'number' ? msg.timestamp : Date.now(),
             studentId: String(msg.studentId ?? ''),
-            studentName: String(msg.name ?? 'Студент'),
+            studentName: String(msg.name ?? ''),
           }
           let item: FeedbackItem
           if (msg.type === 'signal') {
@@ -525,7 +534,7 @@ export default function TeacherPage() {
       if (pendingEdit.current) {
         pendingEdit.current = null
         setEditSaving(false)
-        setEditError('Связь прервалась. Проверьте текст после переподключения.')
+        setEditError('editDisconnected')
       }
 
       if (!isLiveRef.current) return    // user stopped the lesson
@@ -535,7 +544,7 @@ export default function TeacherPage() {
       if (reconnectAttemptsRef.current > MAX_RECONNECT_ATTEMPTS) {
         stopAll()
         setState('error')
-        setErrorMsg('Связь с сервером потеряна. Проверьте интернет и начните урок снова.')
+        setErrorMsg('connectionLost')
         return
       }
 
@@ -559,7 +568,7 @@ export default function TeacherPage() {
     const SpeechAPI = window.SpeechRecognition ?? window.webkitSpeechRecognition
     if (!SpeechAPI) {
       setState('error')
-      setErrorMsg('Этот браузер не умеет распознавать речь. Откройте сайт в Chrome или Edge.')
+      setErrorMsg('unsupported')
       return
     }
 
@@ -756,41 +765,41 @@ export default function TeacherPage() {
         <SiteHeader />
         <main id="main" className="flex-1 flex items-center justify-center px-4">
           <div className="text-center space-y-6">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Преподаватель</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t.teacher}</h1>
             {mounted && savedLesson && state === 'idle' && (
               <section
                 aria-labelledby="resume-title"
                 className="text-left max-w-md mx-auto rounded-2xl border-2 border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950/40 p-5 space-y-3"
               >
                 <h2 id="resume-title" className="text-lg font-semibold text-gray-900 dark:text-white">
-                  Урок {savedLesson.code} не был завершён
+                  {t.previousLesson.replace('{code}', savedLesson.code)}
                 </h2>
                 <p className="text-base text-gray-700 dark:text-gray-200">
                   {savedLesson.roomAlive
-                    ? 'Продолжите его с тем же кодом — студенты подключатся снова сами.'
-                    : `Продолжите его с тем же кодом — студентам нужно будет снова ввести код ${savedLesson.code}.`}
+                    ? t.resumeAuto
+                    : t.resumeManual.replace('{code}', savedLesson.code)}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     onClick={resumeLesson}
                     className="flex-1 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold transition-colors"
                   >
-                    Продолжить урок {savedLesson.code}
+                    {t.resumeLesson} {savedLesson.code}
                   </button>
                   <button
                     onClick={discardSavedLesson}
                     className="flex-1 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white font-semibold hover:bg-white dark:hover:bg-gray-800 transition-colors"
                   >
-                    Завершить его
+                    {t.endPrevious}
                   </button>
                 </div>
               </section>
             )}
             {state === 'stopped' && (
-              <p role="status" className="text-base text-gray-700 dark:text-gray-200">Урок завершён. Можно начать новый.</p>
+              <p role="status" className="text-base text-gray-700 dark:text-gray-200">{t.ended}</p>
             )}
             <div role="group" aria-labelledby="lesson-lang-label" className="space-y-2">
-              <p id="lesson-lang-label" className="text-base font-medium text-gray-700 dark:text-gray-200">Язык урока</p>
+              <p id="lesson-lang-label" className="text-base font-medium text-gray-700 dark:text-gray-200">{t.lessonLanguage}</p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center">
                 {LANGS.map(lang => (
                   <button
@@ -814,14 +823,14 @@ export default function TeacherPage() {
                 onClick={startLesson}
                 className="block mx-auto px-8 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white text-base font-semibold rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               >
-                Начать новый урок
+                {t.startNew}
               </button>
             ) : (
               <button
                 onClick={startLesson}
                 className="block mx-auto px-10 py-4 bg-blue-700 hover:bg-blue-800 text-white text-lg font-semibold rounded-2xl transition-colors"
               >
-                Начать урок
+                {t.start}
               </button>
             )}
           </div>
@@ -837,13 +846,13 @@ export default function TeacherPage() {
         <SiteHeader />
         <main id="main" className="flex-1 flex items-center justify-center px-4">
           <div className="text-center space-y-4 max-w-sm">
-            <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Не получилось начать урок</h1>
-            <p role="alert" className="text-lg text-gray-700 dark:text-gray-200">{errorMsg}</p>
+            <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">{t.startFailed}</h1>
+            <p role="alert" className="text-lg text-gray-700 dark:text-gray-200">{errorMsg && t[errorMsg]}</p>
             <button
               onClick={retry}
               className="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
             >
-              Попробовать снова
+              {t.tryAgain}
             </button>
           </div>
         </main>
@@ -855,7 +864,7 @@ export default function TeacherPage() {
 
   const studentListContent = students.length === 0 ? (
     <p className="text-center text-gray-600 dark:text-gray-300 text-sm py-6 px-4">
-      Пока никого. Покажите студентам код урока.
+      {t.noStudents}
     </p>
   ) : (
     <ul>
@@ -866,7 +875,7 @@ export default function TeacherPage() {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{student.name}</p>
-            <p className="text-xs text-gray-600 dark:text-gray-300">вход: {formatTime(student.joinedAt)}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-300">{t.joinedAt}: {formatTime(student.joinedAt, uiLang)}</p>
           </div>
         </li>
       ))}
@@ -874,7 +883,7 @@ export default function TeacherPage() {
   )
 
   const signalListContent = signals.length === 0 ? (
-    <p className="text-center text-gray-600 dark:text-gray-300 text-sm py-8 px-4">Сигналов пока нет</p>
+    <p className="text-center text-gray-600 dark:text-gray-300 text-sm py-8 px-4">{t.noSignals}</p>
   ) : (
     <ul>
       {signals.map(item => (
@@ -883,25 +892,25 @@ export default function TeacherPage() {
           <div className="min-w-0 flex-1">
             {item.kind === 'question' ? (
               <>
-                <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{item.studentName} спрашивает:</p>
+                <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{item.studentName || t.studentFallback} {t.asks}:</p>
                 <p className="text-sm text-gray-900 dark:text-gray-100 leading-relaxed break-words whitespace-pre-wrap">«{item.questionText}»</p>
               </>
             ) : (
-              <p className="text-sm font-medium text-gray-900 dark:text-gray-100 break-words">{feedbackText(item)}</p>
+              <p className="text-sm font-medium text-gray-900 dark:text-gray-100 break-words">{feedbackText(item, uiLang)}</p>
             )}
             <div className="flex items-center justify-between gap-2 mt-1">
-              <p className="text-xs text-gray-600 dark:text-gray-300">{formatTime(item.timestamp)}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-300">{formatTime(item.timestamp, uiLang)}</p>
               {item.acknowledged ? (
                 <span className="text-xs font-medium text-green-800 dark:text-green-300">
-                  <span aria-hidden="true">✓ </span>Принято
+                  <span aria-hidden="true">✓ </span>{t.ack}
                 </span>
               ) : (
                 <button
                   onClick={() => acknowledge(item)}
-                  aria-label={`Принято: ${feedbackText(item)}`}
+                  aria-label={`${t.ack}: ${feedbackText(item, uiLang)}`}
                   className="px-3 py-1.5 rounded-lg text-xs font-semibold border-2 border-gray-300 text-gray-800 hover:border-green-700 hover:text-green-800 dark:border-gray-600 dark:text-gray-100 dark:hover:border-green-400 transition-colors"
                 >
-                  Принято
+                  {t.ack}
                 </button>
               )}
             </div>
@@ -915,14 +924,14 @@ export default function TeacherPage() {
   // "New" = not yet acknowledged by the teacher
   const unreadCount = signals.filter(s => !s.acknowledged).length
   const statusText = ending
-    ? 'Сохраняем лекцию…'
+    ? t.savingLecture
     : connected
-    ? 'Подключено'
+    ? t.connected
     : state === 'connecting'
-    ? 'Подключение…'
+    ? t.connecting
     : reconnecting
-    ? 'Восстанавливаем связь…'
-    : 'Нет связи'
+    ? t.reconnecting
+    : t.disconnected
   const suggestion = editing ? currentSuggestion(editing, suggestions, aiEnabled) : undefined
 
   const sheetClass = 'md:hidden fixed bottom-20 left-0 right-0 z-30 bg-white dark:bg-gray-900 rounded-t-2xl border-t border-gray-300 dark:border-gray-700 shadow-2xl max-h-72 flex flex-col'
@@ -934,12 +943,12 @@ export default function TeacherPage() {
         <button
           onClick={toggleSound}
           aria-pressed={soundOn}
-          title={soundOn ? 'Звук уведомлений включён' : 'Звук уведомлений выключен'}
+          title={soundOn ? t.soundOn : t.soundOff}
           className="h-9 px-3 flex items-center gap-1.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors"
         >
           <span aria-hidden="true">{soundOn ? '🔔' : '🔕'}</span>
-          <span className="hidden sm:inline">Звук</span>
-          <span className="sr-only sm:hidden">Звук уведомлений</span>
+          <span className="hidden sm:inline">{t.sound}</span>
+          <span className="sr-only sm:hidden">{t.notificationSound}</span>
         </button>
         <button
           onClick={() => setConfirmEndOpen(true)}
@@ -947,14 +956,14 @@ export default function TeacherPage() {
           aria-haspopup="dialog"
           className="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-lg transition-colors"
         >
-          Завершить урок
+          {t.end}
         </button>
       </SiteHeader>
 
       {confirmEndOpen && (
-        <Dialog title="Завершить урок для всех?" closeLabel="Закрыть" onClose={() => setConfirmEndOpen(false)}>
+        <Dialog title={t.confirmEnd} closeLabel={t.close} onClose={() => setConfirmEndOpen(false)}>
           <p className="text-base text-gray-700 dark:text-gray-200 mb-5">
-            Студенты увидят «Урок завершён», субтитры перестанут приходить. Код {code} больше не будет работать.
+            {t.endNotice.replace('{code}', code)}
           </p>
           <div className="flex flex-col-reverse sm:flex-row gap-2">
             <button
@@ -962,34 +971,32 @@ export default function TeacherPage() {
               onClick={() => setConfirmEndOpen(false)}
               className="flex-1 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
-              Продолжить урок
+              {t.resumeLesson}
             </button>
             <button
               onClick={stopLesson}
               className="flex-1 py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-semibold transition-colors"
             >
-              Завершить урок
+              {t.end}
             </button>
           </div>
         </Dialog>
       )}
       {glossaryDraft !== null && (
-        <Dialog title="Словарь терминов" closeLabel="Закрыть" onClose={() => setGlossaryDraft(null)}>
+        <Dialog title={t.glossary} closeLabel={t.close} onClose={() => setGlossaryDraft(null)}>
           <form className="space-y-4" onSubmit={event => {
             event.preventDefault()
             if (wsRef.current?.readyState !== WebSocket.OPEN) return
             setGlossaryState('saving')
             wsRef.current.send(JSON.stringify({ type: 'caption_glossary', glossary: glossaryDraft }))
           }}>
-            <label htmlFor="lesson-glossary" className="block font-semibold">Термины и варианты распознавания</label>
+            <label htmlFor="lesson-glossary" className="block font-semibold">{t.glossaryLabel}</label>
             <p id="glossary-help" className="text-sm text-gray-700 dark:text-gray-200">
-              Добавьте термины по теме урока. Слева напишите правильный вариант, справа через запятую укажите,
-              как его может записать распознавание речи. Один термин на строку.
-              Словарь сохранится в этом браузере. Чтобы очистить его, удалите все строки и сохраните.
+              {t.glossaryHelp}
             </p>
             <textarea id="lesson-glossary" data-autofocus aria-describedby="glossary-help"
               value={glossaryDraft} maxLength={MAX_GLOSSARY_LENGTH} rows={9} spellCheck={false}
-              placeholder={'фотосинтез = фото синтез\nтемпература = тимпература\nжылу өткізгіштік = жылу откизгиштик'}
+              placeholder={t.glossaryExample}
               onChange={event => { setGlossaryDraft(event.target.value); setGlossaryState(null) }}
               disabled={glossaryState === 'saving'}
               className="w-full rounded-lg border border-gray-400 bg-white p-3 font-mono text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100"
@@ -997,21 +1004,21 @@ export default function TeacherPage() {
             {(glossaryState === 'invalid' || glossaryState === 'disconnected') && (
               <p role="alert" className="text-sm text-red-800 dark:text-red-200">
                 {glossaryState === 'invalid'
-                  ? 'Проверьте формат строк. У каждого варианта распознавания должен быть один термин.'
-                  : 'Связь прервалась. Повторите сохранение после переподключения.'}
+                  ? t.glossaryInvalid
+                  : t.glossaryRetry}
               </p>
             )}
             <button type="submit" disabled={!connected || ending || glossaryState === 'saving'}
               className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
-              {glossaryState === 'saving' ? 'Сохраняем…' : 'Сохранить словарь'}
+              {glossaryState === 'saving' ? t.saving : t.saveGlossary}
             </button>
           </form>
         </Dialog>
       )}
       {editing && (
-        <Dialog title="Исправить фразу" closeLabel="Закрыть" onClose={() => setEditing(null)}>
+        <Dialog title={t.editCaption} closeLabel={t.close} onClose={() => setEditing(null)}>
           <form className="space-y-4" onSubmit={event => { event.preventDefault(); saveCaption(editText) }}>
-            <label htmlFor="caption-edit-text" className="block font-semibold">Текст субтитров</label>
+            <label htmlFor="caption-edit-text" className="block font-semibold">{t.captionText}</label>
             <textarea
               id="caption-edit-text"
               data-autofocus
@@ -1024,36 +1031,36 @@ export default function TeacherPage() {
             />
             {suggestion && (
               <div className="space-y-2 rounded-lg bg-blue-50 p-3 text-gray-900 dark:bg-blue-950 dark:text-gray-100">
-                <p className="font-semibold">{suggestion.source === 'glossary' ? 'Подсказка словаря' : 'Подсказка ИИ'}</p>
+                <p className="font-semibold">{suggestion.source === 'glossary' ? t.glossaryHint : t.aiHint}</p>
                 <p lang={editing.lang}>{suggestion.text}</p>
                 <button type="button" disabled={!connected || editSaving} onClick={() => saveCaption(suggestion.text)}
                   className="underline underline-offset-4 disabled:opacity-50">
-                  Принять подсказку
+                  {t.acceptHint}
                 </button>
                 <button type="button" onClick={() => setSuggestions(previous => {
                   const next = { ...previous }
                   delete next[editing.id]
                   return next
                 })} className="ml-4 underline underline-offset-4">
-                  Отклонить
+                  {t.dismissHint}
                 </button>
               </div>
             )}
-            {editError && <p role="alert" className="text-red-800 dark:text-red-200">{editError}</p>}
+            {editError && <p role="alert" className="text-red-800 dark:text-red-200">{editError && t[editError]}</p>}
             <button type="submit" disabled={!connected || editSaving || !editText.trim() || editText.trim() === editing.text}
               className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
-              {editSaving ? 'Сохраняем…' : 'Сохранить правку'}
+              {editSaving ? t.saving : t.saveEdit}
             </button>
           </form>
         </Dialog>
       )}
       <div className="flex flex-1 min-h-0">
         <main id="main" className="flex-1 min-w-0 flex flex-col px-4 py-6 pb-24 md:pb-6 bg-white dark:bg-gray-950">
-          <h1 className="sr-only">Урок {code}</h1>
+          <h1 className="sr-only">{t.lesson} {code}</h1>
 
-          <section aria-label="Код урока" className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 mb-6 space-y-4">
+          <section aria-label={t.lessonCode} className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 mb-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Код урока</span>
+              <span className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">{t.lessonCode}</span>
               <div role="status" className="flex items-center gap-2">
                 <span aria-hidden="true" className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-green-600' : 'bg-amber-500'}`} />
                 <span className="text-sm text-gray-700 dark:text-gray-200">{statusText}</span>
@@ -1066,12 +1073,12 @@ export default function TeacherPage() {
                 onClick={copyCode}
                 className="px-3 py-2 text-sm font-medium bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/50 dark:hover:bg-blue-900/80 text-blue-800 dark:text-blue-200 rounded-lg transition-colors"
               >
-                {copied ? 'Скопировано' : 'Копировать'}
+                {copied ? t.copied : t.copy}
               </button>
-              <span role="status" className="sr-only">{copied ? 'Код скопирован' : ''}</span>
+              <span role="status" className="sr-only">{copied ? t.codeCopied : ''}</span>
             </div>
 
-            {connected && !ending && <LessonInvite key={code} code={code} />}
+            {connected && !ending && <LessonInvite key={code} code={code} lang={uiLang} />}
 
             {state === 'active' && (
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -1086,17 +1093,17 @@ export default function TeacherPage() {
                   }`}
                 >
                   <span aria-hidden="true">{micOn ? '⏸' : '🎤'}</span>
-                  {micOn ? 'Выключить микрофон' : 'Включить микрофон'}
+                  {micOn ? t.micOff : t.micOn}
                 </button>
                 <p id="mic-status" role="status" className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
                   <span aria-hidden="true" className={`w-2.5 h-2.5 rounded-full ${micOn ? 'bg-red-600' : 'bg-gray-400'}`} />
-                  {micOn ? 'Микрофон включён' : 'Микрофон выключен — студенты видят паузу'}
+                  {micOn ? t.micActive : t.micPaused}
                 </p>
               </div>
             )}
             {state === 'active' && (
               <div role="group" aria-labelledby="live-lang-label" className="flex flex-wrap items-center gap-2">
-                <span id="live-lang-label" className="text-sm text-gray-700 dark:text-gray-200">Язык урока:</span>
+                <span id="live-lang-label" className="text-sm text-gray-700 dark:text-gray-200">{t.lessonLanguage}</span>
                 {LANGS.map(lang => (
                   <button
                     key={lang}
@@ -1117,19 +1124,19 @@ export default function TeacherPage() {
             )}
             {micError && (
               <p role="alert" className="text-sm font-medium text-red-800 bg-red-50 border border-red-200 rounded-lg px-3 py-2 dark:text-red-200 dark:bg-red-950/40 dark:border-red-900">
-                {micError}
+                {micError && t[micError]}
               </p>
             )}
           </section>
 
           <section aria-labelledby="transcript-title" className="flex-1 bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 min-h-64">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 id="transcript-title" className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Текст урока</h2>
+              <h2 id="transcript-title" className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">{t.transcript}</h2>
               {glossary !== null && (
                 <button type="button" aria-haspopup="dialog" disabled={!connected || ending}
                   onClick={() => { setGlossaryDraft(glossary); setGlossaryState(null) }}
                   className="min-h-10 text-sm font-semibold text-blue-800 underline underline-offset-4 disabled:opacity-50 dark:text-blue-200">
-                  Словарь терминов
+                  {t.glossary}
                 </button>
               )}
               {aiAvailable && (
@@ -1137,7 +1144,7 @@ export default function TeacherPage() {
                   <input type="checkbox" checked={aiEnabled} disabled={!connected || ending}
                     onChange={event => wsRef.current?.send(JSON.stringify({ type: 'caption_ai', enabled: event.target.checked }))}
                   />
-                  Подсказки ИИ
+                  {t.aiHints}
                 </label>
               )}
             </div>
@@ -1147,23 +1154,23 @@ export default function TeacherPage() {
                   <div key={phrase.id} className="flex flex-wrap items-baseline gap-x-4 border-b border-gray-200 py-2 dark:border-gray-800">
                     <p lang={phrase.lang} className="min-w-0 flex-1 break-words">{phrase.text}</p>
                     <button type="button" disabled={!connected || ending} aria-haspopup="dialog"
-                      aria-label={'Исправить фразу: ' + phrase.text}
+                      aria-label={t.editCaption + ': ' + phrase.text}
                       onClick={() => { setEditing(phrase); setEditText(phrase.text); setEditError('') }}
                       className="min-h-10 text-sm font-semibold text-blue-800 underline underline-offset-4 disabled:opacity-50 dark:text-blue-200">
-                      {currentSuggestion(phrase, suggestions, aiEnabled) ? 'Проверить подсказку' : 'Исправить'}
+                      {currentSuggestion(phrase, suggestions, aiEnabled) ? t.reviewHint : t.edit}
                     </button>
                   </div>
                 ))}
                 {interim && (
-                  <span lang={language} className="text-gray-600 dark:text-gray-300 italic" title="Распознаётся — студенты увидят фразу целиком">
+                  <span lang={language} className="text-gray-600 dark:text-gray-300 italic" title={t.recognizingTitle}>
                     {interim}
-                    <span className="sr-only"> (распознаётся)</span>
+                    <span className="sr-only">{t.recognizing}</span>
                   </span>
                 )}
               </div>
             ) : (
               <p className="text-gray-600 dark:text-gray-300">
-                {micOn ? 'Говорите — текст появится здесь и у студентов.' : 'Микрофон выключен. Включите его, чтобы продолжить субтитры.'}
+                {micOn ? t.speak : t.micTurnOn}
               </p>
             )}
           </section>
@@ -1177,17 +1184,17 @@ export default function TeacherPage() {
                 className="fixed top-20 right-4 md:right-[21rem] z-50 flex items-start gap-3 pl-4 pr-2 py-3 rounded-xl shadow-xl max-w-sm bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900"
               >
                 <FeedbackIcon item={toast} />
-                <p className="flex-1 min-w-0 pt-1 font-medium text-sm leading-snug break-words line-clamp-3">{feedbackText(toast)}</p>
+                <p className="flex-1 min-w-0 pt-1 font-medium text-sm leading-snug break-words line-clamp-3">{feedbackText(toast, uiLang)}</p>
                 <button
                   onClick={() => acknowledge(toast)}
-                  aria-label={`Принято: ${feedbackText(toast)}`}
+                  aria-label={`${t.ack}: ${feedbackText(toast, uiLang)}`}
                   className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border-2 border-white/60 hover:bg-white/15 dark:border-gray-900/40 dark:hover:bg-black/10"
                 >
-                  Принято
+                  {t.ack}
                 </button>
                 <button
                   onClick={() => showToast(null)}
-                  aria-label="Закрыть уведомление"
+                  aria-label={t.dismissNotification}
                   className="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg hover:bg-white/15 dark:hover:bg-black/10"
                 >
                   <span aria-hidden="true">✕</span>
@@ -1196,17 +1203,17 @@ export default function TeacherPage() {
             )}
             {joinToast && (
               <p className="fixed bottom-24 left-4 z-50 px-4 py-3 rounded-xl shadow-xl bg-gray-800 text-white max-w-xs text-sm font-medium md:bottom-4">
-                <span aria-hidden="true">👋 </span>{joinToast.name} — в уроке
+                <span aria-hidden="true">👋 </span>{joinToast.name} · {t.joined}
               </p>
             )}
           </div>
         </main>
 
         {/* Desktop right sidebar */}
-        <aside aria-label="Класс и сигналы" className="hidden md:flex w-80 shrink-0 flex-col bg-gray-50 dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700">
+        <aside aria-label={t.classAndFeedback} className="hidden md:flex w-80 shrink-0 flex-col bg-gray-50 dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700">
           <section aria-labelledby="students-title" className="flex flex-col" style={{ maxHeight: '40%' }}>
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
-              <h2 id="students-title" className="text-sm font-semibold text-gray-800 dark:text-gray-100">Студенты в классе</h2>
+              <h2 id="students-title" className="text-sm font-semibold text-gray-800 dark:text-gray-100">{t.studentsInClass}</h2>
               <span className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-xs font-bold rounded-full px-2 py-0.5 min-w-[22px] text-center">
                 {students.length}
               </span>
@@ -1216,10 +1223,10 @@ export default function TeacherPage() {
 
           <section aria-labelledby="signals-title" className="flex flex-col flex-1 min-h-0 border-t border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
-              <h2 id="signals-title" className="text-sm font-semibold text-gray-800 dark:text-gray-100">Сигналы от студентов</h2>
+              <h2 id="signals-title" className="text-sm font-semibold text-gray-800 dark:text-gray-100">{t.studentFeedback}</h2>
               {unreadCount > 0 && (
                 <span className="bg-blue-700 text-white text-xs font-bold rounded-full px-2 py-0.5 min-w-[22px] text-center">
-                  {unreadCount}<span className="sr-only"> новых</span>
+                  {unreadCount}<span className="sr-only">{t.newFeedback}</span>
                 </span>
               )}
             </div>
@@ -1229,7 +1236,7 @@ export default function TeacherPage() {
                 onClick={clearSignals}
                 className="w-full py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors"
               >
-                Очистить список
+                {t.clearFeedback}
               </button>
             </div>
           </section>
@@ -1237,7 +1244,7 @@ export default function TeacherPage() {
       </div>
 
       {/* Mobile: bottom buttons + sheets */}
-      <nav aria-label="Панели урока" className="md:hidden fixed bottom-4 left-4 right-4 z-40 flex justify-between pointer-events-none">
+      <nav aria-label={t.lessonPanels} className="md:hidden fixed bottom-4 left-4 right-4 z-40 flex justify-between pointer-events-none">
         <button
           onClick={() => { setStudentPanelOpen(v => !v); setSignalPanelOpen(false) }}
           aria-expanded={studentPanelOpen}
@@ -1245,7 +1252,7 @@ export default function TeacherPage() {
           className="pointer-events-auto flex items-center gap-2 px-4 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-full shadow-lg transition-colors"
         >
           <span aria-hidden="true">👥</span>
-          <span className="text-sm">Студенты ({students.length})</span>
+          <span className="text-sm">{t.students} ({students.length})</span>
         </button>
         <button
           onClick={() => { setSignalPanelOpen(v => !v); setStudentPanelOpen(false) }}
@@ -1254,7 +1261,7 @@ export default function TeacherPage() {
           className="pointer-events-auto flex items-center gap-2 px-4 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-full shadow-lg transition-colors"
         >
           <span aria-hidden="true">📥</span>
-          <span className="text-sm">Сигналы{unreadCount > 0 ? ` (${unreadCount})` : ''}</span>
+          <span className="text-sm">{t.feedback}{unreadCount > 0 ? ` (${unreadCount})` : ''}</span>
         </button>
       </nav>
 
@@ -1262,9 +1269,9 @@ export default function TeacherPage() {
         <section id="students-sheet" aria-labelledby="students-sheet-title" className={sheetClass}>
           <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-800 shrink-0">
             <h2 id="students-sheet-title" className="text-sm font-semibold text-gray-800 dark:text-gray-100">
-              Студенты в классе ({students.length})
+              {t.studentsInClass} ({students.length})
             </h2>
-            <button onClick={() => setStudentPanelOpen(false)} aria-label="Закрыть список студентов" className={closeBtnClass}>
+            <button onClick={() => setStudentPanelOpen(false)} aria-label={t.closeStudents} className={closeBtnClass}>
               <span aria-hidden="true">✕</span>
             </button>
           </div>
@@ -1276,9 +1283,9 @@ export default function TeacherPage() {
         <section id="signals-sheet" aria-labelledby="signals-sheet-title" className={sheetClass}>
           <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-800 shrink-0">
             <h2 id="signals-sheet-title" className="text-sm font-semibold text-gray-800 dark:text-gray-100">
-              Сигналы от студентов{unreadCount > 0 ? ` (${unreadCount})` : ''}
+              {t.studentFeedback}{unreadCount > 0 ? ` (${unreadCount})` : ''}
             </h2>
-            <button onClick={() => setSignalPanelOpen(false)} aria-label="Закрыть сигналы" className={closeBtnClass}>
+            <button onClick={() => setSignalPanelOpen(false)} aria-label={t.closeFeedback} className={closeBtnClass}>
               <span aria-hidden="true">✕</span>
             </button>
           </div>
@@ -1288,7 +1295,7 @@ export default function TeacherPage() {
               onClick={() => { clearSignals(); setSignalPanelOpen(false) }}
               className="w-full py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors"
             >
-              Очистить список
+              {t.clearFeedback}
             </button>
           </div>
         </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Andika, Manrope } from 'next/font/google'
 import { DISPLAY_INIT_SCRIPT } from './displayShared'
+import { LocalizedSkipLink } from './components/LanguageSwitcher'
 import './globals.css'
 
 // cyrillic-ext is needed for Kazakh letters (Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І)
@@ -64,12 +65,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${manrope.className} min-h-full flex flex-col`}>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-3 focus:rounded-lg focus:bg-blue-700 focus:text-white focus:font-semibold"
-        >
-          Перейти к содержимому
-        </a>
+        <LocalizedSkipLink />
         {children}
       </body>
     </html>

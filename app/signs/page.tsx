@@ -2,18 +2,17 @@
 
 import { useMemo, useState } from 'react'
 import SiteHeader from '../components/SiteHeader'
+import { useInterfaceLanguage } from '../interfaceLanguage'
+import { captionSignLabels } from '../student/captionSigns'
+import { signsLabels } from './signsLabels'
 import SignAvatar from '../components/SignAvatar'
-import { ALPHABETS, SIGN_LANG_NAMES, type SignLang } from '../sign/alphabets'
+import { ALPHABETS, type SignLang } from '../sign/alphabets'
 import { buildTimeline, type Cursor } from '../sign/timeline'
 import { translate, type Token } from '../sign/translate'
 import { AVATARS, type AvatarId, type Body } from '../sign/skinnedAvatar'
 import type { AvatarView } from '../sign/avatarScene'
 
-const LANGS: { value: SignLang; label: string; hint: string }[] = [
-  { value: 'rsl', label: 'РЖЯ', hint: 'русский жестовый' },
-  { value: 'ksl', label: 'КЖЯ', hint: 'казахский жестовый' },
-  { value: 'asl', label: 'ASL', hint: 'американский жестовый' },
-]
+const LANGS: SignLang[] = ['rsl', 'ksl', 'asl']
 const EXAMPLES: Record<SignLang, string[]> = {
   rsl: ['Привет', 'Спасибо', 'Как дела?', 'Мама и папа', 'Где туалет?', 'Я не понимаю'],
   ksl: ['Сәлем', 'Рахмет', 'Қалыңыз қалай?', 'Ана мен әке', 'Қайда?'],
@@ -46,6 +45,9 @@ function Radio<T extends string | number>({ name, legend, value, options, onChan
 }
 
 export default function SignsPage() {
+  const uiLang = useInterfaceLanguage()
+  const t = signsLabels[uiLang]
+  const common = captionSignLabels[uiLang]
   const [avatar, setAvatar] = useState<AvatarId>('aigerim')
   const [body, setBody] = useState<Body | null>(null)
   const [lang, setLang] = useState<SignLang>('rsl')
@@ -99,16 +101,15 @@ export default function SignsPage() {
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950">
       <SiteHeader />
       <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 md:py-8">
-        <h1 className="it-text text-3xl font-bold text-gray-900 dark:text-white">Жестовый аватар</h1>
+        <h1 className="it-text text-3xl font-bold text-gray-900 dark:text-white">{common.title}</h1>
         <p className="it-muted mt-2 text-gray-700 dark:text-gray-300 max-w-2xl">
-          Аватар показывает текст жестами: знакомые слова — жестом целиком, остальные — дактилем
-          по буквам. Можно замедлить, повторить и рассмотреть руки с любой стороны.
+          {t.description}
         </p>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* ── Avatar ─────────────────────────────────────────── */}
           <section aria-labelledby="avatar-title" className="space-y-4">
-            <h2 id="avatar-title" className="sr-only">Аватар</h2>
+            <h2 id="avatar-title" className="sr-only">{common.avatar}</h2>
             <div className="relative h-[min(70vh,600px)] min-h-80 rounded-2xl bg-gradient-to-b from-[#eef1f5] to-[#dfe5ec] dark:from-[#9aa6b6] dark:to-[#7f8b9c]">
               <SignAvatar
                 avatar={avatar}
@@ -122,7 +123,8 @@ export default function SignsPage() {
                 onReady={setBody}
                 onCursor={setCursor}
                 onEnd={() => setPlaying(false)}
-                label={`3D-аватар ${AVATARS[avatar].label} показывает на ${SIGN_LANG_NAMES[lang]}: «${text}». Перетащите или используйте стрелки, чтобы повернуть.`}
+                label={`${AVATARS[avatar].label} · ${common.languages[lang]} · ${text}`}
+                messages={common}
               />
               <div
                 aria-hidden="true"
@@ -134,8 +136,8 @@ export default function SignsPage() {
 
             {/* What is shown: signs vs fingerspelled words */}
             <div>
-              <p className="sr-only">Текст: {text}</p>
-              <ul className="flex flex-wrap gap-2" aria-label="Слова">
+              <p className="sr-only">{t.text}: {text}</p>
+              <ul className="flex flex-wrap gap-2" aria-label={t.words}>
                 {tokens.map((tok, i) => (
                   <li
                     key={i}
@@ -146,10 +148,10 @@ export default function SignsPage() {
                     {tok.kind === 'sign' ? (
                       <span>
                         {tok.text}
-                        <span className="ml-1.5 align-middle rounded-md bg-emerald-700 px-1.5 py-0.5 text-xs font-bold text-white">жест</span>
+                        <span className="ml-1.5 align-middle rounded-md bg-emerald-700 px-1.5 py-0.5 text-xs font-bold text-white">{t.sign}</span>
                       </span>
                     ) : (
-                      <span aria-label={`${tok.text} — дактилем`}>
+                      <span aria-label={`${tok.text} · ${t.fingerspelled}`}>
                         {[...tok.text].map((ch, li) => (
                           <span
                             key={li}
@@ -169,8 +171,8 @@ export default function SignsPage() {
               </ul>
               <p className="it-muted mt-2 text-sm text-gray-700 dark:text-gray-300">
                 {mode === 'words'
-                  ? `Жестов из словаря: ${signCount}, дактилем: ${tokens.length - signCount}.`
-                  : 'Режим «только дактиль»: все слова показываются по буквам.'}
+                  ? t.counts.replace('{signs}', String(signCount)).replace('{letters}', String(tokens.length - signCount))
+                  : t.spellInfo}
               </p>
             </div>
 
@@ -183,59 +185,58 @@ export default function SignsPage() {
                 onClick={() => { if (!playing && cursor.token === -1) setRestartKey(k => k + 1); setPlaying(p => !p) }}
                 className="min-h-11 px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold disabled:opacity-60"
               >
-                {playing ? 'Пауза' : 'Показать'}
+                {playing ? common.pause : t.show}
               </button>
               <button type="button" className={btn} disabled={!timeline} onClick={() => { setRestartKey(k => k + 1); setPlaying(true) }}>
-                С начала
+                {t.restart}
               </button>
-              <button type="button" className={btn} onClick={() => step(-1)} aria-label="Предыдущий жест" disabled={!steps.length}>
-                ← Назад
+              <button type="button" className={btn} onClick={() => step(-1)} aria-label={t.previous} disabled={!steps.length}>
+                {t.back}
               </button>
-              <button type="button" className={btn} onClick={() => step(1)} aria-label="Следующий жест" disabled={!steps.length}>
-                Вперёд →
+              <button type="button" className={btn} onClick={() => step(1)} aria-label={t.next} disabled={!steps.length}>
+                {t.forward}
               </button>
               <label className="flex items-center gap-2 min-h-11 px-2 text-gray-900 dark:text-gray-100 cursor-pointer">
                 <input type="checkbox" checked={loop} onChange={e => setLoop(e.target.checked)} className="size-5 accent-blue-700" />
-                Повторять
+                {t.repeat}
               </label>
             </div>
 
             <div className="flex flex-wrap gap-6">
-              <Radio name="speed" legend="Скорость" value={speed} onChange={setSpeed} options={SPEEDS.map(s => ({ value: s, label: `${s}×` }))} />
-              <Radio name="view" legend="Вид" value={view} onChange={setView} options={[{ value: 'body', label: 'По пояс' }, { value: 'hand', label: 'Крупно руки' }]} />
+              <Radio name="speed" legend={t.speed} value={speed} onChange={setSpeed} options={SPEEDS.map(s => ({ value: s, label: `${s}×` }))} />
+              <Radio name="view" legend={t.view} value={view} onChange={setView} options={[{ value: 'body', label: t.body }, { value: 'hand', label: t.hands }]} />
               <Radio
                 name="avatar"
-                legend="Аватар"
+                legend={common.avatar}
                 value={avatar}
                 onChange={v => { setBody(null); setAvatar(v) }}
                 options={(Object.keys(AVATARS) as AvatarId[]).map(id => ({ value: id, label: AVATARS[id].label }))}
               />
             </div>
             <p className="it-muted text-sm text-gray-700 dark:text-gray-300">
-              Повернуть аватар: перетащите мышью или пальцем, либо стрелки на клавиатуре. Двойной клик или «0» — вернуть вид.
+              {t.orbit}
             </p>
           </section>
 
           {/* ── Input & alphabet ───────────────────────────────── */}
           <section aria-labelledby="input-title" className="space-y-6">
-            <h2 id="input-title" className="sr-only">Текст и алфавит</h2>
-            <Radio name="sign-lang" legend="Жестовый язык" value={lang} onChange={changeLang} options={LANGS} />
+            <h2 id="input-title" className="sr-only">{t.textAlphabet}</h2>
+            <Radio name="sign-lang" legend={common.language} value={lang} onChange={changeLang} options={LANGS.map(value => ({ value, label: common.languages[value] }))} />
             <Radio
               name="mode"
-              legend="Как показывать"
+              legend={t.mode}
               value={mode}
               onChange={m => { setMode(m); setRestartKey(k => k + 1) }}
-              options={[{ value: 'words', label: 'Жесты + дактиль' }, { value: 'spell', label: 'Только дактиль' }]}
+              options={[{ value: 'words', label: t.mixed }, { value: 'spell', label: t.spell }]}
             />
 
             <p className="it-surface it-border rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950 px-4 py-3 text-sm text-amber-950 dark:text-amber-100">
-              Это ранняя версия. Жесты словаря и формы рук ещё проверяются вместе с носителями
-              жестового языка. Если видите неточность — сообщите нам.
+              {t.draft}
             </p>
 
             <form onSubmit={e => { e.preventDefault(); if (draft.trim()) show(draft.trim()) }} className="space-y-2">
               <label htmlFor="sign-text" className="it-text block text-sm font-semibold text-gray-800 dark:text-gray-100">
-                Текст для показа
+                {t.input}
               </label>
               <div className="flex gap-2">
                 <input
@@ -247,14 +248,14 @@ export default function SignsPage() {
                   className="it-surface it-text min-w-0 flex-1 min-h-11 px-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-lg"
                 />
                 <button type="submit" disabled={!timeline} className="min-h-11 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold disabled:opacity-60">
-                  Показать
+                  {t.show}
                 </button>
               </div>
-              <p className="it-muted text-xs text-gray-600 dark:text-gray-300">До {MAX_LEN} символов. Знак «?» в конце — вопросительная мимика.</p>
+              <p className="it-muted text-xs text-gray-600 dark:text-gray-300">{t.length.replace('{max}', String(MAX_LEN))}</p>
             </form>
 
             <div>
-              <h3 className="it-text text-sm font-semibold text-gray-800 dark:text-gray-100 mb-2">Примеры</h3>
+              <h3 className="it-text text-sm font-semibold text-gray-800 dark:text-gray-100 mb-2">{t.examples}</h3>
               <div className="flex flex-wrap gap-2">
                 {EXAMPLES[lang].map(ex => (
                   <button key={ex} type="button" disabled={!timeline} className={btn} onClick={() => { setDraft(ex); show(ex) }}>
@@ -266,7 +267,7 @@ export default function SignsPage() {
 
             <div>
               <h3 className="it-text text-sm font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                Алфавит {SIGN_LANG_NAMES[lang]} — нажмите букву, чтобы посмотреть её отдельно
+                {t.alphabet.replace('{language}', common.languages[lang])}
               </h3>
               <ul className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5">
                 {ALPHABETS[lang].map(l => (
@@ -279,7 +280,7 @@ export default function SignsPage() {
                       className="it-choice w-full min-h-11 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-lg font-semibold text-gray-900 dark:text-gray-100 hover:border-blue-700 aria-pressed:bg-blue-700 aria-pressed:border-blue-700 aria-pressed:text-white disabled:opacity-60"
                     >
                       {l.ch}
-                      {l.motion && <span className="sr-only"> (с движением)</span>}
+                      {l.motion && <span className="sr-only">{t.motion}</span>}
                     </button>
                   </li>
                 ))}

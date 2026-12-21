@@ -7,6 +7,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import GestureMockModal from '../components/GestureMockModal'
 import DisplaySettingsDialog from '../components/DisplaySettingsDialog'
 import SiteHeader from '../components/SiteHeader'
+import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import Dialog from '../components/Dialog'
 import LessonDownloads, { saveLessonGrant, type LessonGrant } from '../components/LessonDownloads'
 import { useMounted } from '../useMounted'
@@ -18,6 +19,7 @@ import {
 } from '../constants'
 import { applyDisplaySettings, clearDisplaySettings, getDisplaySettings, useDisplaySettings } from '../displaySettings'
 import { captionSignLabels, selectedCaptionExcerpts, type CaptionExcerpt } from './captionSigns'
+import { setInterfaceLanguage, useInterfaceLanguage } from '../interfaceLanguage'
 
 const CaptionSignPlayer = dynamic(() => import('./CaptionSignPlayer'), { ssr: false })
 
@@ -27,7 +29,6 @@ type LabelKey = keyof UILabels
 type CaptionLine = (Caption & { note?: false }) | { id: string; text: ''; lang: Lang; note: true }
 
 const LS_NAME_KEY = 'inclusivetalk_student_name'
-const LS_LANG_KEY = 'inclusivetalk_student_lang'
 const LS_COMPACT_KEY = 'inclusivetalk_compact_signals'
 
 const MAX_SUBTITLES = 200
@@ -59,13 +60,7 @@ export default function StudentPage() {
   const display = useDisplaySettings()
 
   const [state, setState] = useState<StudentState>('idle')
-  const [studentLang, setStudentLang] = useState<Lang>(() => {
-    if (typeof window === 'undefined') return 'ru'
-    try {
-      const saved = localStorage.getItem(LS_LANG_KEY)
-      return LANGS.includes(saved as Lang) ? (saved as Lang) : 'ru'
-    } catch { return 'ru' }
-  })
+  const studentLang = useInterfaceLanguage()
   const [nameInput, setNameInput] = useState(() => {
     if (typeof window === 'undefined') return ''
     try { return localStorage.getItem(LS_NAME_KEY) ?? '' } catch { return '' }
@@ -161,12 +156,6 @@ export default function StudentPage() {
     return clearDisplaySettings
   }, [])
 
-  // Page language follows the interface language (screen readers pick the right voice)
-  useEffect(() => {
-    document.documentElement.lang = studentLang
-    return () => { document.documentElement.lang = 'ru' }
-  }, [studentLang])
-
   // Scroll to the real bottom of the page: the padding below the captions keeps
   // the newest line above the fixed signal panel instead of hidden behind it
   const scrollPageToBottom = () => {
@@ -256,10 +245,6 @@ export default function StudentPage() {
     atBottomRef.current = true
   }, [clearTimers])
 
-  const changeLang = useCallback((lang: Lang) => {
-    setStudentLang(lang)
-    try { localStorage.setItem(LS_LANG_KEY, lang) } catch { /* storage unavailable */ }
-  }, [])
 
   const connectWs = useCallback((code: string, name: string) => {
     if (reconnectTimerRef.current) {
@@ -576,7 +561,7 @@ export default function StudentPage() {
                       type="button"
                       lang={lang}
                       aria-pressed={studentLang === lang}
-                      onClick={() => changeLang(lang)}
+                      onClick={() => setInterfaceLanguage(lang)}
                       className={[
                         'it-choice py-2.5 rounded-xl text-sm font-medium transition-colors border-2',
                         studentLang === lang
@@ -672,7 +657,7 @@ export default function StudentPage() {
 
   return (
     <div className="it-surface min-h-screen flex flex-col bg-white dark:bg-gray-950">
-      <header className="it-surface it-border sticky top-0 z-10 flex items-center justify-between gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+      <header className="it-surface it-border sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div role="status" className="flex items-center gap-2 min-w-0">
           {lessonEnded ? (
             <span className="it-text text-sm font-medium text-gray-700 dark:text-gray-200">{t.lessonEnded}</span>
@@ -691,6 +676,7 @@ export default function StudentPage() {
           )}
         </div>
         <div className="flex items-center gap-1 shrink-0">
+          <LanguageSwitcher />
           <SettingsButton t={t} onClick={() => setSettingsOpen(true)} />
           <ThemeToggle />
           <button
