@@ -90,7 +90,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600 dark:text-gray-300">
           <span>© 2026 InclusiveTalk. {t.footer}</span>
           <a
-            href="https://github.com/argamegg/inclusivetalk"
+            href="https://github.com/P12inc3/inclusivetalk2.0"
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-white transition-colors"

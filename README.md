@@ -4,7 +4,7 @@
 
 ### Живые субтитры для глухих и слабослышащих студентов
 
-[**Открыть демо InclusiveTalk**](https://inclusivetalk.chatgpt-edu-9818.chatgpt.site/)
+[**Открыть демо InclusiveTalk**](https://inclusivetalk.nurislam-amirkhanoff.chatgpt.site/)
 
 Преподаватель говорит — студенты читают его речь на своих телефонах в реальном времени.<br/>
 Без сурдопереводчика, без установки приложений, без регистрации.
@@ -209,7 +209,7 @@ sequenceDiagram
 **Требования:** Node.js **22.13+** для бэкенда с SQLite, npm, браузер **Chrome** или **Edge** для преподавателя (нужен Web Speech API).
 
 ```bash
-git clone https://github.com/argamegg/inclusivetalk.git
+git clone https://github.com/P12inc3/inclusivetalk2.0.git inclusivetalk
 cd inclusivetalk
 ```
 
