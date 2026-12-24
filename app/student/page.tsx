@@ -15,7 +15,7 @@ import { useWakeLock } from '../useWakeLock'
 import { SIGNAL_LABELS, UI_LABELS, type UILabels } from '../i18n'
 import {
   LANGS, LANG_NAMES, SIGNALS, getWsUrl, registrationDeadline, MAX_RECONNECT_ATTEMPTS,
-  reconnectDelay, makeId, prefersReducedMotion, type Lang,
+  reconnectDelay, makeId, prefersReducedMotion, isLessonLanguage, LESSON_NAMES, type LessonLanguage, type Lang,
 } from '../constants'
 import { applyDisplaySettings, clearDisplaySettings, getDisplaySettings, useDisplaySettings } from '../displaySettings'
 import { captionSignLabels, selectedCaptionExcerpts, type CaptionExcerpt } from './captionSigns'
@@ -31,7 +31,7 @@ type Outgoing =
   | { type: 'signal'; signalType: SignalType; signalId: string }
   | { type: 'signal_cancel'; signalId: string }
 /** A caption line in its own language, or a note that the lesson language changed. */
-type CaptionLine = (Caption & { note?: false }) | { id: string; text: ''; lang: Lang; note: true }
+type CaptionLine = (Caption & { note?: false }) | { id: string; text: ''; lang: LessonLanguage; note: true }
 
 const LS_NAME_KEY = 'inclusivetalk_student_name'
 const LS_COMPACT_KEY = 'inclusivetalk_compact_signals'
@@ -312,9 +312,9 @@ export default function StudentPage() {
             saveLessonGrant(grant)
           }
           if (Array.isArray(msg.captions)) setSubtitles((msg.captions as Caption[]).slice(-MAX_SUBTITLES))
-          if (LANGS.includes(msg.language as Lang)) {
-            lessonLangRef.current = msg.language as Lang
-            setLessonLang(msg.language as Lang)
+          if (isLessonLanguage(msg.language)) {
+            lessonLangRef.current = msg.language === 'mixed' ? 'kk' : msg.language
+            setLessonLang(lessonLangRef.current)
           }
           setTeacherMicOff(msg.micOn === false)
           reconnectAttemptsRef.current = 0
@@ -346,10 +346,10 @@ export default function StudentPage() {
 
         } else if (msg.type === 'lesson_language') {
           // Teacher switched language mid-lesson (common in RU/KZ classes): mark it in the feed
-          if (!LANGS.includes(msg.language as Lang)) return
-          const lang = msg.language as Lang
-          lessonLangRef.current = lang
-          setLessonLang(lang)
+          if (!isLessonLanguage(msg.language)) return
+          const lang = msg.language
+          lessonLangRef.current = lang === 'mixed' ? 'kk' : lang
+          setLessonLang(lessonLangRef.current)
           const note: CaptionLine = { id: makeId(), text: '', lang, note: true }
           setSubtitles(prev => [...prev, note].slice(-MAX_SUBTITLES))
 
@@ -807,7 +807,7 @@ export default function StudentPage() {
           >
             {shownSubtitles.map(line => line.note ? (
               <p key={line.id} lang={studentLang} className="it-muted text-center text-sm font-medium text-gray-600 dark:text-gray-300 py-1">
-                — {t.lessonLangChanged.replace('{lang}', LANG_NAMES[line.lang])} —
+                — {t.lessonLangChanged.replace('{lang}', LESSON_NAMES[line.lang])} —
               </p>
             ) : (
               <div key={line.id} className="min-w-0">

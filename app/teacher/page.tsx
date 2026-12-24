@@ -12,15 +12,10 @@ import Dialog from '../components/Dialog'
 import { useWakeLock } from '../useWakeLock'
 import { useMounted } from '../useMounted'
 import { SIGNAL_LABELS } from '../i18n'
-import { LANGS, LANG_NAMES, SIGNALS, getWsUrl, registrationDeadline, MAX_RECONNECT_ATTEMPTS, reconnectDelay, makeId, type Lang } from '../constants'
+import { LANGS, LESSON_NAMES, isLessonLanguage, SIGNALS, getWsUrl, registrationDeadline, MAX_RECONNECT_ATTEMPTS, reconnectDelay, makeId, type Lang, type LessonLanguage } from '../constants'
+import { startSpeech, supportsMixedHost, type MicError, type SpeechSession } from './speech'
 
 type LessonState = 'idle' | 'connecting' | 'active' | 'stopped' | 'error'
-
-const SPEECH_LOCALE: Record<Lang, string> = {
-  ru: 'ru-RU',
-  kk: 'kk-KZ',
-  en: 'en-US',
-}
 
 const SIGNAL_CONFIG = Object.fromEntries(
   SIGNALS.map(s => [s.type, { icon: s.icon, bg: s.bg }]),
@@ -34,15 +29,6 @@ const AVATAR_COLORS = [
 const LS_SOUND_KEY = 'inclusivetalk_teacher_sound'
 const LS_GLOSSARY_KEY = 'inclusivetalk_teacher_glossary'
 
-// Speech errors that mean "the microphone can't be used" — shown to the teacher in plain words
-const MIC_ERRORS = {
-  'not-allowed': 'denied',
-  'service-not-allowed': 'speechDenied',
-  'audio-capture': 'noMic',
-  'network': 'speechFailed',
-  'language-not-supported': 'speechFailed',
-} as const
-type MicError = typeof MIC_ERRORS[keyof typeof MIC_ERRORS]
 const TOAST_MS = 8_000
 const MAX_CAPTION_LENGTH = 3000
 const MAX_GLOSSARY_LENGTH = 2000
@@ -115,7 +101,7 @@ const ROOM_GRACE_MS = 60_000
 
 interface SavedLesson {
   code: string
-  lang: Lang
+  lang: LessonLanguage
   token: string
   savedAt: number
 }
@@ -123,7 +109,7 @@ interface SavedLesson {
 function readSavedLesson(): SavedLesson | null {
   try {
     const raw = JSON.parse(localStorage.getItem(LS_LESSON_KEY) ?? 'null') as Partial<SavedLesson> | null
-    if (!raw || !/^\d{6}$/.test(String(raw.code)) || !LANGS.includes(raw.lang as Lang)
+    if (!raw || !/^\d{6}$/.test(String(raw.code)) || !isLessonLanguage(raw.lang)
       || typeof raw.token !== 'string' || typeof raw.savedAt !== 'number'
       || Date.now() - raw.savedAt >= ROOM_GRACE_MS) return null
     return raw as SavedLesson
@@ -156,7 +142,7 @@ export default function TeacherPage() {
   const uiLang = useInterfaceLanguage()
   const t = teacherLabels[uiLang]
   const [state, setState] = useState<LessonState>('idle')
-  const [chosenLanguage, setLanguage] = useState<Lang | null>(null)
+  const [chosenLanguage, setLanguage] = useState<LessonLanguage | null>(null)
   const language = chosenLanguage ?? uiLang
   const [subject, setSubject] = useState<Subject>('other')
   const [topic, setTopic] = useState('')
@@ -193,6 +179,8 @@ export default function TeacherPage() {
   })
 
   const [micOn, setMicOn] = useState(true)
+  const [micStarting, setMicStarting] = useState(false)
+  const [draining, setDraining] = useState(false)
   const [micError, setMicError] = useState<MicError | ''>('')
   const [confirmEndOpen, setConfirmEndOpen] = useState(false)
   // Read on the client only; rendered after hydration (see `mounted`)
@@ -216,36 +204,76 @@ export default function TeacherPage() {
   const [, setTick] = useState(0)
 
   const wsRef = useRef<WebSocket | null>(null)
-  const recognitionRef = useRef<SpeechRecognition | null>(null)
+  const recognitionRef = useRef<SpeechSession | null>(null)
   const pendingCaptions = useRef(new Map<string, PendingCaption>())
   const pendingEdit = useRef<string | null>(null)
   const endingRef = useRef(false)
   const endReadyRef = useRef(false)
-  const finishSpeechRef = useRef<(() => void) | null>(null)
-  const finishSpeechTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const isLiveRef = useRef(false)
   const micOnRef = useRef(true)
+  const micReadyRef = useRef(false)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const joinToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const reconnectAttemptsRef = useRef(0)
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const languageRef = useRef<Lang>('ru')
-  const recognitionLangRef = useRef<Lang>('ru')
+  const languageRef = useRef<LessonLanguage>('ru')
   const soundOnRef = useRef(soundOn)
   const received = useRef(new Set<string>())
   const teacherTokenRef = useRef<string | null>(null)
   // Used to call connectWs from within its own onclose without circular dep
-  const connectWsRef = useRef<((roomCode: string, lang: Lang, token: string | null) => void) | null>(null)
+  const connectWsRef = useRef<((roomCode: string, lang: LessonLanguage, token: string | null) => void) | null>(null)
 
-  const stopRecognition = useCallback(() => {
-    if (recognitionRef.current) {
-      const r = recognitionRef.current
+  const reportMic = useCallback((on: boolean) => {
+    micReadyRef.current = on
+    const ws = wsRef.current
+    if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'mic', on }))
+  }, [])
+
+  const startMic = useCallback((mode: LessonLanguage) => {
+    if (!isLiveRef.current || !micOnRef.current || recognitionRef.current || endingRef.current) return
+    setMicError('')
+    setMicStarting(mode === 'mixed')
+    reportMic(mode !== 'mixed')
+    const failed = (reason: MicError) => {
+      recognitionRef.current?.abort()
       recognitionRef.current = null
-      r.onend = null
-      r.onerror = null
-      r.onresult = null
-      try { r.stop() } catch { /* already stopped */ }
+      micOnRef.current = false
+      setMicStarting(false)
+      setInterim('')
+      setMicOn(false)
+      setMicError(reason)
+      reportMic(false)
     }
+    try {
+      recognitionRef.current = startSpeech(mode, {
+        ready() {
+          setMicStarting(false)
+          reportMic(true)
+        },
+        draft: setInterim,
+        final(text, lang) {
+          if (!isLiveRef.current || !text || text.length > MAX_CAPTION_LENGTH) return
+          const caption = { id: makeId(), text, lang }
+          pendingCaptions.current.set(caption.id, caption)
+          const ws = wsRef.current
+          if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'transcript', ...caption }))
+        },
+        error: failed,
+      })
+    } catch {
+      failed(mode === 'mixed' ? 'k5Unsupported' : 'speechFailed')
+    }
+  }, [reportMic])
+
+  const drainMic = useCallback(async () => {
+    const session = recognitionRef.current
+    if (!session) return
+    setDraining(true)
+    await session.finish()
+    if (recognitionRef.current === session) recognitionRef.current = null
+    setDraining(false)
+    setMicStarting(false)
+    setInterim('')
   }, [])
 
   const closeWs = useCallback(() => {
@@ -262,15 +290,14 @@ export default function TeacherPage() {
 
   const stopAll = useCallback(() => {
     isLiveRef.current = false
-    if (finishSpeechTimer.current) clearTimeout(finishSpeechTimer.current)
-    finishSpeechRef.current = null
     if (reconnectTimerRef.current) {
       clearTimeout(reconnectTimerRef.current)
       reconnectTimerRef.current = null
     }
-    stopRecognition()
+    recognitionRef.current?.abort()
+    recognitionRef.current = null
     closeWs()
-  }, [stopRecognition, closeWs])
+  }, [closeWs])
 
   const sendPendingCaptions = useCallback((ws: WebSocket) => {
     for (const caption of pendingCaptions.current.values()) {
@@ -311,7 +338,7 @@ export default function TeacherPage() {
     if (item) toastTimerRef.current = setTimeout(() => setToast(null), ms)
   }, [])
 
-  const connectWs = useCallback((roomCode: string, lang: Lang, token: string | null) => {
+  const connectWs = useCallback((roomCode: string, lang: LessonLanguage, token: string | null) => {
     closeWs()
     const ws = new WebSocket(getWsUrl())
     wsRef.current = ws
@@ -375,70 +402,9 @@ export default function TeacherPage() {
             )
           }
 
-          // Keep students informed about the mic state (also after a reconnect)
-          ws.send(JSON.stringify({ type: 'mic', on: micOnRef.current }))
-
-          // Start speech recognition only once (not on reconnect)
-          if (!recognitionRef.current) {
-            const SpeechAPI = window.SpeechRecognition ?? window.webkitSpeechRecognition
-            if (!SpeechAPI) return
-            isLiveRef.current = true
-
-            const recognition = new SpeechAPI()
-            recognition.lang = SPEECH_LOCALE[lang]
-            recognitionLangRef.current = lang
-            recognition.continuous = true
-            recognition.interimResults = true
-            recognitionRef.current = recognition
-
-            recognition.onresult = (evt: SpeechRecognitionEvent) => {
-              let draft = ''
-              for (let i = evt.resultIndex; i < evt.results.length; i++) {
-                const text = evt.results[i][0].transcript.trim()
-                if (!text || text.length > MAX_CAPTION_LENGTH) continue
-                if (evt.results[i].isFinal) {
-                  const caption = { id: makeId(), text, lang: recognitionLangRef.current }
-                  pendingCaptions.current.set(caption.id, caption)
-                  if (wsRef.current?.readyState === WebSocket.OPEN) {
-                    wsRef.current.send(JSON.stringify({ type: 'transcript', ...caption }))
-                  }
-                } else {
-                  draft += text + ' '
-                }
-              }
-              // Teacher-only preview; students get final phrases only (no flickering text)
-              setInterim(draft.trim())
-            }
-
-            recognition.onerror = (evt: SpeechRecognitionErrorEvent) => {
-              const micProblem = MIC_ERRORS[evt.error as keyof typeof MIC_ERRORS]
-              if (micProblem) {
-                // Don't pretend the mic works: switch it off and tell the teacher why
-                micOnRef.current = false
-                setMicOn(false)
-                setMicError(micProblem)
-                if (wsRef.current?.readyState === WebSocket.OPEN) {
-                  wsRef.current.send(JSON.stringify({ type: 'mic', on: false }))
-                }
-              } else if (evt.error !== 'no-speech' && evt.error !== 'aborted') {
-                console.warn(`[Speech] Error: ${evt.error}`)
-              }
-            }
-
-            recognition.onend = () => {
-              if (finishSpeechRef.current) {
-                finishSpeechRef.current()
-                return
-              }
-              if (isLiveRef.current && micOnRef.current) {
-                recognitionLangRef.current = languageRef.current
-                recognition.lang = SPEECH_LOCALE[recognitionLangRef.current]
-                try { recognition.start() } catch { /* already restarting */ }
-              }
-            }
-
-            if (micOnRef.current) recognition.start()
-          }
+          // Keep one microphone across room reconnects, including local K5.
+          if (recognitionRef.current || !micOnRef.current) reportMic(micOnRef.current && micReadyRef.current)
+          else startMic(lang)
 
         } else if (msg.type === 'caption' || msg.type === 'caption_conflict') {
           const caption = msg.caption as Caption | undefined
@@ -589,16 +555,16 @@ export default function TeacherPage() {
     }
 
     ws.onerror = () => { /* onclose handles it */ }
-  }, [closeWs, sendPendingCaptions, stopAll, showToast, subject, topic])
+  }, [closeWs, sendPendingCaptions, stopAll, showToast, subject, topic, startMic, reportMic])
 
   // Keep ref in sync so onclose can call connectWs without circular dep
   useEffect(() => {
     connectWsRef.current = connectWs
   }, [connectWs])
 
-  const beginLesson = useCallback((roomCode: string, lang: Lang, token: string | null) => {
+  const beginLesson = useCallback((roomCode: string, lang: LessonLanguage, token: string | null) => {
     const SpeechAPI = window.SpeechRecognition ?? window.webkitSpeechRecognition
-    if (!SpeechAPI) {
+    if (!SpeechAPI && lang !== 'mixed') {
       setState('error')
       setErrorMsg('unsupported')
       return
@@ -635,6 +601,8 @@ export default function TeacherPage() {
     setJoinToast(null)
     reconnectAttemptsRef.current = 0
     micOnRef.current = true
+    setMicStarting(lang === 'mixed')
+    setDraining(false)
     setMicOn(true)
     setMicError('')
     setState('connecting')
@@ -689,31 +657,19 @@ export default function TeacherPage() {
     return () => window.removeEventListener('beforeunload', onBeforeUnload)
   }, [state])
 
-  const stopLesson = useCallback(() => {
+  const stopLesson = useCallback(async () => {
     if (endingRef.current) return
     endingRef.current = true
     micOnRef.current = false
     setMicOn(false)
     setEnding(true)
     setConfirmEndOpen(false)
-    const finish = () => {
-      if (finishSpeechTimer.current) clearTimeout(finishSpeechTimer.current)
-      finishSpeechRef.current = null
-      endReadyRef.current = true
-      stopRecognition()
-      setInterim('')
-      if (wsRef.current?.readyState === WebSocket.OPEN) sendPendingCaptions(wsRef.current)
-    }
-    const recognition = recognitionRef.current
-    if (!recognition) {
-      finish()
-      return
-    }
-    // stop() may still emit a final result before onend.
-    finishSpeechRef.current = finish
-    finishSpeechTimer.current = setTimeout(finish, 2000)
-    try { recognition.stop() } catch { /* a previous stop may still be draining */ }
-  }, [sendPendingCaptions, stopRecognition])
+    // Finish audio first. The room queue writes the last caption before end_lesson.
+    await drainMic()
+    if (!isLiveRef.current) return
+    endReadyRef.current = true
+    if (wsRef.current?.readyState === WebSocket.OPEN) sendPendingCaptions(wsRef.current)
+  }, [sendPendingCaptions, drainMic])
 
   const saveCaption = (text: string) => {
     if (!editing || ending || editSaving || !text.trim() || wsRef.current?.readyState !== WebSocket.OPEN) return
@@ -753,22 +709,20 @@ export default function TeacherPage() {
   }, [])
 
   // Switch the lesson language without ending the lesson (mixed RU/KZ lessons are common)
-  const changeLessonLanguage = useCallback((lang: Lang) => {
-    if (lang === languageRef.current) return
+  const changeLessonLanguage = useCallback(async (lang: LessonLanguage) => {
+    if (lang === languageRef.current || endingRef.current || draining) return
+    await drainMic()
+    if (!isLiveRef.current || endingRef.current) return
     languageRef.current = lang
     setLanguage(lang)
-    setInterim('')
-    const recognition = recognitionRef.current
-    if (recognition) {
-      // stop() finalizes the current phrase; onend restarts recognition in the new language
-      if (micOnRef.current) { try { recognition.stop() } catch { /* already stopped */ } }
-    }
+    setMicError('')
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: 'language', language: lang }))
     }
     const saved = readSavedLesson()
     if (saved) saveLesson({ ...saved, lang })
-  }, [])
+    if (micOnRef.current) startMic(lang)
+  }, [drainMic, draining, startMic])
 
   const acknowledge = useCallback((item: FeedbackItem) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
@@ -777,28 +731,17 @@ export default function TeacherPage() {
   }, [])
 
   const toggleMic = useCallback(() => {
+    if (draining || endingRef.current) return
     const next = !micOnRef.current
     micOnRef.current = next
     setMicOn(next)
-    setInterim('')
     setMicError('')
-    const recognition = recognitionRef.current
-    if (recognition) {
-      if (next) {
-        // If the previous stop() is still finishing, onend will restart it instead
-        try {
-          recognition.lang = SPEECH_LOCALE[languageRef.current]
-          recognition.start()
-          recognitionLangRef.current = languageRef.current
-        } catch { /* still stopping */ }
-      } else {
-        try { recognition.stop() } catch { /* already stopped */ }
-      }
+    if (next) startMic(languageRef.current)
+    else {
+      reportMic(false)
+      void drainMic()
     }
-    if (wsRef.current?.readyState === WebSocket.OPEN) {
-      wsRef.current.send(JSON.stringify({ type: 'mic', on: next }))
-    }
-  }, [])
+  }, [drainMic, draining, reportMic, startMic])
 
   const toggleSound = useCallback(() => {
     setSoundOn(prev => {
@@ -810,6 +753,7 @@ export default function TeacherPage() {
 
 
   const [subjectName, ...exampleTopics] = lessonSubjects[subject][uiLang]
+  const lessonLanguages: readonly LessonLanguage[] = mounted && supportsMixedHost() ? [...LANGS, 'mixed'] : LANGS
 
   // ── Idle / Stopped ─────────────────────────────────────────────────────────
   if (state === 'idle' || state === 'stopped') {
@@ -853,22 +797,23 @@ export default function TeacherPage() {
             <div role="group" aria-labelledby="lesson-lang-label" className="space-y-2">
               <p id="lesson-lang-label" className="text-base font-medium text-gray-700 dark:text-gray-200">{t.lessonLanguage}</p>
               <div className="flex flex-wrap gap-2 justify-center">
-                {LANGS.map(lang => (
+                {lessonLanguages.map(lang => (
                   <button
                     key={lang}
-                    lang={lang}
+                    lang={lang === 'mixed' ? undefined : lang}
                     aria-pressed={language === lang}
                     onClick={() => setLanguage(lang)}
-                    className={`flex-1 px-2 py-2.5 rounded-xl text-base font-medium border-2 transition-colors ${
+                    className={`${lang === 'mixed' ? 'w-full' : 'flex-1'} px-2 py-2.5 rounded-xl text-base font-medium border-2 transition-colors ${
                       language === lang
                         ? 'bg-blue-700 border-blue-700 text-white'
                         : 'bg-white border-gray-300 text-gray-800 hover:border-blue-600 dark:bg-gray-900 dark:border-gray-600 dark:text-gray-100'
                     }`}
                   >
-                    {LANG_NAMES[lang]}
+                    {LESSON_NAMES[lang]}
                   </button>
                 ))}
               </div>
+              {language === 'mixed' && <p className="text-sm text-gray-600 dark:text-gray-300">{t.k5Help}</p>}
             </div>
             <div className="space-y-4 text-left">
               <div className="space-y-1.5">
@@ -1179,7 +1124,7 @@ export default function TeacherPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   onClick={toggleMic}
-                  disabled={ending}
+                  disabled={ending || draining}
                   aria-describedby="mic-status"
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-semibold border-2 transition-colors ${
                     micOn
@@ -1191,28 +1136,28 @@ export default function TeacherPage() {
                   {micOn ? t.micOff : t.micOn}
                 </button>
                 <p id="mic-status" role="status" className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
-                  <span aria-hidden="true" className={`w-2.5 h-2.5 rounded-full ${micOn ? 'bg-red-600' : 'bg-gray-400'}`} />
-                  {micOn ? t.micActive : t.micPaused}
+                  <span aria-hidden="true" className={`w-2.5 h-2.5 rounded-full ${micOn && !micStarting && !draining ? 'bg-red-600' : 'bg-gray-400'}`} />
+                  {draining ? t.finishingSpeech : micStarting ? t.k5Starting : micOn ? (language === 'mixed' ? t.k5Active : t.micActive) : t.micPaused}
                 </p>
               </div>
             )}
             {state === 'active' && (
               <div role="group" aria-labelledby="live-lang-label" className="flex flex-wrap items-center gap-2">
                 <span id="live-lang-label" className="text-sm text-gray-700 dark:text-gray-200">{t.lessonLanguage}</span>
-                {LANGS.map(lang => (
+                {lessonLanguages.map(lang => (
                   <button
                     key={lang}
-                    lang={lang}
+                    lang={lang === 'mixed' ? undefined : lang}
                     aria-pressed={language === lang}
                     onClick={() => changeLessonLanguage(lang)}
-                    disabled={ending}
+                    disabled={ending || draining}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${
                       language === lang
                         ? 'bg-blue-700 border-blue-700 text-white'
                         : 'bg-white border-gray-300 text-gray-800 hover:border-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100'
                     }`}
                   >
-                    {LANG_NAMES[lang]}
+                    {LESSON_NAMES[lang]}
                   </button>
                 ))}
               </div>
@@ -1262,7 +1207,7 @@ export default function TeacherPage() {
                   </div>
                 ))}
                 {interim && (
-                  <span lang={language} className="text-gray-600 dark:text-gray-300 italic" title={t.recognizingTitle}>
+                  <span lang={language === 'mixed' ? 'kk' : language} className="text-gray-600 dark:text-gray-300 italic" title={t.recognizingTitle}>
                     {interim}
                     <span className="sr-only">{t.recognizing}</span>
                   </span>

@@ -10,6 +10,13 @@ export const LANG_NAMES: Record<Lang, string> = {
   en: 'English',
 }
 
+// Mixed mode belongs to the lesson, not to the UI or an individual caption.
+export type LessonLanguage = Lang | 'mixed'
+export const LESSON_NAMES = { ...LANG_NAMES, mixed: 'Қазақша + Русский' }
+export function isLessonLanguage(value: unknown): value is LessonLanguage {
+  return value === 'mixed' || LANGS.includes(value as Lang)
+}
+
 // -700 shades keep white text at WCAG AA contrast (≥ 4.5:1) and look calmer than -500
 export const SIGNALS: Array<{ type: SignalType; icon: string; bg: string; activeBg: string }> = [
   { type: 'confused',   icon: '🤔', bg: 'bg-amber-700',   activeBg: 'active:bg-amber-800'   },

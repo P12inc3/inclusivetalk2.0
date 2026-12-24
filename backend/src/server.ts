@@ -18,7 +18,8 @@ const HEARTBEAT_INTERVAL_MS = 30_000 // ping all sockets every 30 s
 const MAX_TRANSCRIPT_LEN = 3_000
 const VALID_SIGNALS = ['confused', 'repeat', 'slow', 'question', 'understood']
 const VALID_LANGUAGES = ['ru', 'kk', 'en'] as const
-type RoomLanguage = typeof VALID_LANGUAGES[number]
+type CaptionLanguage = typeof VALID_LANGUAGES[number]
+type RoomLanguage = CaptionLanguage | 'mixed'
 
 // ── Room state ────────────────────────────────────────────────────────────────
 
@@ -125,10 +126,14 @@ function toFeedbackId(raw: unknown): string {
   return /^[\w-]{1,64}$/.test(id) ? id : ''
 }
 
-function toLang(raw: string): RoomLanguage {
+function toLang(raw: string): CaptionLanguage {
   return (VALID_LANGUAGES as readonly string[]).includes(raw)
-    ? (raw as RoomLanguage)
+    ? (raw as CaptionLanguage)
     : 'ru'
+}
+
+function roomLanguage(value: unknown): RoomLanguage {
+  return value === 'mixed' ? 'mixed' : toLang(String(value ?? ''))
 }
 
 // ── Server ────────────────────────────────────────────────────────────────────
@@ -216,7 +221,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (socketMeta.has(socket) || String(msg.code) !== code || socket.readyState !== WebSocket.OPEN) return
 
         if (role === 'teacher') {
-          const language = toLang(String(msg.language ?? 'ru'))
+          const language = roomLanguage(msg.language)
           const existingRoom = rooms.get(code)
 
           if (!existingRoom) {
@@ -390,7 +395,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (!meta || meta.role !== 'teacher') return
         const room = rooms.get(meta.code)
         if (!room || room.teacher !== socket) return
-        const language = toLang(String(msg.language ?? ''))
+        const language = roomLanguage(msg.language)
         if (language === room.language) return
         room.language = language
         broadcastStudents(room, { type: 'lesson_language', language })

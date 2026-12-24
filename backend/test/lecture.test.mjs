@@ -217,6 +217,36 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
   }
 })
 
+test('mixed lesson preserves both caption languages and combines personal and subject hints', async t => {
+  const { url } = await startBackend(t, { LESSON_DB_PATH: ':memory:' })
+  const code = '474216'
+  const teacher = await connect(t, url, {
+    role: 'teacher', code, language: 'mixed', subject: 'biology', glossary: 'Excel = эксель',
+  })
+  teacher.register()
+  await teacher.next('registered')
+  const student = await connect(t, url, { role: 'student', code, name: 'Test' })
+  student.register()
+  assert.equal((await student.next('joined')).language, 'mixed')
+  const raw = 'Бүгін фото синтез, откройте эксель.'
+  teacher.send({ type: 'transcript', id: 'first', text: raw, lang: 'kk' })
+  const first = await student.next('transcript')
+  assert.equal(first.text, raw)
+  assert.equal(first.lang, 'kk')
+  const hint = await teacher.next('caption_suggestion')
+  assert.equal(hint.text, 'Бүгін фотосинтез, откройте Excel.')
+  teacher.send({ type: 'caption_edit', id: hint.id, version: hint.version, text: hint.text })
+  assert.equal((await student.next('caption_updated')).caption.text, hint.text)
+  teacher.send({ type: 'transcript', id: 'second', text: 'Следующий слайд.', lang: 'ru' })
+  assert.equal((await student.next('transcript')).lang, 'ru')
+  for (const language of ['ru', 'mixed']) {
+    teacher.send({ type: 'language', language })
+    assert.equal((await student.next('lesson_language')).language, language)
+  }
+  teacher.send({ type: 'end_lesson' })
+  await student.next('room_closed')
+})
+
 test('lesson context survives reconnects and only confirmed subject hints reach the archive', async t => {
   const { url } = await startBackend(t, { LESSON_DB_PATH: ':memory:' })
   const code = '574216'
