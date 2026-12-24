@@ -22,10 +22,12 @@ async function startBackend(t, env) {
   }
   t.after(stop)
 
+  const output = []
+  child.stdout.on('data', chunk => output.push(chunk.toString()))
   const logs = createInterface({ input: child.stdout })
   for await (const line of logs) {
     const port = line.match(/Server listening at http:\/\/127\.0\.0\.1:(\d+)/)?.[1]
-    if (port) return { url: 'http://127.0.0.1:' + port, stop }
+    if (port) return { url: 'http://127.0.0.1:' + port, stop, output }
   }
   throw new Error('Backend exited before it started listening')
 }
@@ -181,9 +183,73 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
     await backend.stop()
     backend = await startBackend(t, env)
     assert.equal(await (await download()).text(), expected)
+    for (const format of ['pdf', 'docx']) {
+      const archived = await download(backend.url, downloadToken, format)
+      assert.equal(archived.status, 200)
+      assert.ok((await archived.arrayBuffer()).byteLength > 1000)
+    }
   } finally {
     await backend?.stop()
     provider.close()
     await rm(folder, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
   }
+})
+
+test('feedback survives both reconnects without duplicates or personal data in logs', async t => {
+  const { url, output } = await startBackend(t, { LESSON_DB_PATH: ':memory:' })
+  const code = '879421'
+  const name = 'PrivateStudent'
+  const text = 'PrivateQuestion'
+  const teacher = await connect(t, url, { role: 'teacher', code })
+  teacher.register()
+  const { teacherToken } = await teacher.next('registered')
+  const student = await connect(t, url, { role: 'student', code, name })
+  student.register()
+  const { studentId, lessonId, downloadToken } = await student.next('joined')
+  teacher.close()
+  await student.next('teacher_disconnected')
+
+  const question = { type: 'question', text, feedbackId: 'question-1' }
+  student.send(question)
+  student.send(question)
+  student.send({ type: 'signal', signalId: 'undo', signalType: 'repeat' })
+  student.send({ type: 'signal_cancel', signalId: 'undo' })
+  await student.next('cancel_confirmed')
+  student.send({ type: 'signal', signalId: 'slow', signalType: 'slow' })
+  const resumedTeacher = await connect(t, url, { role: 'teacher', code, token: teacherToken })
+  resumedTeacher.register()
+  await resumedTeacher.next('registered')
+  await student.next('teacher_reconnected')
+  const queued = await resumedTeacher.next('question')
+  assert.equal(queued.text, text)
+  assert.equal(queued.studentId, studentId)
+  assert.equal((await resumedTeacher.next('signal')).signalId, 'slow')
+  assert.equal((await resumedTeacher.next('signal_cancelled')).signalId, 'undo')
+  const receipt = { studentId, feedbackId: question.feedbackId }
+  resumedTeacher.send({ type: 'received', ...receipt })
+  assert.equal((await student.next('delivered')).feedbackId, question.feedbackId)
+  student.close()
+  await resumedTeacher.next('student_left')
+  resumedTeacher.send({ type: 'ack', ...receipt })
+  await resumedTeacher.next('ack_confirmed')
+
+  const resumedStudent = await connect(t, url, {
+    role: 'student', code, name, lessonId, downloadToken, awaiting: [question.feedbackId],
+  })
+  resumedStudent.register()
+  const joined = await resumedStudent.next('joined')
+  assert.equal(joined.studentId, studentId)
+  assert.equal(joined.teacherConnected, true)
+  assert.equal((await resumedStudent.next('acknowledged')).feedbackId, question.feedbackId)
+  resumedStudent.send(question)
+  resumedStudent.send({ ...question, feedbackId: 'question-2' })
+  assert.equal((await resumedTeacher.next('question')).feedbackId, 'question-2')
+  resumedTeacher.send({ type: 'end_lesson' })
+  await resumedTeacher.next('lesson_ended')
+  for (const value of [text, name, downloadToken, teacherToken, studentId]) {
+    assert.equal(output.join('').includes(value), false)
+  }
+  const expired = await connect(t, url, { role: 'teacher', code, token: teacherToken })
+  expired.register()
+  assert.equal((await expired.next('error')).code, 'lesson_expired')
 })

@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
 const RETENTION_MS = 7 * 24 * 60 * 60 * 1000
@@ -13,11 +14,14 @@ export interface Caption {
   lang: string
 }
 
-const path = process.env.LESSON_DB_PATH || './data/lessons.sqlite'
+// Use the same database whether launched from the repository root or backend/.
+const path = process.env.LESSON_DB_PATH || fileURLToPath(new URL('../data/lessons.sqlite', import.meta.url))
 if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
 const db = new DatabaseSync(path)
 db.exec(`
   PRAGMA journal_mode = WAL;
+  PRAGMA synchronous = FULL;
+  PRAGMA busy_timeout = 5000;
   PRAGMA foreign_keys = ON;
   CREATE TABLE IF NOT EXISTS lessons (
     id TEXT PRIMARY KEY,

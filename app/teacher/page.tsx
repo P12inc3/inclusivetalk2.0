@@ -11,7 +11,7 @@ import Dialog from '../components/Dialog'
 import { useWakeLock } from '../useWakeLock'
 import { useMounted } from '../useMounted'
 import { SIGNAL_LABELS } from '../i18n'
-import { LANGS, LANG_NAMES, SIGNALS, getWsUrl, MAX_RECONNECT_ATTEMPTS, reconnectDelay, makeId, type Lang } from '../constants'
+import { LANGS, LANG_NAMES, SIGNALS, getWsUrl, registrationDeadline, MAX_RECONNECT_ATTEMPTS, reconnectDelay, makeId, type Lang } from '../constants'
 
 type LessonState = 'idle' | 'connecting' | 'active' | 'stopped' | 'error'
 
@@ -38,6 +38,8 @@ const MIC_ERRORS = {
   'not-allowed': 'denied',
   'service-not-allowed': 'speechDenied',
   'audio-capture': 'noMic',
+  'network': 'speechFailed',
+  'language-not-supported': 'speechFailed',
 } as const
 type MicError = typeof MIC_ERRORS[keyof typeof MIC_ERRORS]
 const TOAST_MS = 8_000
@@ -106,7 +108,6 @@ function FeedbackIcon({ item }: { item: FeedbackItem }) {
 
 // ── Saved lesson: survives a page reload or an accidentally closed tab ───────
 const LS_LESSON_KEY = 'inclusivetalk_teacher_lesson'
-const SAVED_LESSON_TTL_MS = 2 * 60 * 60 * 1000
 const SAVED_LESSON_HEARTBEAT_MS = 10_000
 // Server keeps a room for 60 s after the teacher disconnects; within that window students reconnect by themselves
 const ROOM_GRACE_MS = 60_000
@@ -123,7 +124,7 @@ function readSavedLesson(): SavedLesson | null {
     const raw = JSON.parse(localStorage.getItem(LS_LESSON_KEY) ?? 'null') as Partial<SavedLesson> | null
     if (!raw || !/^\d{6}$/.test(String(raw.code)) || !LANGS.includes(raw.lang as Lang)
       || typeof raw.token !== 'string' || typeof raw.savedAt !== 'number'
-      || Date.now() - raw.savedAt > SAVED_LESSON_TTL_MS) return null
+      || Date.now() - raw.savedAt >= ROOM_GRACE_MS) return null
     return raw as SavedLesson
   } catch { return null }
 }
@@ -175,7 +176,7 @@ export default function TeacherPage() {
   const [connected, setConnected] = useState(false)
   const [reconnecting, setReconnecting] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [errorMsg, setErrorMsg] = useState<'serverError' | 'connectionLost' | 'unsupported' | ''>('')
+  const [errorMsg, setErrorMsg] = useState<'serverError' | 'connectFailed' | 'expired' | 'connectionLost' | 'unsupported' | ''>('')
 
   const [signals, setSignals] = useState<FeedbackItem[]>([])
   const [toast, setToast] = useState<FeedbackItem | null>(null)
@@ -192,11 +193,17 @@ export default function TeacherPage() {
   const [confirmEndOpen, setConfirmEndOpen] = useState(false)
   // Read on the client only; rendered after hydration (see `mounted`)
   const mounted = useMounted()
-  const [savedLesson, setSavedLesson] = useState<(SavedLesson & { roomAlive: boolean }) | null>(() => {
-    if (typeof window === 'undefined') return null
-    const lesson = readSavedLesson()
-    return lesson && { ...lesson, roomAlive: Date.now() - lesson.savedAt < ROOM_GRACE_MS - SAVED_LESSON_HEARTBEAT_MS }
-  })
+  const [savedLesson, setSavedLesson] = useState<SavedLesson | null>(() =>
+    typeof window === 'undefined' ? null : readSavedLesson())
+  const [expired, setExpired] = useState(false)
+  useEffect(() => {
+    if (!savedLesson) return
+    const timer = setTimeout(() => {
+      setSavedLesson(null)
+      setExpired(true)
+    }, Math.max(0, savedLesson.savedAt + ROOM_GRACE_MS - Date.now()))
+    return () => clearTimeout(timer)
+  }, [savedLesson])
 
   const [students, setStudents] = useState<StudentInfo[]>([])
   const [studentPanelOpen, setStudentPanelOpen] = useState(false)
@@ -221,7 +228,8 @@ export default function TeacherPage() {
   const languageRef = useRef<Lang>('ru')
   const recognitionLangRef = useRef<Lang>('ru')
   const soundOnRef = useRef(soundOn)
-  const signalsRef = useRef<FeedbackItem[]>([])
+  const received = useRef(new Set<string>())
+  const teacherTokenRef = useRef<string | null>(null)
   // Used to call connectWs from within its own onclose without circular dep
   const connectWsRef = useRef<((roomCode: string, lang: Lang, token: string | null) => void) | null>(null)
 
@@ -279,7 +287,6 @@ export default function TeacherPage() {
   }, [])
 
   useEffect(() => { soundOnRef.current = soundOn }, [soundOn])
-  useEffect(() => { signalsRef.current = signals }, [signals])
 
   // Esc closes the mobile panels
   useEffect(() => {
@@ -304,6 +311,7 @@ export default function TeacherPage() {
     closeWs()
     const ws = new WebSocket(getWsUrl())
     wsRef.current = ws
+    const registered = registrationDeadline(ws)
 
     ws.onopen = () => {
       const msg: Record<string, unknown> = {
@@ -327,8 +335,10 @@ export default function TeacherPage() {
         const msg = JSON.parse(event.data) as Record<string, unknown>
 
         if (msg.type === 'registered') {
+          registered()
           // Remember the lesson so a reload or a closed tab can resume it with the same code
           const teacherToken = String(msg.teacherToken ?? '')
+          teacherTokenRef.current = teacherToken
           if (teacherToken) saveLesson({ code: roomCode, lang, token: teacherToken, savedAt: Date.now() })
 
           reconnectAttemptsRef.current = 0
@@ -473,7 +483,7 @@ export default function TeacherPage() {
           if (msg.code === 'room_taken' || msg.code === 'lesson_expired') clearSavedLesson()
           stopAll()
           setState('error')
-          setErrorMsg('serverError')
+          setErrorMsg(msg.code === 'lesson_expired' ? 'expired' : 'serverError')
 
         } else if (msg.type === 'student_joined') {
           const name = String(msg.name ?? '')
@@ -510,16 +520,24 @@ export default function TeacherPage() {
             if (!letter) return
             item = { ...base, kind: 'gesture', gestureLetter: letter }
           }
-          setSignals(prev => [item, ...prev].slice(0, 10))
+          const key = item.studentId + ':' + item.id
+          ws.send(JSON.stringify({ type: 'received', feedbackId: item.id, studentId: item.studentId }))
+          if (received.current.has(key)) return
+          received.current.add(key)
+          setSignals(prev => [item, ...prev])
           showToast(item)
           if (soundOnRef.current) playBeep()
 
+        } else if (msg.type === 'ack_confirmed') {
+          const match = (item: FeedbackItem) => item.id === msg.feedbackId && item.studentId === msg.studentId
+          setSignals(prev => prev.map(item => match(item) ? { ...item, acknowledged: true } : item))
+          setToast(prev => prev && match(prev) ? null : prev)
         } else if (msg.type === 'signal_cancelled') {
           // Student pressed "Undo": remove the signal quietly
           const signalId = String(msg.signalId ?? '')
           const studentId = String(msg.studentId ?? '')
           const match = (s: FeedbackItem) => s.id === signalId && s.studentId === studentId
-          if (!signalId || !signalsRef.current.some(match)) return
+          if (!signalId) return
           setSignals(prev => prev.filter(s => !match(s)))
           setToast(prev => (prev && match(prev) ? null : prev))
         }
@@ -537,20 +555,23 @@ export default function TeacherPage() {
         setEditError('editDisconnected')
       }
 
-      if (!isLiveRef.current) return    // user stopped the lesson
+      if (!isLiveRef.current) return
+      // Freeze the recovery deadline at the last disconnect, even while retrying.
+      if (teacherTokenRef.current && reconnectAttemptsRef.current === 0) {
+        saveLesson({ code: roomCode, token: teacherTokenRef.current, lang: languageRef.current, savedAt: Date.now() })
+      }
 
       // Attempt reconnect with exponential backoff
       reconnectAttemptsRef.current += 1
       if (reconnectAttemptsRef.current > MAX_RECONNECT_ATTEMPTS) {
         stopAll()
         setState('error')
-        setErrorMsg('connectionLost')
+        setErrorMsg(teacherTokenRef.current ? 'connectionLost' : 'connectFailed')
         return
       }
 
       setReconnecting(true)
-      const saved = readSavedLesson()
-      const savedToken = saved?.code === roomCode ? saved.token : null
+      const savedToken = teacherTokenRef.current
       reconnectTimerRef.current = setTimeout(() => {
         if (isLiveRef.current) connectWsRef.current?.(roomCode, languageRef.current, savedToken)
       }, reconnectDelay(reconnectAttemptsRef.current))
@@ -575,6 +596,10 @@ export default function TeacherPage() {
     languageRef.current = lang
     setLanguage(lang)
     setSavedLesson(null)
+    setExpired(false)
+    teacherTokenRef.current = token
+    isLiveRef.current = true
+    received.current.clear()
     setCode(roomCode)
     endingRef.current = false
     endReadyRef.current = false
@@ -613,7 +638,13 @@ export default function TeacherPage() {
   }, [beginLesson, language, savedLesson])
 
   const resumeLesson = useCallback(() => {
-    if (savedLesson) beginLesson(savedLesson.code, savedLesson.lang, savedLesson.token)
+    if (!savedLesson) return
+    if (Date.now() - savedLesson.savedAt >= ROOM_GRACE_MS) {
+      setSavedLesson(null)
+      setExpired(true)
+      return
+    }
+    beginLesson(savedLesson.code, savedLesson.lang, savedLesson.token)
   }, [beginLesson, savedLesson])
 
   const discardSavedLesson = useCallback(() => {
@@ -624,13 +655,20 @@ export default function TeacherPage() {
 
   // Heartbeat: tells a reloaded page how long ago the lesson was last alive
   useEffect(() => {
-    if (state !== 'active') return
-    const id = setInterval(() => {
-      const lesson = readSavedLesson()
-      if (lesson) saveLesson({ ...lesson, savedAt: Date.now() })
-    }, SAVED_LESSON_HEARTBEAT_MS)
-    return () => clearInterval(id)
-  }, [state])
+    if (state !== 'active' || !connected) return
+    const save = () => {
+      const token = teacherTokenRef.current
+      if (token && isLiveRef.current && wsRef.current?.readyState === WebSocket.OPEN) {
+        saveLesson({ code, token, lang: languageRef.current, savedAt: Date.now() })
+      }
+    }
+    const id = setInterval(save, SAVED_LESSON_HEARTBEAT_MS)
+    window.addEventListener('pagehide', save)
+    return () => {
+      clearInterval(id)
+      window.removeEventListener('pagehide', save)
+    }
+  }, [state, connected, code])
 
   // Ask before closing the tab mid-lesson (the browser shows its own dialog)
   useEffect(() => {
@@ -676,6 +714,7 @@ export default function TeacherPage() {
 
   const retry = useCallback(() => {
     stopAll()
+    setSavedLesson(readSavedLesson())
     setState('idle')
     setCode('')
     setTranscript([])
@@ -696,6 +735,9 @@ export default function TeacherPage() {
   }, [code])
 
   const clearSignals = useCallback(() => {
+    if (wsRef.current?.readyState !== WebSocket.OPEN) return
+    wsRef.current.send(JSON.stringify({ type: 'clear_feedback' }))
+    setToast(null)
     setSignals([])
   }, [])
 
@@ -718,8 +760,6 @@ export default function TeacherPage() {
   }, [])
 
   const acknowledge = useCallback((item: FeedbackItem) => {
-    setSignals(prev => prev.map(s => (s.id === item.id ? { ...s, acknowledged: true } : s)))
-    setToast(prev => (prev?.id === item.id ? null : prev))
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: 'ack', feedbackId: item.id, studentId: item.studentId }))
     }
@@ -775,9 +815,7 @@ export default function TeacherPage() {
                   {t.previousLesson.replace('{code}', savedLesson.code)}
                 </h2>
                 <p className="text-base text-gray-700 dark:text-gray-200">
-                  {savedLesson.roomAlive
-                    ? t.resumeAuto
-                    : t.resumeManual.replace('{code}', savedLesson.code)}
+                  {t.resumeAuto}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button
@@ -795,6 +833,7 @@ export default function TeacherPage() {
                 </div>
               </section>
             )}
+            {expired && state === 'idle' && <p role="status">{t.expired}</p>}
             {state === 'stopped' && (
               <p role="status" className="text-base text-gray-700 dark:text-gray-200">{t.ended}</p>
             )}
@@ -834,6 +873,18 @@ export default function TeacherPage() {
               </button>
             )}
           </div>
+        </main>
+      </div>
+    )
+  }
+
+  if (state === 'connecting') {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <SiteHeader />
+        <main id="main" className="flex-1 grid place-content-center text-center gap-5 px-4">
+          <p role="status" className="text-lg">{reconnecting ? t.tryingAgain : t.connecting}</p>
+          <button onClick={retry} className="min-h-11 rounded-xl px-6 border-2">{t.cancelConnect}</button>
         </main>
       </div>
     )
@@ -906,6 +957,7 @@ export default function TeacherPage() {
                 </span>
               ) : (
                 <button
+                  disabled={!connected}
                   onClick={() => acknowledge(item)}
                   aria-label={`${t.ack}: ${feedbackText(item, uiLang)}`}
                   className="px-3 py-1.5 rounded-lg text-xs font-semibold border-2 border-gray-300 text-gray-800 hover:border-green-700 hover:text-green-800 dark:border-gray-600 dark:text-gray-100 dark:hover:border-green-400 transition-colors"
@@ -927,8 +979,6 @@ export default function TeacherPage() {
     ? t.savingLecture
     : connected
     ? t.connected
-    : state === 'connecting'
-    ? t.connecting
     : reconnecting
     ? t.reconnecting
     : t.disconnected
@@ -1059,7 +1109,7 @@ export default function TeacherPage() {
           <h1 className="sr-only">{t.lesson} {code}</h1>
 
           <section aria-label={t.lessonCode} className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 mb-6 space-y-4">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">{t.lessonCode}</span>
               <div role="status" className="flex items-center gap-2">
                 <span aria-hidden="true" className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-green-600' : 'bg-amber-500'}`} />
@@ -1068,7 +1118,7 @@ export default function TeacherPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <span className="text-5xl font-mono font-bold text-gray-900 dark:text-white tracking-widest">{code}</span>
+              <span className="text-4xl sm:text-5xl font-mono font-bold text-gray-900 dark:text-white tracking-widest">{code}</span>
               <button
                 onClick={copyCode}
                 className="px-3 py-2 text-sm font-medium bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/50 dark:hover:bg-blue-900/80 text-blue-800 dark:text-blue-200 rounded-lg transition-colors"
@@ -1186,6 +1236,7 @@ export default function TeacherPage() {
                 <FeedbackIcon item={toast} />
                 <p className="flex-1 min-w-0 pt-1 font-medium text-sm leading-snug break-words line-clamp-3">{feedbackText(toast, uiLang)}</p>
                 <button
+                  disabled={!connected}
                   onClick={() => acknowledge(toast)}
                   aria-label={`${t.ack}: ${feedbackText(toast, uiLang)}`}
                   className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border-2 border-white/60 hover:bg-white/15 dark:border-gray-900/40 dark:hover:bg-black/10"

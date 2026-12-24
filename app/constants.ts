@@ -31,6 +31,14 @@ export function getWsUrl(): string {
   return `${proto}://${window.location.hostname}:3001/ws`
 }
 
+// Also bound a socket that opens but never completes registration.
+export function registrationDeadline(ws: WebSocket) {
+  const timer = window.setTimeout(() => ws.close(), 10_000)
+  const clear = () => window.clearTimeout(timer)
+  ws.addEventListener('close', clear, { once: true })
+  return clear
+}
+
 export const MAX_RECONNECT_ATTEMPTS = 5
 
 export function reconnectDelay(attempt: number): number {

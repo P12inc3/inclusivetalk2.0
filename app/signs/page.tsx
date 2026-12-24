@@ -30,11 +30,11 @@ function Radio<T extends string | number>({ name, legend, value, options, onChan
   name: string; legend: string; value: T; options: { value: T; label: string; hint?: string }[]; onChange: (v: T) => void
 }) {
   return (
-    <fieldset>
+    <fieldset className="min-w-0 max-w-full">
       <legend className="it-text text-sm font-semibold text-gray-800 dark:text-gray-100 mb-2">{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map(o => (
-          <label key={String(o.value)} className="cursor-pointer" title={o.hint}>
+          <label key={String(o.value)} className="min-w-0 max-w-full cursor-pointer" title={o.hint}>
             <input type="radio" name={name} className="peer sr-only" checked={value === o.value} onChange={() => onChange(o.value)} />
             <span className={choice}>{o.label}{o.hint && <span className="sr-only"> — {o.hint}</span>}</span>
           </label>
@@ -101,12 +101,12 @@ export default function SignsPage() {
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950">
       <SiteHeader />
       <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 md:py-8">
-        <h1 className="it-text text-3xl font-bold text-gray-900 dark:text-white">{common.title}</h1>
+        <h1 className="it-text text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">{common.title}</h1>
         <p className="it-muted mt-2 text-gray-700 dark:text-gray-300 max-w-2xl">
           {t.description}
         </p>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="mt-6 grid grid-cols-1 gap-6 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* ── Avatar ─────────────────────────────────────────── */}
           <section aria-labelledby="avatar-title" className="space-y-4">
             <h2 id="avatar-title" className="sr-only">{common.avatar}</h2>

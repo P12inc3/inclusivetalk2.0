@@ -2,7 +2,7 @@ import Fastify from 'fastify'
 import cors from '@fastify/cors'
 import websocketPlugin from '@fastify/websocket'
 import { WebSocket } from 'ws'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import {
   appendCaption, createLesson, editCaption, findCaption, findParticipantLesson, finishLesson,
   grantDownload, lectureText, purgeExpiredLessons, recentCaptions, type Caption,
@@ -29,7 +29,13 @@ interface Student {
   joinedAt: number
 }
 
+interface Feedback {
+  message?: Record<string, unknown>
+  status: 'pending' | 'delivered' | 'seen' | 'cancelled'
+}
+
 interface Room {
+  feedback: Map<string, Feedback>
   lessonId: string
   teacher: WebSocket | null
   teacherToken: string
@@ -76,7 +82,7 @@ function closeRoom(code: string, reason: 'ended_by_teacher' | 'teacher_timeout')
     socketMeta.delete(socket)
     socket.close()
   }
-  app.log.info({ code, reason }, 'Room closed')
+  app.log.info('Room closed')
 }
 
 async function reviewCaption(code: string, room: Room, caption: Caption): Promise<void> {
@@ -115,7 +121,7 @@ function toLang(raw: string): RoomLanguage {
 
 // ── Server ────────────────────────────────────────────────────────────────────
 
-const app = Fastify({ logger: { level: 'info' } })
+const app = Fastify({ logger: { level: 'info' }, disableRequestLogging: true })
 
 await app.register(cors, { origin: true })
 await app.register(websocketPlugin)
@@ -183,9 +189,10 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
               aiBusy: false,
               glossary: parseCaptionGlossary(msg.glossary) ?? defaultCaptionGlossary,
               students: new Map<string, Student>(),
+              feedback: new Map(),
               language,
             })
-            app.log.info({ code }, 'Room created')
+            app.log.info('Room created')
           } else {
             // Existing room — validate token
             const providedToken = String(msg.token ?? '')
@@ -219,11 +226,20 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
             glossary: room.glossary.source,
           })
 
+          // A resumed tab can still display an item cancelled during the outage.
+          // Replay the cancellation as well as pending and unread messages.
+          for (const [key, item] of room.feedback) {
+            if (item.message) send(socket, item.message)
+            else if (item.status === 'cancelled') {
+              const [studentId, signalId] = key.split(':')
+              send(socket, { type: 'signal_cancelled', studentId, signalId })
+            }
+          }
           if (isReconnect) {
             broadcastStudents(room, { type: 'teacher_reconnected' })
-            app.log.info({ code }, 'Teacher reconnected, grace period cancelled')
+            app.log.info('Teacher reconnected, grace period cancelled')
           } else {
-            app.log.info({ code }, 'Teacher registered room')
+            app.log.info('Teacher registered room')
           }
 
         } else if (role === 'student') {
@@ -247,24 +263,39 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
             socket.close()
             return
           }
-          const studentId = randomUUID()
+          const downloadToken = resuming ? token : grantDownload(room.lessonId)
+          // A verified participant keeps the same inbox across socket replacements.
+          const studentId = createHash('sha256').update('student:' + downloadToken).digest('hex')
+          const old = room.students.get(studentId)
+          if (old) {
+            socketMeta.delete(old.socket)
+            old.socket.close()
+          }
           const joinedAt = Date.now()
           const student: Student = { id: studentId, name, socket, joinedAt }
           room.students.set(studentId, student)
           socketMeta.set(socket, { code, role: 'student', name, studentId })
           send(socket, {
             type: 'joined', studentId, language: room.language, micOn: room.micOn,
-            lessonId: room.lessonId, downloadToken: resuming ? token : grantDownload(room.lessonId),
+            lessonId: room.lessonId, downloadToken, teacherConnected: room.teacher !== null,
             captions: recentCaptions(room.lessonId),
           })
 
+          if (Array.isArray(msg.awaiting)) {
+            for (const rawId of msg.awaiting) {
+              const feedbackId = toFeedbackId(rawId)
+              if (room.feedback.get(studentId + ':' + feedbackId)?.status === 'seen') {
+                send(socket, { type: 'acknowledged', feedbackId })
+              }
+            }
+          }
           if (room.teacher) {
-            send(room.teacher, { type: 'student_joined', studentId, name, joinedAt })
+            if (!old) send(room.teacher, { type: 'student_joined', studentId, name, joinedAt })
           } else {
             // Teacher is temporarily disconnected
             send(socket, { type: 'teacher_disconnected' })
           }
-          app.log.info({ code, studentId, name }, 'Student joined room')
+          app.log.info('Student joined room')
         }
 
       // ── transcript (teacher → students) ─────────────────────────────────
@@ -279,16 +310,30 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         send(socket, { type: 'lesson_ended' })
         socket.close()
 
-      } else if (msg.type === 'ack') {
-        // ── ack (teacher → one student): "I saw your signal / question"
+      } else if (msg.type === 'received' || msg.type === 'ack' || msg.type === 'clear_feedback') {
         const meta = socketMeta.get(socket)
-        if (!meta || meta.role !== 'teacher') return
+        if (meta?.role !== 'teacher') return
         const room = rooms.get(meta.code)
         if (!room || room.teacher !== socket) return
+        if (msg.type === 'clear_feedback') {
+          for (const item of room.feedback.values()) {
+            if (item.status === 'delivered') item.message = undefined
+          }
+          return
+        }
         const feedbackId = toFeedbackId(msg.feedbackId)
-        const student = room.students.get(String(msg.studentId ?? ''))
-        if (!feedbackId || !student) return
-        send(student.socket, { type: 'acknowledged', feedbackId })
+        const studentId = String(msg.studentId ?? '')
+        const item = room.feedback.get(studentId + ':' + feedbackId)
+        if (!item || item.status === 'cancelled') return
+        if (msg.type === 'ack') {
+          item.status = 'seen'
+          item.message = undefined
+          send(socket, { type: 'ack_confirmed', studentId, feedbackId })
+        } else if (item.status === 'pending') {
+          item.status = 'delivered'
+        }
+        const student = room.students.get(studentId)
+        if (student) send(student.socket, { type: item.status === 'seen' ? 'acknowledged' : 'delivered', feedbackId })
 
       } else if (msg.type === 'language') {
         // ── language (teacher → students): lesson language switched mid-lesson
@@ -300,7 +345,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (language === room.language) return
         room.language = language
         broadcastStudents(room, { type: 'lesson_language', language })
-        app.log.info({ code: meta.code, language }, 'Lesson language changed')
+        app.log.info('Lesson language changed')
 
       } else if (msg.type === 'mic') {
         // ── mic (teacher → students): teacher paused / resumed the microphone
@@ -312,7 +357,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (room.micOn === on) return
         room.micOn = on
         broadcastStudents(room, { type: 'teacher_mic', on })
-        app.log.info({ code: meta.code, on }, 'Teacher microphone toggled')
+        app.log.info('Teacher microphone toggled')
 
       } else if (msg.type === 'transcript') {
         const meta = socketMeta.get(socket)
@@ -365,83 +410,66 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         room.glossary = glossary
         send(socket, { type: 'caption_glossary', glossary: glossary.source })
 
-      // ── signal (student → teacher) ────────────────────────────────────────
-      } else if (msg.type === 'signal') {
+      } else if (msg.type === 'signal' || msg.type === 'question' || msg.type === 'gesture' || msg.type === 'signal_cancel') {
         const meta = socketMeta.get(socket)
-        if (!meta || meta.role !== 'student') return
+        if (meta?.role !== 'student' || !meta.studentId) return
         const room = rooms.get(meta.code)
-        if (!room) return
-        const signalType = String(msg.signalType ?? '')
-        if (!VALID_SIGNALS.includes(signalType)) return
-        const signalId = toFeedbackId(msg.signalId)
-        if (room.teacher) {
-          send(room.teacher, {
-            type: 'signal',
-            signalId,
-            signalType,
-            studentId: meta.studentId,
-            name: meta.name,
-            timestamp: Date.now(),
-          })
+        if (!room || room.students.get(meta.studentId)?.socket !== socket) return
+        const studentId = meta.studentId
+        const feedbackId = toFeedbackId(msg.signalId ?? msg.feedbackId)
+        if (!feedbackId) return
+        const key = studentId + ':' + feedbackId
+        const existing = room.feedback.get(key)
+        if (msg.type === 'signal_cancel') {
+          if (existing?.status === 'seen') {
+            send(socket, { type: 'acknowledged', feedbackId })
+            return
+          }
+          if (existing?.message?.type === 'signal') {
+            room.feedback.set(key, { status: 'cancelled' })
+            if (room.teacher) send(room.teacher, { type: 'signal_cancelled', signalId: feedbackId, studentId })
+          }
+          send(socket, { type: 'cancel_confirmed', feedbackId })
+          return
         }
-        app.log.info({ code: meta.code, signalType, student: meta.name }, 'Signal received')
-
-      // ── signal_cancel (student → teacher): student pressed "Undo" ─────────
-      } else if (msg.type === 'signal_cancel') {
-        const meta = socketMeta.get(socket)
-        if (!meta || meta.role !== 'student') return
-        const room = rooms.get(meta.code)
-        if (!room) return
-        const signalId = toFeedbackId(msg.signalId)
-        if (!signalId) return
-        if (room.teacher) {
-          send(room.teacher, { type: 'signal_cancelled', signalId, studentId: meta.studentId })
+        if (existing) {
+          // Replaying an unconfirmed send must never produce a duplicate question.
+          if (existing.status === 'delivered' || existing.status === 'seen') {
+            send(socket, { type: existing.status === 'seen' ? 'acknowledged' : 'delivered', feedbackId })
+          }
+          return
         }
-        app.log.info({ code: meta.code, student: meta.name }, 'Signal cancelled')
-
-      // ── question (student → teacher) ──────────────────────────────────────
-      } else if (msg.type === 'question') {
-        const meta = socketMeta.get(socket)
-        if (!meta || meta.role !== 'student') return
-        const room = rooms.get(meta.code)
-        if (!room) return
-        const text = String(msg.text ?? '').trim()
-        if (!text || text.length > 500) return
-        if (room.teacher) {
-          send(room.teacher, {
-            type: 'question',
-            feedbackId: toFeedbackId(msg.feedbackId),
-            text,
-            studentId: meta.studentId,
-            name: meta.name,
-            timestamp: Date.now(),
-          })
+        const message: Record<string, unknown> = {
+          type: msg.type, studentId, name: meta.name, timestamp: Date.now(), feedbackId,
         }
-        app.log.info({ code: meta.code, student: meta.name }, `Question: ${text.slice(0, 50)}`)
-
-      // ── gesture (student → teacher) ───────────────────────────────────────
-      } else if (msg.type === 'gesture') {
-        const meta = socketMeta.get(socket)
-        if (!meta || meta.role !== 'student') return
-        const room = rooms.get(meta.code)
-        if (!room) return
-        const letter = String(msg.letter ?? '').trim()
-        if (!letter) return
-        if (room.teacher) {
-          send(room.teacher, {
-            type: 'gesture',
-            feedbackId: toFeedbackId(msg.feedbackId),
-            letter,
-            studentId: meta.studentId,
-            name: meta.name,
-            timestamp: Date.now(),
-          })
+        if (msg.type === 'signal') {
+          if (!VALID_SIGNALS.includes(String(msg.signalType))) return
+          message.signalId = feedbackId
+          message.signalType = String(msg.signalType)
+        } else if (msg.type === 'question') {
+          const text = String(msg.text ?? '').trim()
+          if (!text || text.length > 500) return
+          message.text = text
+        } else {
+          const letter = String(msg.letter ?? '').trim()
+          if (!letter || letter.length > 32) return
+          message.letter = letter
         }
-        app.log.info({ code: meta.code, letter, student: meta.name }, 'Gesture received')
+        if (room.feedback.size >= 5000) {
+          const disposable = Array.from(room.feedback).find(([, item]) => !item.message)
+          if (!disposable) {
+            send(socket, { type: 'feedback_full', feedbackId })
+            return
+          }
+          room.feedback.delete(disposable[0])
+        }
+        room.feedback.set(key, { status: 'pending', message })
+        if (room.teacher) send(room.teacher, message)
       }
 
     } catch {
-      // ignore malformed JSON
+      // Do not log raw messages or student data. Reconnect on storage failures.
+      socket.close(1011, 'Message processing failed')
     }
   })
 
@@ -461,13 +489,13 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
       room.gracePeriodTimer = setTimeout(() => {
         closeRoom(meta.code, 'teacher_timeout')
       }, GRACE_PERIOD_MS)
-      app.log.info({ code: meta.code }, 'Teacher disconnected, grace period started')
+      app.log.info('Teacher disconnected, grace period started')
     } else {
       if (meta.studentId) room.students.delete(meta.studentId)
       if (room.teacher) {
         send(room.teacher, { type: 'student_left', studentId: meta.studentId, name: meta.name })
       }
-      app.log.info({ code: meta.code, name: meta.name, remaining: room.students.size }, 'Student left room')
+      app.log.info('Student left room')
     }
   })
 })

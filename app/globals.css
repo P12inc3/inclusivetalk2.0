@@ -62,6 +62,9 @@ html[data-motion="reduce"] *::after {
 
 /* ── Captions: user-adjustable size (student display settings) ──────────── */
 .it-caption {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: var(--caption-size);
   line-height: 1.5;
 }
@@ -107,3 +110,19 @@ html[data-contrast="high"] input:checked + .it-choice {
   color: #000000;
 }
 html[data-contrast="high"] .it-logo { filter: brightness(0) invert(1); }
+
+/* Labels must fit when a phone uses five columns or large system fonts. */
+.it-signal {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.it-signal > span { max-width: 100%; }
+@media (max-width: 480px), (max-height: 640px) {
+  #signal-buttons.grid-cols-2 .it-signal {
+    min-height: 48px;
+    flex-direction: row;
+  }
+  #signal-buttons.grid-cols-2 .it-signal > span { font-size: 0.875rem; }
+  #signal-buttons.grid-cols-2 .it-signal > span[aria-hidden] { font-size: 1.125rem; }
+  #signal-buttons.grid-cols-5 .it-signal { min-height: 56px; }
+}

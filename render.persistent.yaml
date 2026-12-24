@@ -1,0 +1,19 @@
+# Opt-in only. A persistent disk requires paid Render compute.
+# For an existing service, attach its disk in place instead of creating a second backend.
+services:
+  - type: web
+    name: inclusivetalk-backend
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /
+    numInstances: 1
+    envVars:
+      - key: LESSON_DB_PATH
+        value: /app/data/lessons.sqlite
+    disk:
+      name: lecture-archive
+      mountPath: /app/data
+      sizeGB: 1

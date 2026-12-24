@@ -14,7 +14,7 @@ import { useMounted } from '../useMounted'
 import { useWakeLock } from '../useWakeLock'
 import { SIGNAL_LABELS, UI_LABELS, type UILabels } from '../i18n'
 import {
-  LANGS, LANG_NAMES, SIGNALS, getWsUrl, MAX_RECONNECT_ATTEMPTS,
+  LANGS, LANG_NAMES, SIGNALS, getWsUrl, registrationDeadline, MAX_RECONNECT_ATTEMPTS,
   reconnectDelay, makeId, prefersReducedMotion, type Lang,
 } from '../constants'
 import { applyDisplaySettings, clearDisplaySettings, getDisplaySettings, useDisplaySettings } from '../displaySettings'
@@ -25,6 +25,11 @@ const CaptionSignPlayer = dynamic(() => import('./CaptionSignPlayer'), { ssr: fa
 
 type StudentState = 'idle' | 'connecting' | 'active' | 'error'
 type LabelKey = keyof UILabels
+type Outgoing =
+  | { type: 'question'; text: string; feedbackId: string }
+  | { type: 'gesture'; letter: string; feedbackId: string }
+  | { type: 'signal'; signalType: SignalType; signalId: string }
+  | { type: 'signal_cancel'; signalId: string }
 /** A caption line in its own language, or a note that the lesson language changed. */
 type CaptionLine = (Caption & { note?: false }) | { id: string; text: ''; lang: Lang; note: true }
 
@@ -90,7 +95,11 @@ export default function StudentPage() {
   // Compact signal row frees screen space for captions (remembered on this device)
   const [compactSignals, setCompactSignals] = useState(() => {
     if (typeof window === 'undefined') return false
-    try { return localStorage.getItem(LS_COMPACT_KEY) === 'on' } catch { return false }
+    const smallScreen = window.matchMedia('(max-width: 480px), (max-height: 640px)').matches
+    try {
+      const saved = localStorage.getItem(LS_COMPACT_KEY)
+      return saved === null ? smallScreen : saved === 'on'
+    } catch { return smallScreen }
   })
   // "The teacher saw: …" confirmation
   const [ackNotice, setAckNotice] = useState('')
@@ -102,7 +111,10 @@ export default function StudentPage() {
   const [gestureOpen, setGestureOpen] = useState(false)
   const [signExcerpts, setSignExcerpts] = useState<CaptionExcerpt[] | null>(null)
   const [hasCaptionSelection, setHasCaptionSelection] = useState(false)
-  const [gestureSent, setGestureSent] = useState(false)
+  const outbox = useRef(new Map<string, Outgoing>())
+  const joined = useRef(false)
+  const [pendingIds, setPendingIds] = useState<string[]>([])
+  const [deliveryNotice, setDeliveryNotice] = useState<LabelKey | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [panelHeight, setPanelHeight] = useState(160)
   // Captions that arrived while the student was reading further up
@@ -210,15 +222,17 @@ export default function StudentPage() {
 
   // Keep subtitles clear of the bottom panel, whatever its height (zoom, big text, open question)
   useEffect(() => {
-    if (state !== 'active' || !panelRef.current) return
+    if (state !== 'active' || lessonEnded || !panelRef.current) return
     const panel = panelRef.current
     const ro = new ResizeObserver(() => setPanelHeight(panel.offsetHeight))
     ro.observe(panel)
     return () => ro.disconnect()
-  }, [state])
+  }, [state, lessonEnded])
 
   useEffect(() => () => {
+    userDisconnectedRef.current = true
     wsRef.current?.close()
+    wsRef.current = null
     if (reconnectTimerRef.current) clearTimeout(reconnectTimerRef.current)
     clearTimers()
   }, [clearTimers])
@@ -235,7 +249,10 @@ export default function StudentPage() {
     setSignExcerpts(null)
     setHasCaptionSelection(false)
     captionSelectionRef.current = []
-    setGestureSent(false)
+    outbox.current.clear()
+    joined.current = false
+    setPendingIds([])
+    setDeliveryNotice(null)
     setReconnecting(false)
     setTeacherReconnecting(false)
     setTeacherMicOff(false)
@@ -246,6 +263,16 @@ export default function StudentPage() {
   }, [clearTimers])
 
 
+  // Remain in the outbox until the teacher's client confirms receipt.
+  const enqueue = useCallback((id: string, payload: Outgoing) => {
+    outbox.current.set(id, payload)
+    setPendingIds([...outbox.current.keys()])
+    clearTimeout(timersRef.current.delivery)
+    setDeliveryNotice(null)
+    const socket = wsRef.current
+    if (joined.current && socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(payload))
+  }, [])
+
   const connectWs = useCallback((code: string, name: string) => {
     if (reconnectTimerRef.current) {
       clearTimeout(reconnectTimerRef.current)
@@ -254,12 +281,14 @@ export default function StudentPage() {
 
     const ws = new WebSocket(getWsUrl())
     wsRef.current = ws
+    joined.current = false
+    const registered = registrationDeadline(ws)
 
     ws.onopen = () => {
       const grant = lessonGrantRef.current
       ws.send(JSON.stringify({
         type: 'register', role: 'student', code, name,
-        ...(grant ? { lessonId: grant.lessonId, downloadToken: grant.token } : {}),
+        ...(grant ? { lessonId: grant.lessonId, downloadToken: grant.token, awaiting: [...sentRef.current.keys()] } : {}),
       }))
     }
 
@@ -268,6 +297,10 @@ export default function StudentPage() {
         const msg = JSON.parse(event.data) as Record<string, unknown>
 
         if (msg.type === 'joined') {
+          registered()
+          joined.current = true
+          setTeacherReconnecting(msg.teacherConnected === false)
+          for (const message of outbox.current.values()) ws.send(JSON.stringify(message))
           try { localStorage.setItem(LS_NAME_KEY, name) } catch { /* storage unavailable */ }
           if (typeof msg.lessonId === 'string' && typeof msg.downloadToken === 'string') {
             const grant = {
@@ -321,7 +354,12 @@ export default function StudentPage() {
           setSubtitles(prev => [...prev, note].slice(-MAX_SUBTITLES))
 
         } else if (msg.type === 'room_closed') {
+          registered()
+          joined.current = false
           lessonEndedRef.current = true
+          setQuestionOpen(false)
+          setGestureOpen(false)
+          setPanelHeight(0)
           setLessonEnded(true)
           setReconnecting(false)
           setTeacherReconnecting(false)
@@ -332,11 +370,39 @@ export default function StudentPage() {
         } else if (msg.type === 'teacher_reconnected') {
           setTeacherReconnecting(false)
 
-        } else if (msg.type === 'acknowledged') {
+        } else if (['delivered', 'acknowledged', 'cancel_confirmed', 'feedback_full'].includes(String(msg.type))) {
           const id = String(msg.feedbackId ?? '')
+          const outgoing = outbox.current.get(id)
+          if (outgoing?.type === 'signal_cancel' && msg.type !== 'cancel_confirmed' && msg.type !== 'acknowledged') return
+          outbox.current.delete(id)
+          setPendingIds([...outbox.current.keys()])
+          if (msg.type === 'feedback_full') {
+            if (outgoing?.type === 'question') {
+              setQuestionText(previous => previous || outgoing.text)
+              setQuestionOpen(true)
+            }
+            sentRef.current.delete(id)
+            setDeliveryNotice('queueFull')
+            setLastSignal(prev => prev?.id === id ? null : prev)
+            return
+          }
+          if (msg.type === 'cancel_confirmed') {
+            sentRef.current.delete(id)
+            setUndoNotice(true)
+            later('undoNotice', 2_500, () => setUndoNotice(false))
+            return
+          }
+          if (msg.type === 'delivered') {
+            if (!outgoing) return
+            setDeliveryNotice(outgoing.type === 'question' ? 'questionDelivered'
+              : outgoing.type === 'gesture' ? 'gestureDelivered' : 'delivered')
+            later('delivery', 3000, () => setDeliveryNotice(null))
+            return
+          }
           const what = sentRef.current.get(id)
           if (!what) return
           sentRef.current.delete(id)
+          setDeliveryNotice(null)
           if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([60, 40, 60])
           setLastSignal(prev => (prev?.id === id ? null : prev))  // seen → nothing to undo
           setAckNotice(what)
@@ -351,6 +417,7 @@ export default function StudentPage() {
     ws.onclose = () => {
       if (wsRef.current !== ws) return  // we already moved on
       wsRef.current = null
+      joined.current = false
 
       if (lessonEndedRef.current || userDisconnectedRef.current) return
       if (stateRef.current !== 'active' && stateRef.current !== 'connecting') return
@@ -435,34 +502,40 @@ export default function StudentPage() {
 
   const retry = useCallback(() => {
     userDisconnectedRef.current = false
-    setStateSynced('idle')
     setErrorKey(null)
     setErrorField(null)
+    // Manual retry after automatic attempts keeps the same lesson and outbox.
+    if (errorKey === 'errConnectionLost' && lessonGrantRef.current) {
+      reconnectAttemptsRef.current = 0
+      setStateSynced('active')
+      setReconnecting(true)
+      connectWs(savedCodeRef.current, savedNameRef.current)
+      return
+    }
+    setStateSynced('idle')
     resetLessonUi()
-  }, [resetLessonUi, setStateSynced])
+  }, [connectWs, errorKey, resetLessonUi, setStateSynced])
 
   const sendSignal = useCallback((signalType: SignalType) => {
-    if (signalCooldown || lessonEnded || !wsRef.current) return
+    if (signalCooldown || lessonEnded) return
     if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(100)
     const id = makeId()
-    wsRef.current.send(JSON.stringify({ type: 'signal', signalType, signalId: id }))
+    enqueue(id, { type: 'signal', signalType, signalId: id })
     sentRef.current.set(id, `«${SIGNAL_LABELS[studentLang][signalType]}»`)
     setSignalCooldown(true)
     setLastSignal({ id, type: signalType })
     setUndoNotice(false)
     later('cooldown', SIGNAL_COOLDOWN_MS, () => setSignalCooldown(false))
     later('undo', UNDO_WINDOW_MS, () => setLastSignal(null))
-  }, [signalCooldown, lessonEnded, later, studentLang])
+  }, [signalCooldown, lessonEnded, later, studentLang, enqueue])
 
   const undoSignal = useCallback(() => {
-    if (!lastSignal || !wsRef.current) return
-    wsRef.current.send(JSON.stringify({ type: 'signal_cancel', signalId: lastSignal.id }))
+    if (!lastSignal) return
+    enqueue(lastSignal.id, { type: 'signal_cancel', signalId: lastSignal.id })
     clearTimeout(timersRef.current.undo)
     setLastSignal(null)
     setSignalCooldown(false)
-    setUndoNotice(true)
-    later('undoNotice', 2_500, () => setUndoNotice(false))
-  }, [lastSignal, later])
+  }, [lastSignal, enqueue])
 
   const toggleCompactSignals = useCallback(() => {
     setCompactSignals(prev => {
@@ -474,25 +547,23 @@ export default function StudentPage() {
 
   const sendQuestion = useCallback(() => {
     const text = questionText.trim()
-    if (!text || questionSent || lessonEnded || !wsRef.current) return
+    if (!text || questionSent || lessonEnded) return
     const id = makeId()
-    wsRef.current.send(JSON.stringify({ type: 'question', text, feedbackId: id }))
+    enqueue(id, { type: 'question', text, feedbackId: id })
     sentRef.current.set(id, t.yourQuestion)
     setQuestionText('')
     setQuestionOpen(false)
     setQuestionSent(true)
     if (textareaRef.current) textareaRef.current.style.height = 'auto'
     later('question', 3_000, () => setQuestionSent(false))
-  }, [questionText, questionSent, lessonEnded, later, t])
+  }, [questionText, questionSent, lessonEnded, later, t, enqueue])
 
   const sendGesture = useCallback((letter: string) => {
-    if (!wsRef.current || lessonEnded) return
+    if (lessonEnded) return
     const id = makeId()
-    wsRef.current.send(JSON.stringify({ type: 'gesture', letter, feedbackId: id }))
+    enqueue(id, { type: 'gesture', letter, feedbackId: id })
     sentRef.current.set(id, t.gestureWhat.replace('{letter}', letter))
-    setGestureSent(true)
-    later('gesture', 3_000, () => setGestureSent(false))
-  }, [lessonEnded, later, t])
+  }, [lessonEnded, t, enqueue])
 
   // Keyboard shortcuts 1–5 for quick signals (ignored while typing or in a dialog)
   useEffect(() => {
@@ -622,7 +693,8 @@ export default function StudentPage() {
         <main id="main" className="flex-1 flex items-center justify-center">
           <div role="status" className="text-center space-y-3">
             <div aria-hidden="true" className="w-8 h-8 border-4 border-blue-700 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="it-text text-lg text-gray-700 dark:text-gray-200">{t.connecting}</p>
+            <p className="it-text text-lg text-gray-700 dark:text-gray-200">{reconnecting ? t.reconnecting : t.connecting}</p>
+            <button type="button" className="it-text min-h-11 px-4 underline" onClick={leave}>{t.cancel}</button>
           </div>
         </main>
       </div>
@@ -638,12 +710,16 @@ export default function StudentPage() {
           <div className="text-center space-y-4 max-w-sm">
             <h1 className="it-text text-2xl font-semibold text-gray-900 dark:text-white">{t.error}</h1>
             <p role="alert" className="it-text text-lg text-gray-700 dark:text-gray-200">{errorKey ? t[errorKey] : ''}</p>
+            {pendingIds.length > 0 && <p role="alert">{t.deliveryFailed}</p>}
             <button
               onClick={retry}
               className="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
             >
               {t.retry}
             </button>
+            {errorKey === 'errConnectionLost' && (
+              <button type="button" onClick={leave} className="it-text block mx-auto min-h-11 underline">{t.leave}</button>
+            )}
           </div>
         </main>
       </div>
@@ -657,7 +733,7 @@ export default function StudentPage() {
 
   return (
     <div className="it-surface min-h-screen flex flex-col bg-white dark:bg-gray-950">
-      <header className="it-surface it-border sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+      <header className="it-surface it-border sticky top-0 z-10 flex flex-wrap items-center justify-between gap-1 px-2 sm:px-4 py-2 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div role="status" className="flex items-center gap-2 min-w-0">
           {lessonEnded ? (
             <span className="it-text text-sm font-medium text-gray-700 dark:text-gray-200">{t.lessonEnded}</span>
@@ -675,13 +751,13 @@ export default function StudentPage() {
             </>
           )}
         </div>
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex flex-wrap items-center gap-1 w-full sm:w-auto min-w-0 justify-between">
           <LanguageSwitcher />
           <SettingsButton t={t} onClick={() => setSettingsOpen(true)} />
           <ThemeToggle />
           <button
             onClick={leave}
-            className="it-text it-border text-sm font-medium px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="it-text it-border text-sm font-medium px-1 sm:px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           >
             {t.leave}
           </button>
@@ -734,7 +810,7 @@ export default function StudentPage() {
                   type="button"
                   lang={studentLang}
                   onClick={() => setSignExcerpts([{ text: line.text, lang: line.lang }])}
-                  className="it-text it-border mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-400 px-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+                  className="it-text it-border max-w-full [overflow-wrap:anywhere] mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-400 px-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
                 >
                   <span aria-hidden="true">🤟</span>{signLabels.show}
                 </button>
@@ -748,11 +824,7 @@ export default function StudentPage() {
           )}
         </div>
 
-        <div role="status" className="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none">
-          {gestureSent && (
-            <p className="bg-violet-700 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium">{t.gestureSent}</p>
-          )}
-        </div>
+        {lessonEnded && pendingIds.length > 0 && <p className="px-4 pb-6 text-center" role="alert">{t.deliveryFailed}</p>}
       </main>
 
       {hasCaptionSelection && !signExcerpts && (
@@ -780,10 +852,10 @@ export default function StudentPage() {
       )}
 
       {/* Bottom panel: questions and quick signals */}
-      <section
+      {!lessonEnded && <section
         ref={panelRef}
         aria-label={t.signalsLabel}
-        className="it-surface it-border fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800"
+        className="it-surface it-border fixed bottom-0 left-0 right-0 z-40 max-h-[65dvh] overflow-y-auto bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800"
       >
         {questionOpen && (
           <div className="it-border px-3 pt-3 pb-2 border-b border-gray-200 dark:border-gray-800">
@@ -812,21 +884,21 @@ export default function StudentPage() {
                 className="it-surface it-text it-border w-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white text-base rounded-xl px-4 py-3 resize-none border-2 border-transparent placeholder:text-gray-600 dark:placeholder:text-gray-300"
                 style={{ minHeight: '80px', maxHeight: '160px' }}
               />
-              <div className="flex items-center justify-between gap-2 mt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
                 <span id="question-hint" className="it-muted text-xs text-gray-600 dark:text-gray-300">
                   {questionText.length} / {MAX_QUESTION_LEN} · {t.questionHint}
                 </span>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-1">
                   <button
                     onClick={() => { setQuestionOpen(false); setQuestionText('') }}
-                    className="it-text px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                    className="it-text px-2 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                   >
                     {t.cancel}
                   </button>
                   <button
                     onClick={sendQuestion}
                     disabled={!questionText.trim() || lessonEnded}
-                    className="px-4 py-2 text-sm font-semibold bg-blue-700 hover:bg-blue-800 disabled:bg-gray-200 dark:disabled:bg-gray-700 disabled:text-gray-600 dark:disabled:text-gray-300 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
+                    className="px-2 py-2 text-sm font-semibold bg-blue-700 hover:bg-blue-800 disabled:bg-gray-200 dark:disabled:bg-gray-700 disabled:text-gray-600 dark:disabled:text-gray-300 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
                   >
                     {t.send}
                   </button>
@@ -845,7 +917,7 @@ export default function StudentPage() {
               </p>
             ) : lastSignal ? (
               <p className="flex items-center justify-center gap-3 py-1 text-sm font-medium text-gray-800 dark:text-gray-100 it-text">
-                <span>{t.signalSentFull.replace('{label}', lastSignalLabel)}</span>
+                <span>{pendingIds.includes(lastSignal.id) ? t.pendingDelivery : t.signalDelivered.replace('{label}', lastSignalLabel)}</span>
                 <button
                   onClick={undoSignal}
                   className="it-text it-border px-3 py-1.5 rounded-lg border-2 border-gray-400 dark:border-gray-500 font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -855,20 +927,20 @@ export default function StudentPage() {
               </p>
             ) : undoNotice ? (
               <p className="it-text py-2 text-center text-sm font-medium text-gray-800 dark:text-gray-100">{t.signalUndone}</p>
-            ) : questionSent ? (
-              <p className="it-text py-2 text-center text-sm font-medium text-green-800 dark:text-green-300">
-                <span aria-hidden="true">✓ </span>{t.sent}
+            ) : pendingIds.length || deliveryNotice ? (
+              <p className="it-text py-1 text-center text-sm font-medium">
+                {pendingIds.length ? t.pendingDelivery + ' (' + pendingIds.length + ')' : deliveryNotice && t[deliveryNotice]}
               </p>
             ) : null}
           </div>
-          {!ackNotice && !lastSignal && !undoNotice && !questionSent && (
+          {!questionOpen && !ackNotice && !lastSignal && !undoNotice && !questionSent && (
             <div className="flex items-center gap-1">
               <button
                 onClick={() => { if (!lessonEnded) setQuestionOpen(v => !v) }}
                 disabled={lessonEnded}
                 aria-expanded={questionOpen}
                 aria-controls="question-input"
-                className="it-text flex-1 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-gray-900 hover:bg-gray-100 dark:hover:text-white dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5"
+                className="it-text min-w-0 [overflow-wrap:anywhere] flex-1 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-gray-900 hover:bg-gray-100 dark:hover:text-white dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5"
               >
                 <span aria-hidden="true">✍</span>
                 {questionOpen ? t.collapse : t.writeQuestion}
@@ -877,7 +949,7 @@ export default function StudentPage() {
               <button
                 onClick={() => { if (!lessonEnded) setGestureOpen(true) }}
                 disabled={lessonEnded}
-                className="it-text flex-1 py-2 rounded-lg text-sm font-medium text-violet-800 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5"
+                className="it-text min-w-0 [overflow-wrap:anywhere] flex-1 py-2 rounded-lg text-sm font-medium text-violet-800 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5"
               >
                 <span aria-hidden="true">🤚</span>
                 {t.gestures}
@@ -886,7 +958,7 @@ export default function StudentPage() {
           )}
         </div>
 
-        <div className="px-2 pt-1 pb-3">
+        <div hidden={questionOpen} className="px-2 pt-1 pb-3">
           <div className="flex justify-end max-w-md mx-auto w-full">
             <button
               onClick={toggleCompactSignals}
@@ -924,7 +996,7 @@ export default function StudentPage() {
                   )}
                   <span aria-hidden="true" className={compactSignals ? 'text-xl leading-none' : 'text-3xl leading-none'}>{icon}</span>
                   <span className={compactSignals ? 'text-[11px] leading-tight text-center tracking-tight' : 'text-base leading-tight text-center px-1'}>
-                    {justSent ? t.signalSent : SIGNAL_LABELS[studentLang][type]}
+                    {justSent && lastSignal && !pendingIds.includes(lastSignal.id) ? t.signalSent : SIGNAL_LABELS[studentLang][type]}
                   </span>
                 </button>
               )
@@ -932,7 +1004,7 @@ export default function StudentPage() {
           </div>
           <p className="it-muted hidden md:block text-center text-xs text-gray-600 dark:text-gray-300 mt-2">{t.shortcutsHint}</p>
         </div>
-      </section>
+      </section>}
 
       {gestureOpen && (
         <GestureMockModal t={t} onClose={() => setGestureOpen(false)} onSendGesture={sendGesture} />
