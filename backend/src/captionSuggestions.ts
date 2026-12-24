@@ -8,7 +8,7 @@ export const correctionAvailable = Boolean(endpoint && model)
 const requests: number[] = []
 const MAX_REQUESTS_PER_MINUTE = 20
 
-export async function suggestCorrection(caption: Caption, context: Caption[], terms: string[]): Promise<string | undefined> {
+export async function suggestCorrection(caption: Caption, context: Caption[], terms: string[], topic: string): Promise<string | undefined> {
   if (!endpoint || !model) return
   const now = Date.now()
   while (requests.length && requests[0] <= now - 60_000) requests.shift()
@@ -35,6 +35,7 @@ export async function suggestCorrection(caption: Caption, context: Caption[], te
             role: 'user',
             content: JSON.stringify({
               language: caption.lang,
+              topic: topic || undefined,
               text: caption.text,
               glossary: terms,
               preceding: context.map(line => ({ language: line.lang, text: line.text.slice(-500) })),

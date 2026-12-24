@@ -2,6 +2,7 @@
 
 import LessonInvite from './LessonInvite'
 import { teacherLabels } from './teacherLabels'
+import { lessonSubjects, readSubject, type Subject } from './lessonSubjects'
 import { useInterfaceLanguage } from '../interfaceLanguage'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
@@ -157,6 +158,9 @@ export default function TeacherPage() {
   const [state, setState] = useState<LessonState>('idle')
   const [chosenLanguage, setLanguage] = useState<Lang | null>(null)
   const language = chosenLanguage ?? uiLang
+  const [subject, setSubject] = useState<Subject>('other')
+  const [topic, setTopic] = useState('')
+  const [subjectTerms, setSubjectTerms] = useState<string[]>([])
   const [code, setCode] = useState('')
   // Each phrase keeps its language, so screen readers read mixed RU/KZ lessons correctly
   const [transcript, setTranscript] = useState<Caption[]>([])
@@ -322,6 +326,8 @@ export default function TeacherPage() {
       }
       if (token) msg.token = token
       else {
+        msg.subject = subject
+        msg.topic = topic.trim()
         try {
           const savedGlossary = localStorage.getItem(LS_GLOSSARY_KEY)
           if (savedGlossary !== null) msg.glossary = savedGlossary
@@ -349,6 +355,9 @@ export default function TeacherPage() {
           setAiAvailable(msg.aiAvailable === true)
           setAiEnabled(msg.aiEnabled === true)
           setGlossary(typeof msg.glossary === 'string' ? msg.glossary : null)
+          setSubject(readSubject(msg.subject))
+          setTopic(typeof msg.topic === 'string' ? msg.topic : '')
+          setSubjectTerms(Array.isArray(msg.subjectTerms) ? msg.subjectTerms.filter(term => typeof term === 'string') : [])
           sendPendingCaptions(ws)
           if (endingRef.current) return
 
@@ -472,6 +481,8 @@ export default function TeacherPage() {
             setGlossaryState('invalid')
           }
         } else if (msg.type === 'lesson_ended') {
+          setTopic('')
+          setSubjectTerms([])
           clearSavedLesson()
           stopAll()
           setInterim('')
@@ -578,7 +589,7 @@ export default function TeacherPage() {
     }
 
     ws.onerror = () => { /* onclose handles it */ }
-  }, [closeWs, sendPendingCaptions, stopAll, showToast])
+  }, [closeWs, sendPendingCaptions, stopAll, showToast, subject, topic])
 
   // Keep ref in sync so onclose can call connectWs without circular dep
   useEffect(() => {
@@ -798,13 +809,15 @@ export default function TeacherPage() {
   }, [])
 
 
+  const [subjectName, ...exampleTopics] = lessonSubjects[subject][uiLang]
+
   // ── Idle / Stopped ─────────────────────────────────────────────────────────
   if (state === 'idle' || state === 'stopped') {
     return (
       <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950">
         <SiteHeader />
-        <main id="main" className="flex-1 flex items-center justify-center px-4">
-          <div className="text-center space-y-6">
+        <main id="main" className="flex-1 flex items-center justify-center px-4 py-8">
+          <div className="w-full max-w-md text-center space-y-6">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t.teacher}</h1>
             {mounted && savedLesson && state === 'idle' && (
               <section
@@ -839,14 +852,14 @@ export default function TeacherPage() {
             )}
             <div role="group" aria-labelledby="lesson-lang-label" className="space-y-2">
               <p id="lesson-lang-label" className="text-base font-medium text-gray-700 dark:text-gray-200">{t.lessonLanguage}</p>
-              <div className="flex flex-col sm:flex-row gap-2 justify-center">
+              <div className="flex flex-wrap gap-2 justify-center">
                 {LANGS.map(lang => (
                   <button
                     key={lang}
                     lang={lang}
                     aria-pressed={language === lang}
                     onClick={() => setLanguage(lang)}
-                    className={`px-5 py-2.5 rounded-xl text-base font-medium border-2 transition-colors ${
+                    className={`flex-1 px-2 py-2.5 rounded-xl text-base font-medium border-2 transition-colors ${
                       language === lang
                         ? 'bg-blue-700 border-blue-700 text-white'
                         : 'bg-white border-gray-300 text-gray-800 hover:border-blue-600 dark:bg-gray-900 dark:border-gray-600 dark:text-gray-100'
@@ -856,6 +869,32 @@ export default function TeacherPage() {
                   </button>
                 ))}
               </div>
+            </div>
+            <div className="space-y-4 text-left">
+              <div className="space-y-1.5">
+                <label htmlFor="lesson-subject" className="block font-medium">{t.subject}</label>
+                <select id="lesson-subject" value={subject} onChange={event => setSubject(readSubject(event.target.value))}
+                  aria-describedby="lesson-subject-help"
+                  className="it-surface it-text it-border w-full min-h-12 rounded-xl border-2 border-gray-300 bg-white px-2 text-sm sm:px-3 sm:text-base dark:border-gray-600 dark:bg-gray-900">
+                  {Object.entries(lessonSubjects).map(([id, names]) => (
+                    <option key={id} value={id}>{names[uiLang][0]}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="lesson-topic" className="block font-medium">
+                  {t.topic} <span className="text-sm font-normal text-gray-600 dark:text-gray-300">({t.optional})</span>
+                </label>
+                <input id="lesson-topic" list="lesson-topics" maxLength={120} value={topic}
+                  onChange={event => setTopic(event.target.value)} autoComplete="off"
+                  placeholder={t.topicExample.replace('{topic}', exampleTopics[0])}
+                  aria-describedby="lesson-subject-help"
+                  className="it-surface it-text it-border w-full min-h-12 rounded-xl border-2 border-gray-300 bg-white px-3 placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:placeholder:text-gray-400" />
+                <datalist id="lesson-topics">
+                  {exampleTopics.map(example => <option key={example} value={example} />)}
+                </datalist>
+              </div>
+              <p id="lesson-subject-help" className="text-sm leading-5 text-gray-600 dark:text-gray-300">{t.subjectHelp}</p>
             </div>
             {mounted && savedLesson && state === 'idle' ? (
               <button
@@ -1040,7 +1079,13 @@ export default function TeacherPage() {
             setGlossaryState('saving')
             wsRef.current.send(JSON.stringify({ type: 'caption_glossary', glossary: glossaryDraft }))
           }}>
-            <label htmlFor="lesson-glossary" className="block font-semibold">{t.glossaryLabel}</label>
+            {subjectTerms.length > 0 && (
+              <details className="rounded-lg bg-blue-50 p-3 dark:bg-blue-950">
+                <summary className="cursor-pointer font-semibold">{t.subjectTerms} ({subjectTerms.length})</summary>
+                <p className="mt-2 text-sm leading-6">{subjectTerms.join(' · ')}</p>
+              </details>
+            )}
+            <label htmlFor="lesson-glossary" className="block font-semibold">{t.personalTerms}</label>
             <p id="glossary-help" className="text-sm text-gray-700 dark:text-gray-200">
               {t.glossaryHelp}
             </p>
@@ -1198,13 +1243,18 @@ export default function TeacherPage() {
                 </label>
               )}
             </div>
+            {(subject !== 'other' || topic) && (
+              <p className="mb-4 break-words text-sm font-medium text-gray-700 dark:text-gray-200">
+                {[subject !== 'other' && subjectName, topic].filter(Boolean).join(' · ')}
+              </p>
+            )}
             {transcript.length > 0 || interim ? (
               <div className="text-gray-900 dark:text-gray-100 text-lg leading-relaxed whitespace-pre-wrap">
                 {transcript.map(phrase => (
                   <div key={phrase.id} className="flex flex-wrap items-baseline gap-x-4 border-b border-gray-200 py-2 dark:border-gray-800">
                     <p lang={phrase.lang} className="min-w-0 flex-1 break-words">{phrase.text}</p>
                     <button type="button" disabled={!connected || ending} aria-haspopup="dialog"
-                      aria-label={t.editCaption + ': ' + phrase.text}
+                      aria-label={(currentSuggestion(phrase, suggestions, aiEnabled) ? t.reviewHint : t.editCaption) + ': ' + phrase.text}
                       onClick={() => { setEditing(phrase); setEditText(phrase.text); setEditError('') }}
                       className="min-h-10 text-sm font-semibold text-blue-800 underline underline-offset-4 disabled:opacity-50 dark:text-blue-200">
                       {currentSuggestion(phrase, suggestions, aiEnabled) ? t.reviewHint : t.edit}

@@ -8,7 +8,7 @@ import {
   grantDownload, lectureText, openArchive, closeArchive, maintainArchive, recentCaptions, type Caption,
 } from './lessonArchive.js'
 import { correctionAvailable, suggestCorrection } from './captionSuggestions.js'
-import { defaultCaptionGlossary, glossarySuggestion, parseCaptionGlossary, type CaptionGlossary } from './captionGlossary.js'
+import { defaultCaptionGlossary, glossarySuggestion, lessonGlossary, parseCaptionGlossary } from './captionGlossary.js'
 import { exportLecture, lectureFormats } from './lectureExport.js'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -45,7 +45,7 @@ interface Room {
   micOn: boolean
   aiEnabled: boolean
   aiBusy: boolean
-  glossary: CaptionGlossary
+  glossary: ReturnType<typeof lessonGlossary>
 }
 
 interface SocketMeta {
@@ -97,7 +97,8 @@ async function closeRoom(code: string, reason: 'ended_by_teacher' | 'teacher_tim
 }
 
 async function reviewCaption(code: string, room: Room, caption: Caption): Promise<void> {
-  const dictionaryText = glossarySuggestion(room.glossary, caption.text)
+  const { combined, topic } = room.glossary
+  const dictionaryText = glossarySuggestion(combined, caption.text)
   if (dictionaryText && dictionaryText.length <= MAX_TRANSCRIPT_LEN && room.teacher) {
     send(room.teacher, {
       type: 'caption_suggestion', id: caption.id, version: caption.version, source: 'glossary', text: dictionaryText,
@@ -108,7 +109,7 @@ async function reviewCaption(code: string, room: Room, caption: Caption): Promis
   room.aiBusy = true
   try {
     const previous = (await recentCaptions(room.lessonId, 4)).filter(line => line.seq < caption.seq)
-    const text = await suggestCorrection(caption, previous, room.glossary.terms)
+    const text = await suggestCorrection(caption, previous, combined.terms, topic)
     if (text && rooms.get(code) === room && room.aiEnabled && room.teacher
       && (await findCaption(room.lessonId, caption.id))?.version === caption.version) {
       send(room.teacher, { type: 'caption_suggestion', id: caption.id, version: caption.version, source: 'ai', text })
@@ -234,7 +235,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
               micOn: true,
               aiEnabled: false,
               aiBusy: false,
-              glossary: parseCaptionGlossary(msg.glossary) ?? defaultCaptionGlossary,
+              glossary: lessonGlossary(msg.subject, msg.topic, parseCaptionGlossary(msg.glossary) ?? defaultCaptionGlossary),
               students: new Map<string, Student>(),
               feedback: new Map(),
               language,
@@ -270,7 +271,8 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           send(socket, {
             type: 'registered', students: studentsList, teacherToken: room.teacherToken,
             captions: await recentCaptions(room.lessonId), aiAvailable: correctionAvailable, aiEnabled: room.aiEnabled,
-            glossary: room.glossary.source,
+            glossary: room.glossary.combined.source,
+            subject: room.glossary.subject, topic: room.glossary.topic, subjectTerms: room.glossary.subjectTerms,
           })
 
           // A resumed tab can still display an item cancelled during the outage.
@@ -454,7 +456,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           send(socket, { type: 'caption_glossary', error: true })
           return
         }
-        room.glossary = glossary
+        room.glossary = lessonGlossary(room.glossary.subject, room.glossary.topic, glossary)
         send(socket, { type: 'caption_glossary', glossary: glossary.source })
 
       } else if (msg.type === 'signal' || msg.type === 'question' || msg.type === 'gesture' || msg.type === 'signal_cancel') {

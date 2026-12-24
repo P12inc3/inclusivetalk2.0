@@ -217,6 +217,51 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
   }
 })
 
+test('lesson context survives reconnects and only confirmed subject hints reach the archive', async t => {
+  const { url } = await startBackend(t, { LESSON_DB_PATH: ':memory:' })
+  const code = '574216'
+  const topic = 'Фотосинтез және Python'
+  const teacher = await connect(t, url, { role: 'teacher', code, language: 'kk', subject: 'biology', topic })
+  teacher.register()
+  const { teacherToken, subjectTerms, glossary } = await teacher.next('registered')
+  assert.equal(glossary, '')
+  assert.ok(subjectTerms.includes('Python') && subjectTerms.includes('фотосинтез'))
+  const student = await connect(t, url, { role: 'student', code, name: 'Test' })
+  student.register()
+  const joined = await student.next('joined')
+  assert.equal(joined.glossary, undefined)
+  assert.equal(joined.topic, undefined)
+  teacher.close()
+  await student.next('teacher_disconnected')
+  const resumed = await connect(t, url, { role: 'teacher', code, token: teacherToken, subject: 'math' })
+  resumed.register()
+  const context = await resumed.next('registered')
+  assert.equal(context.subject, 'biology')
+  assert.equal(context.topic, topic)
+  assert.deepEqual(context.subjectTerms, subjectTerms)
+  const custom = 'Excel = эксель'
+  resumed.send({ type: 'caption_glossary', glossary: custom })
+  assert.equal((await resumed.next('caption_glossary')).glossary, custom)
+  const raw = 'Бүгін пайтонда фото синтез, эксель.'
+  resumed.send({ type: 'transcript', id: 'first', text: raw, lang: 'kk' })
+  assert.equal((await student.next('transcript')).text, raw)
+  const hint = await resumed.next('caption_suggestion')
+  assert.equal(hint.source, 'glossary')
+  assert.equal(hint.text, 'Бүгін Python-да фотосинтез, Excel.')
+  resumed.send({ type: 'caption_edit', id: hint.id, version: hint.version, text: hint.text })
+  assert.equal((await student.next('caption_updated')).caption.text, hint.text)
+  resumed.send({ type: 'caption_glossary', glossary: '' })
+  await resumed.next('caption_glossary')
+  resumed.send({ type: 'transcript', id: 'second', text: raw, lang: 'ru' })
+  assert.equal((await resumed.next('caption_suggestion')).text, 'Бүгін Python-да фотосинтез, эксель.')
+  resumed.send({ type: 'end_lesson' })
+  await student.next('room_closed')
+  const download = await fetch(url + '/lessons/' + joined.lessonId + '/transcript', {
+    headers: { Authorization: 'Bearer ' + joined.downloadToken },
+  })
+  assert.equal(await download.text(), hint.text + '\n\n' + raw + '\n')
+})
+
 test('feedback survives both reconnects without duplicates or personal data in logs', async t => {
   const { url, output } = await startBackend(t, { LESSON_DB_PATH: ':memory:' })
   const code = '879421'
