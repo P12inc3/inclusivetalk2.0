@@ -8,16 +8,29 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { test } from 'node:test'
 import WebSocket from 'ws'
+import { Client } from 'pg'
+
+const postgres = process.env.TEST_LESSON_DATABASE_URL
+if (process.env.npm_lifecycle_event === 'test:postgres' && !postgres) {
+  throw new Error('Set TEST_LESSON_DATABASE_URL to a dedicated test database')
+}
+if (postgres && postgres === process.env.LESSON_DATABASE_URL) {
+  throw new Error('Use a separate database for tests')
+}
 
 async function startBackend(t, env) {
+  // Tests must never use the configured production archive.
+  const config = { ...process.env, ...env, PORT: '0' }
+  delete config.LESSON_DATABASE_URL
+  if (postgres) config.LESSON_DATABASE_URL = postgres
   const child = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
     cwd: new URL('../', import.meta.url),
-    env: { ...process.env, ...env, PORT: '0' },
+    env: config,
     stdio: ['ignore', 'pipe', 'inherit'],
   })
   const exited = once(child, 'exit')
   async function stop() {
-    if (child.exitCode === null && child.signalCode === null) child.kill()
+    if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
     await exited
   }
   t.after(stop)
@@ -90,6 +103,11 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
       })
     }
 
+    const status = (token = downloadToken) => fetch(backend.url + '/lessons/' + lessonId + '/status', {
+      headers: { Authorization: 'Bearer ' + token },
+    })
+    assert.equal((await status('x'.repeat(43))).status, 404)
+    assert.deepEqual(await (await status()).json(), { expiresAt: null, interrupted: false })
     assert.equal((await download(backend.url, '')).status, 404)
     assert.equal((await download()).status, 409)
     assert.equal((await download(backend.url, downloadToken, 'pdf')).status, 409)
@@ -150,6 +168,9 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
 
     teacher.send({ type: 'end_lesson' })
     await teacher.next('lesson_ended')
+    const ended = await (await status()).json()
+    assert.equal(ended.interrupted, false)
+    assert.ok(Math.abs(ended.expiresAt - Date.now() - 7 * 86400000) < 5000)
     const file = await download()
     assert.match(file.headers.get('content-type'), /text\/plain; charset=utf-8/i)
     const expected = 'Сегодня изучаем фтор и хлор.\n\nБүгін Python үйренеміз.\n\nТермины: фотосинтез, жылу өткізгіштік, пайтончик.\n'
@@ -182,6 +203,7 @@ test('lecture access, confirmed corrections and persisted export', { timeout: 20
 
     await backend.stop()
     backend = await startBackend(t, env)
+    assert.deepEqual(await (await status()).json(), ended)
     assert.equal(await (await download()).text(), expected)
     for (const format of ['pdf', 'docx']) {
       const archived = await download(backend.url, downloadToken, format)
@@ -252,4 +274,68 @@ test('feedback survives both reconnects without duplicates or personal data in l
   const expired = await connect(t, url, { role: 'teacher', code, token: teacherToken })
   expired.register()
   assert.equal((await expired.next('error')).code, 'lesson_expired')
+})
+
+test('ordered archive includes a burst of more than 200 captions, edits and the final phrase', { timeout: 30000 }, async t => {
+  const { url } = await startBackend(t, { LESSON_DB_PATH: ':memory:' })
+  const code = '421487'
+  const teacher = await connect(t, url, { role: 'teacher', code })
+  teacher.register()
+  await teacher.next('registered')
+  const student = await connect(t, url, { role: 'student', code, name: 'Test' })
+  student.register()
+  const { lessonId, downloadToken } = await student.next('joined')
+  const phrases = Array.from({ length: 220 }, (_, i) => 'Қазақша — фраза ' + i)
+  for (const [i, text] of phrases.entries()) teacher.send({ type: 'transcript', id: String(i), text })
+  teacher.send({ type: 'transcript', id: '99', text: 'duplicate' })
+  phrases[0] = 'Фотосинтез'
+  teacher.send({ type: 'caption_edit', id: '0', version: 1, text: phrases[0] })
+  teacher.send({ type: 'end_lesson' })
+  const closed = await student.next('room_closed')
+  assert.equal(closed.reason, 'ended_by_teacher')
+  const headers = { Authorization: 'Bearer ' + downloadToken }
+  const endpoint = url + '/lessons/' + lessonId
+  const status = await (await fetch(endpoint + '/status', { headers })).json()
+  assert.equal(status.expiresAt, closed.expiresAt)
+  const response = await fetch(endpoint + '/transcript', { headers })
+  assert.equal(await response.text(), phrases.join('\n\n') + '\n')
+})
+
+test('PostgreSQL protects live rooms, recovers after a crash and purges expired grants', { skip: !postgres }, async t => {
+  const db = new Client({ connectionString: postgres })
+  await db.connect()
+  t.after(() => db.end())
+  const backend = await startBackend(t, {})
+  const code = '382219'
+  const teacher = await connect(t, backend.url, { role: 'teacher', code })
+  teacher.register()
+  await teacher.next('registered')
+  const student = await connect(t, backend.url, { role: 'student', code, name: 'Test' })
+  student.register()
+  const { lessonId, downloadToken } = await student.next('joined')
+  const text = 'Сақталған мәтін'
+  teacher.send({ type: 'transcript', id: 'saved', text })
+  await teacher.next('caption')
+  const headers = { Authorization: 'Bearer ' + downloadToken }
+  const request = (server, resource) => fetch(server.url + '/lessons/' + lessonId + '/' + resource, { headers })
+  const overlapping = await startBackend(t, {})
+  assert.equal((await request(overlapping, 'transcript')).status, 409)
+  await overlapping.stop()
+  await backend.stop()
+  // Age only this test's lesson to simulate three missed heartbeats.
+  const stale = Date.now() - 100000
+  await db.query('UPDATE inclusivetalk.lessons SET last_seen = $1 WHERE id = $2', [stale, lessonId])
+  const recovered = await startBackend(t, {})
+  assert.deepEqual(await (await request(recovered, 'status')).json(), {
+    expiresAt: stale + 7 * 86400000, interrupted: true,
+  })
+  assert.equal(await (await request(recovered, 'transcript')).text(), text + '\n')
+  await db.query('UPDATE inclusivetalk.lessons SET ended_at = $1 WHERE id = $2', [Date.now() - 7 * 86400000, lessonId])
+  for (const resource of ['status', 'transcript']) assert.equal((await request(recovered, resource)).status, 404)
+  await recovered.stop()
+  await startBackend(t, {})
+  for (const table of ['participants', 'captions']) {
+    const rows = await db.query('SELECT 1 FROM inclusivetalk.' + table + ' WHERE lesson_id = $1', [lessonId])
+    assert.equal(rows.rowCount, 0)
+  }
 })

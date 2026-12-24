@@ -355,6 +355,14 @@ export default function StudentPage() {
 
         } else if (msg.type === 'room_closed') {
           registered()
+          if (lessonGrantRef.current && typeof msg.expiresAt === 'number') {
+            const grant = {
+              ...lessonGrantRef.current, expiresAt: msg.expiresAt, interrupted: msg.reason === 'teacher_timeout',
+            }
+            lessonGrantRef.current = grant
+            setLessonGrant(grant)
+            saveLessonGrant(grant)
+          }
           joined.current = false
           lessonEndedRef.current = true
           setQuestionOpen(false)

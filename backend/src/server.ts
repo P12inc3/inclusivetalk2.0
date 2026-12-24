@@ -1,11 +1,11 @@
-import Fastify from 'fastify'
+import Fastify, { type FastifyRequest, type FastifyReply } from 'fastify'
 import cors from '@fastify/cors'
 import websocketPlugin from '@fastify/websocket'
 import { WebSocket } from 'ws'
 import { createHash, randomUUID } from 'node:crypto'
 import {
   appendCaption, createLesson, editCaption, findCaption, findParticipantLesson, finishLesson,
-  grantDownload, lectureText, purgeExpiredLessons, recentCaptions, type Caption,
+  grantDownload, lectureText, openArchive, closeArchive, maintainArchive, recentCaptions, type Caption,
 } from './lessonArchive.js'
 import { correctionAvailable, suggestCorrection } from './captionSuggestions.js'
 import { defaultCaptionGlossary, glossarySuggestion, parseCaptionGlossary, type CaptionGlossary } from './captionGlossary.js'
@@ -71,12 +71,23 @@ function broadcastStudents(room: Room, msg: object): void {
   for (const student of room.students.values()) send(student.socket, msg)
 }
 
-function closeRoom(code: string, reason: 'ended_by_teacher' | 'teacher_timeout'): void {
+// Preserve wire order through async writes, including disconnects and end markers.
+// A slow write in one room does not block other rooms.
+const queues = new Map<string, Promise<void>>()
+function enqueue(code: string, job: () => Promise<void> | void, failure: () => void) {
+  const previous = queues.get(code) ?? Promise.resolve()
+  const next = previous.then(job).catch(failure).finally(() => {
+    if (queues.get(code) === next) queues.delete(code)
+  })
+  queues.set(code, next)
+}
+
+async function closeRoom(code: string, reason: 'ended_by_teacher' | 'teacher_timeout'): Promise<void> {
   const room = rooms.get(code)
   if (!room) return
-  finishLesson(room.lessonId, reason === 'teacher_timeout')
+  const expiresAt = await finishLesson(room.lessonId, reason === 'teacher_timeout')
   if (room.gracePeriodTimer) clearTimeout(room.gracePeriodTimer)
-  broadcastStudents(room, { type: 'room_closed', reason })
+  broadcastStudents(room, { type: 'room_closed', reason, expiresAt })
   rooms.delete(code)
   for (const { socket } of room.students.values()) {
     socketMeta.delete(socket)
@@ -96,10 +107,10 @@ async function reviewCaption(code: string, room: Room, caption: Caption): Promis
   if (!room.aiEnabled || room.aiBusy) return
   room.aiBusy = true
   try {
-    const previous = recentCaptions(room.lessonId, 4).filter(line => line.seq < caption.seq)
+    const previous = (await recentCaptions(room.lessonId, 4)).filter(line => line.seq < caption.seq)
     const text = await suggestCorrection(caption, previous, room.glossary.terms)
     if (text && rooms.get(code) === room && room.aiEnabled && room.teacher
-      && findCaption(room.lessonId, caption.id)?.version === caption.version) {
+      && (await findCaption(room.lessonId, caption.id))?.version === caption.version) {
       send(room.teacher, { type: 'caption_suggestion', id: caption.id, version: caption.version, source: 'ai', text })
     }
   } finally {
@@ -123,49 +134,85 @@ function toLang(raw: string): RoomLanguage {
 
 const app = Fastify({ logger: { level: 'info' }, disableRequestLogging: true })
 
+try {
+  await openArchive()
+} catch {
+  app.log.error('Cannot open lesson archive. Check database configuration and connectivity.')
+  process.exit(1)
+}
+
 await app.register(cors, { origin: true })
 await app.register(websocketPlugin)
 
 app.get('/', async () => ({ status: 'ok', rooms: rooms.size }))
 
-app.get<{ Params: { lessonId: string }; Querystring: { format?: unknown } }>('/lessons/:lessonId/transcript', async (request, reply) => {
+type LessonRequest = FastifyRequest<{ Params: { lessonId: string }; Querystring: { format?: unknown } }>
+async function handleLesson(request: LessonRequest, reply: FastifyReply, statusOnly: boolean) {
   const token = request.headers.authorization?.match(/^Bearer ([\w-]{43})$/i)?.[1]
   const { lessonId } = request.params
-  const lesson = token ? findParticipantLesson(lessonId, token) : undefined
+  const lesson = token ? await findParticipantLesson(lessonId, token) : undefined
   reply.header('Cache-Control', 'private, no-store')
   if (!lesson) return reply.code(404).send({ code: 'lecture_unavailable' })
-  if (lesson.endedAt === null) return reply.code(409).send({ code: 'lesson_active' })
+  if (statusOnly) return lesson
+  if (lesson.expiresAt === null) return reply.code(409).send({ code: 'lesson_active' })
 
   const format = request.query.format === undefined ? 'txt' : request.query.format
   if (format !== 'txt' && format !== 'docx' && format !== 'pdf') {
     return reply.code(400).send({ code: 'unsupported_format' })
   }
-  const file = await exportLecture(lectureText(lessonId), format)
+  const file = await exportLecture(await lectureText(lessonId), format)
   return reply
     .type(lectureFormats[format])
     .header('X-Content-Type-Options', 'nosniff')
     .header('Content-Disposition', 'attachment; filename="InclusiveTalk-' + lessonId + '.' + format + '"')
     .send(file)
-})
+}
+
+for (const resource of ['status', 'transcript']) {
+  app.get('/lessons/:lessonId/' + resource, async (request: LessonRequest, reply) => {
+    try {
+      return await handleLesson(request, reply, resource === 'status')
+    } catch {
+      app.log.error('Lecture request failed')
+      return reply.code(503).send({ code: 'archive_unavailable' })
+    }
+  })
+}
 
 app.get('/ws', { websocket: true }, (socket: WebSocket) => {
   isAlive.set(socket, true)
   socket.on('pong', () => isAlive.set(socket, true))
 
+  let queueCode: string | undefined
+  let failed = false
+  function fail() {
+    failed = true
+    socket.close(1011, 'Message processing failed')
+  }
   socket.on('message', (raw) => {
+    let msg: Record<string, unknown>
     try {
-      const msg = JSON.parse(raw.toString()) as Record<string, unknown>
-
-      // ── register ────────────────────────────────────────────────────────
+      msg = JSON.parse(raw.toString())
+      if (!msg || typeof msg !== 'object') return
+    } catch { return fail() }
+    if (!queueCode) {
+      if (msg.type !== 'register') return
+      const code = String(msg.code ?? '')
+      if (!/^\d{6}$/.test(code)) {
+        send(socket, { type: 'error', code: 'room_not_found', message: 'Неверный код урока' })
+        socket.close()
+        return
+      }
+      queueCode = code
+    }
+    const code = queueCode
+    enqueue(code, async () => {
+      // A failed write must not be followed by an end_lesson from this socket.
+      // The teacher will reconnect and replay unacknowledged captions.
+      if (failed) return
       if (msg.type === 'register') {
         const role = String(msg.role ?? '')
-        const code = String(msg.code ?? '')
-        if (socketMeta.has(socket)) return
-        if (!/^\d{6}$/.test(code)) {
-          send(socket, { type: 'error', code: 'room_not_found', message: 'Неверный код урока' })
-          socket.close()
-          return
-        }
+        if (socketMeta.has(socket) || String(msg.code) !== code || socket.readyState !== WebSocket.OPEN) return
 
         if (role === 'teacher') {
           const language = toLang(String(msg.language ?? 'ru'))
@@ -180,7 +227,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
             // New room — generate token
             const teacherToken = randomUUID()
             rooms.set(code, {
-              lessonId: createLesson(),
+              lessonId: await createLesson(),
               teacher: null,
               teacherToken,
               gracePeriodTimer: null,
@@ -222,7 +269,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           }))
           send(socket, {
             type: 'registered', students: studentsList, teacherToken: room.teacherToken,
-            captions: recentCaptions(room.lessonId), aiAvailable: correctionAvailable, aiEnabled: room.aiEnabled,
+            captions: await recentCaptions(room.lessonId), aiAvailable: correctionAvailable, aiEnabled: room.aiEnabled,
             glossary: room.glossary.source,
           })
 
@@ -246,9 +293,9 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           const room = rooms.get(code)
           const resuming = typeof msg.lessonId === 'string' || typeof msg.downloadToken === 'string'
           const token = typeof msg.downloadToken === 'string' ? msg.downloadToken : ''
-          const previous = typeof msg.lessonId === 'string' ? findParticipantLesson(msg.lessonId, token) : undefined
-          if (previous?.endedAt != null) {
-            send(socket, { type: 'room_closed', reason: previous.interrupted ? 'teacher_timeout' : 'ended_by_teacher' })
+          const previous = typeof msg.lessonId === 'string' ? await findParticipantLesson(msg.lessonId, token) : undefined
+          if (previous?.expiresAt != null) {
+            send(socket, { type: 'room_closed', expiresAt: previous.expiresAt, reason: previous.interrupted ? 'teacher_timeout' : 'ended_by_teacher' })
             socket.close()
             return
           }
@@ -263,7 +310,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
             socket.close()
             return
           }
-          const downloadToken = resuming ? token : grantDownload(room.lessonId)
+          const downloadToken = resuming ? token : await grantDownload(room.lessonId)
           // A verified participant keeps the same inbox across socket replacements.
           const studentId = createHash('sha256').update('student:' + downloadToken).digest('hex')
           const old = room.students.get(studentId)
@@ -278,7 +325,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
           send(socket, {
             type: 'joined', studentId, language: room.language, micOn: room.micOn,
             lessonId: room.lessonId, downloadToken, teacherConnected: room.teacher !== null,
-            captions: recentCaptions(room.lessonId),
+            captions: await recentCaptions(room.lessonId),
           })
 
           if (Array.isArray(msg.awaiting)) {
@@ -305,7 +352,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         if (!meta || meta.role !== 'teacher') return
         const room = rooms.get(meta.code)
         if (!room || room.teacher !== socket) return
-        closeRoom(meta.code, 'ended_by_teacher')
+        await closeRoom(meta.code, 'ended_by_teacher')
         socketMeta.delete(socket)
         send(socket, { type: 'lesson_ended' })
         socket.close()
@@ -368,7 +415,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         // Older clients don't supply an id or a language per phrase.
         const id = toFeedbackId(msg.id) || randomUUID()
         if (!text || text.length > MAX_TRANSCRIPT_LEN) return
-        const { caption, inserted } = appendCaption(room.lessonId, id, text, toLang(String(msg.lang ?? room.language)))
+        const { caption, inserted } = await appendCaption(room.lessonId, id, text, toLang(String(msg.lang ?? room.language)))
         send(socket, { type: 'caption', caption })
         if (inserted) {
           broadcastStudents(room, { type: 'transcript', ...caption })
@@ -384,8 +431,8 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         const text = typeof msg.text === 'string' ? msg.text.trim() : ''
         if (!id || !text || text.length > MAX_TRANSCRIPT_LEN || typeof msg.version !== 'number'
           || !Number.isSafeInteger(msg.version) || msg.version < 1) return
-        const edited = editCaption(room.lessonId, id, msg.version, text)
-        const caption = findCaption(room.lessonId, id)
+        const edited = await editCaption(room.lessonId, id, msg.version, text)
+        const caption = edited ?? await findCaption(room.lessonId, id)
         send(socket, { type: edited ? 'caption' : 'caption_conflict', id, caption })
         if (edited && caption) broadcastStudents(room, { type: 'caption_updated', caption })
 
@@ -466,14 +513,14 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
         room.feedback.set(key, { status: 'pending', message })
         if (room.teacher) send(room.teacher, message)
       }
-
-    } catch {
-      // Do not log raw messages or student data. Reconnect on storage failures.
-      socket.close(1011, 'Message processing failed')
-    }
+    }, fail)
   })
 
   socket.on('close', () => {
+    if (queueCode) enqueue(queueCode, onClose, () => app.log.error('Disconnect processing failed'))
+  })
+
+  function onClose() {
     const meta = socketMeta.get(socket)
     if (!meta) return
     socketMeta.delete(socket)
@@ -486,9 +533,13 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
       if (room.teacher !== socket) return
       room.teacher = null
       broadcastStudents(room, { type: 'teacher_disconnected' })
-      room.gracePeriodTimer = setTimeout(() => {
-        closeRoom(meta.code, 'teacher_timeout')
-      }, GRACE_PERIOD_MS)
+      const expire = () => enqueue(meta.code, async () => {
+        if (rooms.get(meta.code) === room && !room.teacher) await closeRoom(meta.code, 'teacher_timeout')
+      }, () => {
+        app.log.warn('Retrying lesson close')
+        room.gracePeriodTimer = setTimeout(expire, 5000)
+      })
+      room.gracePeriodTimer = setTimeout(expire, GRACE_PERIOD_MS)
       app.log.info('Teacher disconnected, grace period started')
     } else {
       if (meta.studentId) room.students.delete(meta.studentId)
@@ -497,7 +548,7 @@ app.get('/ws', { websocket: true }, (socket: WebSocket) => {
       }
       app.log.info('Student left room')
     }
-  })
+  }
 })
 
 // ── Start ─────────────────────────────────────────────────────────────────────
@@ -509,7 +560,7 @@ await app.listen({ port, host: '0.0.0.0' })
 
 const wss = app.websocketServer
 const heartbeatInterval = setInterval(() => {
-  purgeExpiredLessons()
+  void maintainArchive(rooms.size > 0).catch(() => app.log.warn('Lecture archive maintenance failed'))
   wss.clients.forEach((ws: WebSocket) => {
     if (isAlive.get(ws) === false) {
       ws.terminate()
@@ -529,6 +580,11 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, () => {
     app.log.info({ signal }, 'Shutting down')
     clearInterval(heartbeatInterval)
-    app.close().then(() => process.exit(0), () => process.exit(1))
+    void (async () => {
+      for (const ws of wss.clients) ws.close(1001, 'Server restarting')
+      await app.close()
+      await Promise.all(queues.values())
+      await closeArchive()
+    })().then(() => process.exit(0), () => process.exit(1))
   })
 }
